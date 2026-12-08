@@ -25,6 +25,7 @@ project.config.version = config.version
 project.config.versions = config.versions
 
 const changelog = config.changelog
+const skip = config.skip ?? []
 
 globalThis.config = project.config
 
@@ -35,15 +36,15 @@ config.pack = pack
 
 // Updates
 
-if (project.curseforge.id) {
+if (project.curseforge.id && !skip.includes("curseforge")) {
   await curseforge.uploadPack()
 }
 
-if (project.modrinth.id) {
+if (project.modrinth.id && !skip.includes("modrinth")) {
   await modrinth.uploadPack()
 }
 
-if (project.planetminecraft.id) {
+if (project.planetminecraft.id && !skip.includes("planetminecraft")) {
   await planetminecraft.versionUpdate()
 }
 

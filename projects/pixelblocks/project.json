@@ -9,18 +9,20 @@
     "optifine": "OptiFine is optional, but the water may look strange without it.",
     "video": "-6vtWeUxWeU",
     "github": "https://github.com/ewanhowell5195/pixelBlocks",
-    "version": "2.2.0",
+    "version": "2.7.0",
     "versions": {
       "curseforge": {
-        "type": "latest",
+        "type": "exact",
+        "version": "26.3",
+        "snapshots": false
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "26.3",
         "snapshots": false
       },
       "planetminecraft": {
         "type": "latest"
-      },
-      "modrinth": {
-        "type": "latest",
-        "snapshots": false
       }
     },
     "images": [

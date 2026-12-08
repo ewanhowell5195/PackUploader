@@ -638,6 +638,7 @@ Configure your update settings:
 - `changelog` - Description of changes in this update (supports `\n` for newlines)
 - `version` - New version number for this release
 - `versions` - Minecraft version targeting (same format as create script)
+- `skip` - Optional list of platforms to leave out of this update, e.g. `["planetminecraft"]`
 
 ---
 
