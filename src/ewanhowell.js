@@ -1,10 +1,15 @@
-const sitePath = "E:/Programming/GitHub/ewanhowell/src/assets"
+const sitePath = "E:/Programming/GitHub/ewanhowell/public/assets"
 
 function error(err) {
   throw new Error(`Ewan Howell: ${err}`)
 }
 
+function folder() {
+  return projectType() === "map" ? "maps" : "resourcepacks"
+}
+
 export default {
+  folder,
   getDescription() {
     const templatePath = path.join("projects", project.config.id, "templates", "ewanhowell.html")
     if (!fs.existsSync(templatePath)) {
@@ -29,7 +34,7 @@ export default {
     return html.trim()
   },
   writeDetails() {
-    const dataPath = path.join(sitePath, "json", "resourcepacks", project.config.id + ".json")
+    const dataPath = path.join(sitePath, "json", folder(), project.config.id + ".json")
     
     let data = {}
     if (fs.existsSync(dataPath)) {
@@ -44,13 +49,13 @@ export default {
     data.downloads ??= []
     data.downloads[0] = {
       text: "Download",
-      link: `https://modrinth.com/resourcepack/${project.modrinth.slug}`
+      link: projectType() === "map" ? curseforge.url() : modrinth.url()
     }
 
     fs.writeFileSync(dataPath, JSON.stringify(data, null, 2))
   },
   removeImages() {
-    const imgPath = path.join(sitePath, "images", "resourcepacks", project.config.id, "images")
+    const imgPath = path.join(sitePath, "images", folder(), project.config.id, "images")
 
     // some packs have an image the site card points at that is not in the gallery, so only clear what is
     const managed = new Set(project.config.images.filter(e => !e.thumbnail && !e.logo).map(e => e.file + ".webp"))
@@ -58,7 +63,7 @@ export default {
     fs.readdirSync(imgPath).filter(f => managed.has(f)).forEach(f => fs.unlinkSync(path.join(imgPath, f)))
   },
   async addImages() {
-    const imgPath = path.join(sitePath, "images", "resourcepacks", project.config.id)
+    const imgPath = path.join(sitePath, "images", folder(), project.config.id)
     fs.mkdirSync(path.join(imgPath, "images"), { recursive: true })
 
     for (const img of project.config.images) {
@@ -82,9 +87,9 @@ export default {
     }
   },
   async import() {
-    const resourcePacks = JSON.parse(fs.readFileSync(path.join(sitePath, "json", "resourcepacks.json")))
+    const resourcePacks = JSON.parse(fs.readFileSync(path.join(sitePath, "json", folder() + ".json")))
     const info = resourcePacks.categories.flatMap(e => e.entries).find(e => e.id === config.id)
-    const data = JSON.parse(fs.readFileSync(path.join(sitePath, "json", "resourcepacks", config.id + ".json")))
+    const data = JSON.parse(fs.readFileSync(path.join(sitePath, "json", folder(), config.id + ".json")))
     config.name = info.name ?? info.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
     config.summary = data.subtitle
     config.description = data.description.split("\n")
@@ -108,16 +113,16 @@ export default {
       config.images = []
     }
     for (const img of config.images) {
-      await sharp(path.join(sitePath, "images", "resourcepacks", config.id, "images", img.file + ".webp")).png().toFile(path.join(projectPath, "images", img.file + ".png"))
+      await sharp(path.join(sitePath, "images", folder(), config.id, "images", img.file + ".webp")).png().toFile(path.join(projectPath, "images", img.file + ".png"))
     }
-    const logoPath = path.join(sitePath, "images", "resourcepacks", config.id, "logo.webp")
+    const logoPath = path.join(sitePath, "images", folder(), config.id, "logo.webp")
     if (fs.existsSync(logoPath)) {
       await sharp(logoPath).png().toFile(path.join(projectPath, "logo.png"))
     }
   },
   async getLogoWidth() {
     const requestedWidth = project.config.logoWidth ?? settings.logoWidth ?? 700
-    const meta = await sharp(path.join(sitePath, "images", "resourcepacks", config.id, "logo.webp")).metadata()
+    const meta = await sharp(path.join(sitePath, "images", folder(), config.id, "logo.webp")).metadata()
     return Math.min(requestedWidth, Math.floor(meta.width * Math.min(1280 / meta.width, 256 / meta.height, 1)))
   }
 }

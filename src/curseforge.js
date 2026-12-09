@@ -35,6 +35,154 @@ const subCategories = {
   miscellaneous: 405
 }
 
+const modCategories = {
+  addons: 426,
+  addonsAppliedEnergistics2: 4545,
+  addonsBloodMagic: 4485,
+  addonsBuildcraft: 432,
+  addonsCraftTweaker: 4773,
+  addonsCreate: 6484,
+  addonsFarmersDelight: 10754,
+  addonsForestry: 433,
+  addonsGalacticraft: 5232,
+  addonsIndustrialCraft: 429,
+  addonsIntegratedDynamics: 6954,
+  addonsKubeJS: 5314,
+  addonsRefinedStorage: 9049,
+  addonsSkyblock: 6145,
+  addonsThaumcraft: 430,
+  addonsThermalExpansion: 427,
+  addonsTinkersConstruct: 428,
+  addonsTwilightForest: 7669,
+  adventureAndRpg: 422,
+  apiAndLibrary: 421,
+  armorToolsAndWeapons: 434,
+  bugFixes: 6821,
+  cosmetic: 424,
+  education: 5299,
+  food: 436,
+  horror: 10775,
+  magic: 419,
+  mapAndInformation: 423,
+  mcreator: 4906,
+  miscellaneous: 425,
+  performance: 6814,
+  redstone: 4558,
+  serverUtility: 435,
+  storage: 420,
+  technology: 412,
+  technologyAutomation: 4843,
+  technologyEnergy: 417,
+  technologyFarming: 416,
+  technologyGenetics: 418,
+  technologyItemTransport: 415,
+  technologyPlayerTransport: 414,
+  technologyProcessing: 413,
+  twitchIntegration: 4671,
+  utilityQoL: 5191,
+  worldGen: 406,
+  worldGenBiomes: 407,
+  worldGenDimensions: 410,
+  worldGenMobs: 411,
+  worldGenOresAndResources: 408,
+  worldGenStructures: 409
+}
+
+const mapCategories = {
+  adventure: 248,
+  creation: 249,
+  gameMap: 250,
+  moddedWorld: 4464,
+  parkour: 251,
+  puzzle: 252,
+  survival: 253
+}
+
+const types = {
+  resourcepack: {
+    classId: 12,
+    path: "texture-packs",
+    main: categories,
+    additional: subCategories
+  },
+  mod: {
+    classId: 6,
+    path: "mc-mods",
+    main: modCategories,
+    additional: modCategories
+  },
+  map: {
+    classId: 17,
+    path: "worlds",
+    main: mapCategories,
+    additional: mapCategories
+  }
+}
+
+const loaders = {
+  fabric: 7499,
+  neoforge: 10150
+}
+
+function primaryCategory() {
+  const id = types[projectType()].main[project.config.curseforge.mainCategory]
+  if (!id) {
+    throw new Error(`CurseForge: Unknown main category "${project.config.curseforge.mainCategory}" for a ${projectType()}`)
+  }
+  return id
+}
+
+function additionalCategories() {
+  const table = types[projectType()].additional
+  return Object.entries(project.config.curseforge.additionalCategories).filter(e => e[1]).map(([name]) => {
+    if (!table[name]) {
+      throw new Error(`CurseForge: Unknown additional category "${name}" for a ${projectType()}`)
+    }
+    return table[name]
+  })
+}
+
+function selectVersions(list, target) {
+  if (!target.snapshots) {
+    list = list.filter(e => !e.name.toLowerCase().endsWith("snapshot"))
+  }
+
+  switch (target.type) {
+    case "latest":
+      return [list[0].id]
+    case "exact":
+      return [list.find(e => e.name === target.version).id]
+    case "after":
+      return list.slice(0, list.findIndex(e => e.name === target.version) + 1).map(e => e.id)
+    case "range":
+      const start = list.findIndex(e => e.name === target.version)
+      const end = list.findIndex(e => e.name === target.to)
+      return list.slice(Math.min(start, end), Math.max(start, end) + 1).map(e => e.id)
+  }
+}
+
+async function gameVersions() {
+  const headers = {
+    "X-Api-Token": auth.curseforge.token
+  }
+
+  const typesRequest = await fetch("https://minecraft.curseforge.com/api/game/version-types", { headers })
+  if (!typesRequest.ok) {
+    await error("Failed getting version types", typesRequest)
+  }
+  const minecraft = new Set((await typesRequest.json()).filter(e => e.slug.startsWith("minecraft-")).map(e => e.id))
+
+  const versionsRequest = await fetch("https://minecraft.curseforge.com/api/game/versions", { headers })
+  if (!versionsRequest.ok) {
+    await error("Failed getting version list", versionsRequest)
+  }
+
+  return (await versionsRequest.json()).filter(e => minecraft.has(e.gameVersionTypeID) && /^\d+(\.\d+)*(-snapshot)?$/i.test(e.name)).sort((a, b) => {
+    const order = compareVersions(b.name.replace(/-snapshot$/i, ""), a.name.replace(/-snapshot$/i, ""))
+    return order || /snapshot/i.test(a.name) - /snapshot/i.test(b.name)
+  })
+}
+
 const licenses = {
   "Academic Free License v3.0": 3,
   "Ace3 Style BSD": 162,
@@ -103,12 +251,12 @@ export default {
         avatarUrl: iconURL,
         summary: project.config.summary,
         description: "placeholder",
-        primaryCategoryId: categories[project.config.curseforge.mainCategory],
-        subCategoryIds: Object.entries(project.config.curseforge.additionalCategories).filter(e => e[1]).map(e => subCategories[e[0]]),
+        primaryCategoryId: primaryCategory(),
+        subCategoryIds: additionalCategories(),
         allowComments: true,
-        allowDistribution: false,
+        allowDistribution: projectType() === "mod",
         gameId: 432,
-        classId: 12,
+        classId: types[projectType()].classId,
         descriptionType: 1,
         licenseId: licenses[project.config.curseforge.license] ?? 1
       })
@@ -140,80 +288,101 @@ export default {
 
     save()
 
-    console.log(`CurseForge: Project URL: https://www.curseforge.com/minecraft/texture-packs/${project.curseforge.slug}`)
+    log(`Project URL: ${this.url()}`)
 
     await new Promise(fulfil => setTimeout(fulfil, 5000))
   },
-  async uploadPack() {
-    // Get Version Ids
+  url() {
+    return `https://www.curseforge.com/minecraft/${types[projectType()].path}/${project.curseforge.slug}`
+  },
+  async prepareMod() {
+    const versions = await gameVersions()
+    const names = versions.map(e => e.name)
 
-    let versionsRequest = await fetch(`https://authors.curseforge.com/_api/project-files/${project.curseforge.id}/create-project-file-form-data`, {
-      headers: {
-        cookie: auth.curseforge.cookie
+    config.uploads ??= {}
+    config.uploads.curseforge = config.files.map(file => {
+      const matched = resolveGameVersions(file, "CurseForge", names)
+      return {
+        file,
+        oldest: matched[0],
+        label: `${loaderNames[file.loader]} ${versionLabel(matched)}`,
+        gameVersions: matched.map(name => versions.find(e => e.name === name).id).concat(loaders[file.loader]),
+        relations: file.dependencies.length ? {
+          projects: file.dependencies.map(slug => ({
+            slug,
+            type: "requiredDependency"
+          }))
+        } : undefined
       }
-    })
+    }).sort((a, b) => compareVersions(a.oldest, b.oldest) || a.file.loader.localeCompare(b.file.loader))
 
-    if (!versionsRequest.ok) {
-      await error("CurseForge: Failed getting version list", versionsRequest)
+    log(`Ready to upload ${config.uploads.curseforge.map(e => `${e.file.name} (${e.label})`).join(", ")}`)
+  },
+  async uploadFiles() {
+    let uploads = config.uploads?.curseforge
+
+    if (projectType() === "mod" && !uploads) {
+      await this.prepareMod()
+      uploads = config.uploads.curseforge
     }
 
-    versionsRequest = await versionsRequest.json().then(e => e.versionsData[0].flatMap(e => e.choices))
+    if (!uploads) {
+      let versions
+      if (projectType() === "resourcepack") {
+        const versionsRequest = await fetch(`https://authors.curseforge.com/_api/project-files/${project.curseforge.id}/create-project-file-form-data`, {
+          headers: {
+            cookie: auth.curseforge.cookie
+          }
+        })
 
-    if (!project.config.versions.curseforge.snapshots) {
-      versionsRequest = versionsRequest.filter(e => !e.name.toLowerCase().endsWith("snapshot"))
-    }
+        if (!versionsRequest.ok) {
+          await error("Failed getting version list", versionsRequest)
+        }
 
-    const versions = []
-
-    switch (project.config.versions.curseforge.type) {
-      case "latest":
-        versions.push(versionsRequest[0].id)
-        break
-      case "exact":
-        versions.push(versionsRequest.find(e => e.name === project.config.versions.curseforge.version).id)
-        break
-      case "after":
-        versions.push(...versionsRequest.slice(0, versionsRequest.findIndex(e => e.name === project.config.versions.curseforge.version) + 1).map(e => e.id))
-        break
-      case "range":
-        const start = versionsRequest.findIndex(e => e.name === project.config.versions.curseforge.version)
-        const end = versionsRequest.findIndex(e => e.name === project.config.versions.curseforge.to)
-        versions.push(...versionsRequest.slice(Math.min(start, end), Math.max(start, end) + 1).map(e => e.id))
-        break
-    }
-
-    // Pack Upload
-
-    const packForm = makeForm({
-      metadata: {
-        displayName: `${project.config.name} - v${project.config.version}`,
-        changelog: config.changelog ?? "Initial release",
-        gameVersions: versions,
-        releaseType: "release"
+        versions = await versionsRequest.json().then(e => e.versionsData[0].flatMap(e => e.choices))
+      } else {
+        versions = await gameVersions()
       }
-    })
-    packForm.append("file", new Blob([config.pack], {
-      type: "application/zip"
-    }), `${project.config.name}.zip`)
 
-    const packUploadRequest = await fetch(`https://minecraft.curseforge.com/api/projects/${project.curseforge.id}/upload-file`, {
-      method: "POST",
-      headers: {
-        "X-Api-Token": auth.curseforge.token
-      },
-      body: packForm
-    })
-
-    if (!packUploadRequest.ok) {
-      await error("Failed to upload pack", packUploadRequest)
+      uploads = [{
+        file: config.files[0],
+        gameVersions: selectVersions(versions, project.config.versions.curseforge)
+      }]
     }
 
-    log("Pack uploaded")
+    for (const upload of uploads) {
+      const form = makeForm({
+        metadata: {
+          displayName: `${project.config.name} - v${project.config.version}${upload.label ? ` (${upload.label})` : ""}`,
+          changelog: config.changelog ?? "Initial release",
+          gameVersions: upload.gameVersions,
+          releaseType: "release",
+          relations: upload.relations
+        }
+      })
+      form.append("file", new Blob([upload.file.buffer], {
+        type: upload.file.name.endsWith(".jar") ? "application/java-archive" : "application/zip"
+      }), upload.file.name)
+
+      const uploadRequest = await fetch(`https://minecraft.curseforge.com/api/projects/${project.curseforge.id}/upload-file`, {
+        method: "POST",
+        headers: {
+          "X-Api-Token": auth.curseforge.token
+        },
+        body: form
+      })
+
+      if (!uploadRequest.ok) {
+        await error(`Failed to upload ${upload.file.name}`, uploadRequest)
+      }
+
+      log(`Uploaded ${upload.file.name}${upload.label ? ` (${upload.label})` : ""}`)
+    }
   },
   async uploadImages() {
     for (const image of project.config.images) {
       if (image.thumbnail) continue
-      if (settings.ewan && !project.ewanhowell?.ignore && image.logo) continue
+      if (onWebsite() && image.logo) continue
       try {
         const imageForm = new FormData()
         imageForm.append("id", project.curseforge.id)
@@ -256,7 +425,7 @@ export default {
 
     for (const image of project.config.images) {
       if (image.thumbnail) continue
-      if (settings.ewan && !project.ewanhowell?.ignore && image.logo) continue
+      if (onWebsite() && image.logo) continue
       const data = imageData.find(e => e.type === 1 && (image.logo ? e.title === "logo.png" : e.title === image.file + ".jpg"))
       if (!data) {
         log(`Image "${image.file}" not found in uploaded media, skipping metadata update`)
@@ -344,7 +513,7 @@ export default {
         slug: project.curseforge.slug,
         allowComments: true,
         enableProjectPages: false,
-        primaryCategoryId: categories[project.config.curseforge.mainCategory],
+        primaryCategoryId: primaryCategory(),
         summary: project.config.summary
       })
     })
@@ -485,8 +654,8 @@ export default {
         slug: project.curseforge.slug,
         allowComments: true,
         enableProjectPages: false,
-        primaryCategoryId: categories[project.config.curseforge.mainCategory],
-        subCategoryIds: Object.entries(project.config.curseforge.additionalCategories).filter(e => e[1]).map(e => subCategories[e[0]]),
+        primaryCategoryId: primaryCategory(),
+        subCategoryIds: additionalCategories(),
         summary: project.config.summary,
         donationTypeId: donationTypes[settings.curseforge.donation.type],
         donationIdentifier: settings.curseforge.donation.type === "none" ? "" : settings.curseforge.donation.value,
@@ -593,10 +762,7 @@ export default {
       html = fs.readFileSync(path.join("templates", "curseforge.html"), "utf-8")
     }
 
-    html = html.replace(/{{\s*snippet:([a-z0-9_-]+)\s*}}/gi, (m, name) => {
-      const snippetPath = path.join("templates", "snippets", "curseforge", name + ".html")
-      return fs.existsSync(snippetPath) ? fs.readFileSync(snippetPath, "utf-8") : "undefined"
-    })
+    html = html.replace(/{{\s*snippet:([a-z0-9_-]+)\s*}}/gi, (m, name) => readSnippet("curseforge", name, ".html"))
 
     const replacements = Array.from(html.matchAll(/{{\s*([a-z0-9_.\[\]]+)\s*}}/gi))
 
@@ -615,9 +781,9 @@ export default {
         }
       } else if (replacement[1] === "logo") {
         const logo = imageData.find(e => e.type === 1 && (e.title === "logo.png" || e.title === "Project Logo"))?.url
-        if (project.config.images.some(e => e.logo) && (logo || (settings.ewan && !project.ewanhowell?.ignore))) {
-          if (settings.ewan && !project.ewanhowell?.ignore) {
-            str = `<img src="https://ewanhowell.com/assets/images/resourcepacks/${project.config.id}/logo.webp" width="${await ewanhowell.getLogoWidth()}" alt="${project.config.name} Logo"><br><br>`
+        if (project.config.images.some(e => e.logo) && (logo || onWebsite())) {
+          if (onWebsite()) {
+            str = `<img src="https://ewanhowell.com/assets/images/${ewanhowell.folder()}/${project.config.id}/logo.webp" width="${await ewanhowell.getLogoWidth()}" alt="${project.config.name} Logo"><br><br>`
           } else {
             str = `<img src="${logo}" width="${project.config.logoWidth ?? settings.logoWidth ?? 700}" alt="${project.config.name} Logo"><br><br>`
           }
@@ -662,6 +828,10 @@ export default {
       await error("Failed getting project details", projectRequest)
     }
     const data = await projectRequest.json()
+
+    if (data.classId !== types[projectType()].classId) {
+      throw new Error(`CurseForge: "${data.name}" is in ${data.className}, which is not where a ${projectType()} goes. Set the right type in import.json`)
+    }
 
     const sourceRequest = await fetch(`https://authors.curseforge.com/_api/project-source/source/${project.curseforge.id}`, {
       headers: {
@@ -709,29 +879,39 @@ export default {
     
     const gameVersion = files[0]?.gameVersions[0]?.Label ?? null
     if (!files[0]) config.version = "0.0.0"
-    config.versions = {
-      curseforge: {
-        type: "exact",
-        version: gameVersion
-      },
-      planetminecraft: {
-        type: "exact",
-        version: gameVersion
-      },
-      modrinth: {
-        type: "exact",
-        version: gameVersion
+    if (projectType() === "map") {
+      config.versions = {
+        curseforge: {
+          type: "exact",
+          version: gameVersion
+        }
+      }
+    } else {
+      config.versions = {
+        curseforge: {
+          type: "exact",
+          version: gameVersion
+        },
+        planetminecraft: {
+          type: "exact",
+          version: gameVersion
+        },
+        modrinth: {
+          type: "exact",
+          version: gameVersion
+        }
       }
     }
 
-    config.curseforge.mainCategory = Object.entries(categories).find(e => e[1] === data.primaryCategoryId)[0]
-    config.curseforge.additionalCategories = Object.fromEntries(Object.entries(subCategories).map(([k, v]) => [k, data.subCategoryIds.includes(v)] || 0))
+    const table = types[projectType()]
+    config.curseforge.mainCategory = Object.entries(table.main).find(e => e[1] === data.primaryCategoryId)[0]
+    config.curseforge.additionalCategories = Object.fromEntries(Object.entries(table.additional).map(([k, v]) => [k, data.subCategoryIds.includes(v) || 0]))
     config.curseforge.license = Object.entries(licenses).find(e => e[1] === license)[0]
 
     log(`Downloading image: pack.png`)
     await sharp(await fetch(data.avatarUrl).then(e => e.arrayBuffer())).png().toFile(path.join("projects", project.config.id, "pack.png"))
     
-    if (!settings.ewan || project.ewanhowell?.ignore) {
+    if (!onWebsite()) {
       config.images = media.filter(e => e.type === 1 && e.title !== "Project Thumbnail" && e.title !== "Project Logo").map((e, i) => ({
         name: e.title || e.url.split("/").at(-1).split(".").slice(0, -1).join(".").split("-").slice(0, -1).join("_").split("_").map(e => e.charAt(0).toUpperCase() + e.slice(1)).join(" "),
         description: e.description || e.title,

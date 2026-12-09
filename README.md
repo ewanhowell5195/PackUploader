@@ -1,7 +1,7 @@
 # PackUploader
-Easily upload resource packs to **CurseForge**, **Planet Minecraft**, and **Modrinth**, all at the same time!
+Easily upload resource packs, mods and maps to **CurseForge**, **Planet Minecraft**, and **Modrinth**, all at the same time!
 
-PackUploader is an automation tool that streamlines the process of publishing Minecraft resource packs across multiple platforms simultaneously. Instead of manually uploading to each site individually, configure your project once and deploy everywhere with a single command.
+PackUploader is an automation tool that streamlines the process of publishing Minecraft resource packs, mods and maps across multiple platforms simultaneously. Instead of manually uploading to each site individually, configure your project once and deploy everywhere with a single command.
 
 ## Showcase Video
 
@@ -260,6 +260,8 @@ Snippets are reusable components shared across projects. They're formatted as `{
 
 Snippets are merged into the template before variables are replaced, and can use template variables themselves.
 
+A snippet in `templates/snippets/<platform>/<type>/` replaces the one in `templates/snippets/<platform>/` for projects of that [type](#project-types). The included `mod` header leaves out the website link, and the `map` headers link to the map's page.
+
 ## Example Template
 
 Here's an example CurseForge template using snippets and variables:
@@ -303,7 +305,7 @@ Used for creating new projects on all platforms.
 ## Usage
 1. Navigate to the `data/create/` folder
 2. Configure your project settings (see configuration details below)
-3. Add your required files (pack.zip, pack.png, create.json)
+3. Add your required files (release files, pack.png, create.json)
 4. Double-click `run\create.bat` to create and upload the project
 
 Your project will have been created and uploaded. You will now have a project folder within the `/projects/` directory with all your project information.
@@ -312,13 +314,36 @@ Note: Planet Minecraft projects are created in draft state by default. You must 
 
 ### Alternative Usage
 If you already have a project imported but it's missing from some platforms (e.g., exists on CurseForge and Planet Minecraft but not Modrinth), you can use this script to create it on the missing platforms. In this case:
-- Only `pack.zip` and `create.json` are required in the create folder
+- Only the release files and `create.json` are required in the create folder
 - Only the `id` field in `create.json` is used - everything else is ignored
 - All other configuration comes from the existing project folder and its `project.json` file
 
+## Project Types
+Set `type` in `create.json` to one of these. Without it, the project is a resource pack.
+
+| Type | Platforms | Release files |
+|---|---|---|
+| `resourcepack` | CurseForge, Modrinth, Planet Minecraft | `pack.zip` |
+| `mod` | CurseForge, Modrinth | Every `.jar` in the folder |
+| `map` | CurseForge, Planet Minecraft | `map.zip`, with `level.dat` in its root or in a single world folder |
+
+ewanhowell.com support only applies to resource packs and maps.
+
+### Mods
+Each `.jar` is uploaded as its own file. Its loader, Minecraft versions and required dependencies are read from its `fabric.mod.json` or `META-INF/neoforge.mods.toml`, so `versions` is not used. Fabric and NeoForge are supported. A required dependency is linked by its mod ID, which must be its slug on CurseForge and Modrinth (eg `fabric-api`).
+
+To set a file's Minecraft versions yourself, add `gameVersions` to `create.json` or `update.json`, listing exact version IDs per file:
+```json
+"gameVersions": {
+  "mymod-fabric-26.3-1.0.0.jar": ["26.3", "26.3.1"]
+}
+```
+
+On CurseForge, mod projects allow third party distribution, so they can be included in modpacks.
+
 ## Required Files
 - `create.json` - Main configuration file for your project
-- `pack.zip` - Your resource pack file (must be named exactly this)
+- The release files for your [project type](#project-types)
 - `pack.png` - Project icon (recommended 512x512px)
 - At least one image in the `images/` folder (CurseForge and Modrinth will reject projects without images)
 
@@ -352,7 +377,7 @@ Any property in `create.json` can be used in description templates:
 - `version` - Version number for this release
 
 ### Version Targeting
-Configure which Minecraft versions your pack supports on each platform:
+Configure which Minecraft versions your pack supports on each platform. Mods do not use this, and maps only use `curseforge`.
 
 **Version Types:**
 - `"latest"` - Uses the latest available version on that platform
@@ -432,6 +457,48 @@ Configure your project images in the `images` array. Each image object supports:
 
 **Additional Categories:** Enable relevant secondary categories (use `0` for false, `true` for true - `false` is still supported, but using `0` makes the enabled categories stand out more)
 
+For mods and maps, `mainCategory` and the `additionalCategories` keys both come from these lists:
+
+<details>
+  <summary>Mod categories</summary>
+
+- `addons`, `addonsAppliedEnergistics2`, `addonsBloodMagic`, `addonsBuildcraft`, `addonsCraftTweaker`, `addonsCreate`, `addonsFarmersDelight`, `addonsForestry`, `addonsGalacticraft`, `addonsIndustrialCraft`, `addonsIntegratedDynamics`, `addonsKubeJS`, `addonsRefinedStorage`, `addonsSkyblock`, `addonsThaumcraft`, `addonsThermalExpansion`, `addonsTinkersConstruct`, `addonsTwilightForest`
+- `adventureAndRpg`
+- `apiAndLibrary`
+- `armorToolsAndWeapons`
+- `bugFixes`
+- `cosmetic`
+- `education`
+- `food`
+- `horror`
+- `magic`
+- `mapAndInformation`
+- `mcreator`
+- `miscellaneous`
+- `performance`
+- `redstone`
+- `serverUtility`
+- `storage`
+- `technology`, `technologyAutomation`, `technologyEnergy`, `technologyFarming`, `technologyGenetics`, `technologyItemTransport`, `technologyPlayerTransport`, `technologyProcessing`
+- `twitchIntegration`
+- `utilityQoL`
+- `worldGen`, `worldGenBiomes`, `worldGenDimensions`, `worldGenMobs`, `worldGenOresAndResources`, `worldGenStructures`
+
+</details>
+
+<details>
+  <summary>Map categories</summary>
+
+- `adventure`
+- `creation`
+- `gameMap`
+- `moddedWorld`
+- `parkour`
+- `puzzle`
+- `survival`
+
+</details>
+
 <details>
   <summary>License: Choose one of</summary>
 
@@ -467,7 +534,9 @@ Configure your project images in the `images` array. Each image object supports:
 
 ### Modrinth Settings
 
-**Tags:** Enable relevant tags (use `0` for false, `true` for true, `"featured"` for featured tags - you can have up to 3 featured tags)
+**Tags:** Enable relevant tags (use `0` for false, `true` for true, `"featured"` for featured tags - you can have up to 3 featured tags). Mods use Modrinth's mod categories, eg `worldgen` or `utility`.
+
+**Environment:** Required for mods. Where the mod needs to be installed, one of: `client_and_server`, `client_only`, `client_only_server_optional`, `singleplayer_only`, `server_only`, `server_only_client_optional`, `dedicated_server_only`, `client_or_server`, `client_or_server_prefers_both`. See [Modrinth's environments](https://modrinth.com/news/article/new-environments/#new-system).
 
 <details>
  <summary>License: Choose one of</summary>
@@ -513,6 +582,30 @@ If a project is imported with a license that PackUploader doesn't support (e.g. 
 </details>
 
 <details>
+  <summary>Map category: Choose one of</summary>
+
+- `3D Art`
+- `Air Structure`
+- `Challenge / Adventure`
+- `Complex`
+- `Educational`
+- `Environment / Landscaping`
+- `Land Structure`
+- `Minecart`
+- `Music`
+- `Nether Structure`
+- `Piston`
+- `Pixel Art`
+- `Redstone Device`
+- `Underground Structure`
+- `Water Structure`
+- `Other`
+
+</details>
+
+Resolution and Modifies are for resource packs only.
+
+<details>
   <summary>Resolution: Choose one of</summary>
 
 - `8`
@@ -540,7 +633,7 @@ If a project is imported with a license that PackUploader doesn't support (e.g. 
 
 # Importing Projects
 
-Used for importing existing projects from platforms into your local system.
+Used for importing existing projects from platforms into your local system. Resource packs and maps can be imported, mods cannot.
 
 ## Usage
 1. Navigate to the `data/` folder
@@ -575,6 +668,7 @@ Configure which platforms to import from using project IDs and slugs:
 - `id` - Your local project identifier. This determines the folder name in `/projects/` and is how you'll reference this project in other scripts
 - For each platform: provide both the `id` and `slug` for the project
 - If the project doesn't exist on a platform yet, set that platform's `id` to `null`
+- For a map, add `"type": "map"` and leave out `modrinth`
 
 ### Finding Project IDs
 **CurseForge:** Found in the sidebar of your project page, or in the URL on the project management page
@@ -598,12 +692,12 @@ Used for uploading updates to existing projects on all platforms.
 
 ## Usage
 1. Navigate to the `data/update/` folder
-2. Add your required files (pack.zip, update.json)
+2. Add your required files (release files, update.json)
 3. Configure your `update.json` file (see configuration below)
 4. Double-click `run\update.bat` to upload the update
 
 ## Required Files
-- `pack.zip` - Your updated resource pack file (must be named exactly this)
+- The release files for your [project type](#project-types)
 - `update.json` - Update configuration file
 
 ## Configuration (update.json)
@@ -639,6 +733,7 @@ Configure your update settings:
 - `version` - New version number for this release
 - `versions` - Minecraft version targeting (same format as create script)
 - `skip` - Optional list of platforms to leave out of this update, e.g. `["planetminecraft"]`
+- `gameVersions`: optional, mods only, see [Mods](#mods)
 
 ---
 

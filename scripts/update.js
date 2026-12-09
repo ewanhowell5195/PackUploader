@@ -15,33 +15,46 @@ if (project.config.version === config.version) {
   await exit()
 }
 
-const pack = fs.readFileSync("data/update/pack.zip")
+const files = readRelease("data/update", config.gameVersions)
 
-if (!validatePack(pack)) {
+if (!files) {
   await exit()
 }
 
-project.config.version = config.version
-project.config.versions = config.versions
-
 const changelog = config.changelog
 const skip = config.skip ?? []
+const version = config.version
+const versions = config.versions
 
 globalThis.config = project.config
+
+config.files = files
+config.version = version
+
+if (projectType() === "mod") {
+  if (project.curseforge.id && !skip.includes("curseforge")) {
+    await curseforge.prepareMod()
+  }
+
+  if (project.modrinth.id && !skip.includes("modrinth")) {
+    await modrinth.prepareMod()
+  }
+} else {
+  config.versions = versions
+}
 
 save()
 
 config.changelog = changelog
-config.pack = pack
 
 // Updates
 
 if (project.curseforge.id && !skip.includes("curseforge")) {
-  await curseforge.uploadPack()
+  await curseforge.uploadFiles()
 }
 
 if (project.modrinth.id && !skip.includes("modrinth")) {
-  await modrinth.uploadPack()
+  await modrinth.uploadFiles()
 }
 
 if (project.planetminecraft.id && !skip.includes("planetminecraft")) {

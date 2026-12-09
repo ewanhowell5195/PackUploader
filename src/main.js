@@ -113,10 +113,220 @@ globalThis.validatePack = buffer => {
   return true
 }
 
+globalThis.projectTypes = {
+  resourcepack: ["curseforge", "modrinth", "planetminecraft"],
+  mod: ["curseforge", "modrinth"],
+  map: ["curseforge", "planetminecraft"]
+}
+
+globalThis.projectType = () => {
+  const type = project.config.type ?? "resourcepack"
+  if (!projectTypes[type]) {
+    throw new Error(`Unknown project type "${type}", use one of: ${Object.keys(projectTypes).join(", ")}`)
+  }
+  return type
+}
+
+globalThis.supports = platform => projectTypes[projectType()].includes(platform)
+
+globalThis.onWebsite = () => settings.ewan && !project.ewanhowell?.ignore && projectType() !== "mod"
+
+globalThis.readSnippet = (platform, name, extension) => {
+  for (const file of [path.join("templates", "snippets", platform, projectType(), name + extension), path.join("templates", "snippets", platform, name + extension)]) {
+    if (fs.existsSync(file)) {
+      return fs.readFileSync(file, "utf-8")
+    }
+  }
+  return "undefined"
+}
+
+globalThis.compareVersions = (a, b) => {
+  const x = a.split(".")
+  const y = b.split(".")
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const difference = (Number(x[i]) || 0) - (Number(y[i]) || 0)
+    if (difference) return difference
+  }
+  return 0
+}
+
+function checkVersion(version, range) {
+  if (!/^\d+(\.\d+)*$/.test(version)) {
+    throw new Error(`Unsupported Minecraft version "${version}" in "${range}"`)
+  }
+  return version
+}
+
+function fabricMatcher(predicate) {
+  if (Array.isArray(predicate)) {
+    const matchers = predicate.map(fabricMatcher)
+    return version => matchers.some(matches => matches(version))
+  }
+  const tests = predicate.trim().split(/\s+/).map(part => {
+    if (part === "*") return () => true
+    const [, operator = "=", target] = part.match(/^(>=|<=|>|<|=|~|\^)?(.+)$/)
+    if (/^\d+(\.\d+)*(\.[xX*])$/.test(target) && operator === "=") {
+      const prefix = target.split(".").slice(0, -1).join(".")
+      return version => version === prefix || version.startsWith(prefix + ".")
+    }
+    checkVersion(target, predicate)
+    const parts = target.split(".")
+    switch (operator) {
+      case "=": return version => compareVersions(version, target) === 0
+      case ">=": return version => compareVersions(version, target) >= 0
+      case "<=": return version => compareVersions(version, target) <= 0
+      case ">": return version => compareVersions(version, target) > 0
+      case "<": return version => compareVersions(version, target) < 0
+      case "~": return version => compareVersions(version, target) >= 0 && compareVersions(version, `${parts[0]}.${Number(parts[1] ?? 0) + 1}`) < 0
+      case "^": return version => compareVersions(version, target) >= 0 && compareVersions(version, `${Number(parts[0]) + 1}`) < 0
+    }
+  })
+  return version => tests.every(matches => matches(version))
+}
+
+function mavenMatcher(range) {
+  const compact = range.replace(/\s+/g, "")
+  const parts = compact.match(/[\[(][^\])]*[\])]|[^,\[\]()]+/g) ?? []
+  if (parts.join(",") !== compact) {
+    throw new Error(`Unsupported Minecraft version range "${range}"`)
+  }
+  const tests = parts.map(part => {
+    if (!/^[\[(]/.test(part)) {
+      checkVersion(part, range)
+      return version => compareVersions(version, part) >= 0
+    }
+    const inner = part.slice(1, -1)
+    if (!inner.includes(",")) {
+      checkVersion(inner, range)
+      return version => compareVersions(version, inner) === 0
+    }
+    const [low, high] = inner.split(",")
+    if (low) checkVersion(low, range)
+    if (high) checkVersion(high, range)
+    return version => {
+      const above = !low || (part[0] === "[" ? compareVersions(version, low) >= 0 : compareVersions(version, low) > 0)
+      const below = !high || (part.at(-1) === "]" ? compareVersions(version, high) <= 0 : compareVersions(version, high) < 0)
+      return above && below
+    }
+  })
+  return version => tests.some(matches => matches(version))
+}
+
+function readModsToml(text) {
+  const dependencies = []
+  let current
+  for (const line of text.split(/\r?\n/)) {
+    if (/^\s*\[\[\s*dependencies\./.test(line)) {
+      current = {}
+      dependencies.push(current)
+    } else if (/^\s*\[/.test(line)) {
+      current = undefined
+    } else if (current) {
+      const pair = line.match(/^\s*(\w+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s#]+))/)
+      if (pair) current[pair[1]] = pair[2] ?? pair[3] ?? pair[4]
+    }
+  }
+  return dependencies
+}
+
+globalThis.loaderNames = {
+  fabric: "Fabric",
+  neoforge: "NeoForge"
+}
+
+function readJar(name, buffer) {
+  const entries = readZip(buffer)
+  const fabric = entries.get("fabric.mod.json")
+  const neoforge = entries.get("META-INF/neoforge.mods.toml")
+  if (fabric) {
+    const depends = JSON.parse(readZipFile(buffer, fabric).toString("utf8").replace(/^﻿/, "")).depends ?? {}
+    if (!depends.minecraft) {
+      throw new Error(`${name} does not depend on a Minecraft version in its fabric.mod.json`)
+    }
+    return {
+      name,
+      buffer,
+      loader: "fabric",
+      range: [].concat(depends.minecraft).join(" || "),
+      matches: fabricMatcher(depends.minecraft),
+      dependencies: Object.keys(depends).filter(e => !["minecraft", "java", "fabricloader"].includes(e))
+    }
+  }
+  if (neoforge) {
+    const dependencies = readModsToml(readZipFile(buffer, neoforge).toString("utf8"))
+    const minecraft = dependencies.find(e => e.modId === "minecraft")
+    if (!minecraft?.versionRange) {
+      throw new Error(`${name} does not depend on a Minecraft version in its neoforge.mods.toml`)
+    }
+    return {
+      name,
+      buffer,
+      loader: "neoforge",
+      range: minecraft.versionRange,
+      matches: mavenMatcher(minecraft.versionRange),
+      dependencies: dependencies.filter(e => (e.type ?? (e.mandatory === "true" ? "required" : "optional")) === "required" && !["minecraft", "neoforge", "java"].includes(e.modId)).map(e => e.modId)
+    }
+  }
+  throw new Error(`${name} has no fabric.mod.json or META-INF/neoforge.mods.toml`)
+}
+
+globalThis.readRelease = (dir, gameVersions = {}) => {
+  const type = projectType()
+  if (type === "resourcepack") {
+    const buffer = fs.readFileSync(path.join(dir, "pack.zip"))
+    if (!validatePack(buffer)) return
+    return [{ name: `${project.config.name}.zip`, buffer }]
+  }
+  if (type === "map") {
+    const buffer = fs.readFileSync(path.join(dir, "map.zip"))
+    const names = Array.from(readZip(buffer).keys())
+    const roots = Array.from(new Set(names.map(e => e.split("/")[0])))
+    if (!names.includes("level.dat") && !(roots.length === 1 && names.includes(`${roots[0]}/level.dat`))) {
+      console.error("Error: map.zip has no level.dat in its root or in a single world folder")
+      return
+    }
+    return [{ name: `${project.config.name}.zip`, buffer }]
+  }
+  if (!modrinth.environments[project.config.modrinth?.environment]) {
+    console.error(`Error: modrinth.environment must be one of: ${Object.keys(modrinth.environments).join(", ")}`)
+    return
+  }
+  const jars = fs.readdirSync(dir).filter(e => e.endsWith(".jar"))
+  if (!jars.length) {
+    console.error(`Error: ${dir} has no .jar files`)
+    return
+  }
+  const unknown = Object.keys(gameVersions).filter(e => !jars.includes(e))
+  if (unknown.length) {
+    console.error(`Error: gameVersions names files that are not in ${dir}: ${unknown.join(", ")}`)
+    return
+  }
+  return jars.map(name => Object.assign(readJar(name, fs.readFileSync(path.join(dir, name))), { gameVersions: gameVersions[name] }))
+}
+
+globalThis.resolveGameVersions = (file, platform, versions) => {
+  if (file.gameVersions) {
+    const missing = file.gameVersions.filter(e => !versions.includes(e))
+    if (missing.length) {
+      throw new Error(`${platform}: ${file.name} is set to Minecraft ${missing.join(", ")}, which ${platform} does not list`)
+    }
+    return file.gameVersions.slice().sort(compareVersions)
+  }
+  const matched = versions.filter(e => /^\d+(\.\d+)*$/.test(e) && file.matches(e)).sort(compareVersions)
+  if (!matched.length) {
+    throw new Error(`${platform}: ${file.name} declares Minecraft "${file.range}", which matches no release ${platform} lists`)
+  }
+  return matched
+}
+
+globalThis.versionLabel = versions => versions.length > 1 ? `${versions[0]}-${versions.at(-1)}` : versions[0]
+
 globalThis.save = () => {
-  const clone = structuredClone(project)
+  const clone = structuredClone({ ...project, config: { ...project.config, files: undefined, uploads: undefined } })
   delete clone.config.icon
-  delete clone.config.pack
+  delete clone.config.files
+  delete clone.config.gameVersions
+  delete clone.config.uploads
   clone.config.images = clone.config.images.filter(e => {
     delete e.buffer
     return !e.logo && !e.thumbnail

@@ -1,6 +1,8 @@
 import "../src/main.js"
 
-globalThis.config = JSON.parse(fs.readFileSync("./data/create/create.json"))
+const input = JSON.parse(fs.readFileSync("./data/create/create.json"))
+
+globalThis.config = input
 
 console.log(`Creating project: ${config.id}`)
 
@@ -48,7 +50,16 @@ if (!fs.existsSync(templates)) {
 
 // Files
 
-config.pack = fs.readFileSync("data/create/pack.zip")
+config.files = readRelease("data/create", input.gameVersions)
+
+if (!config.files) {
+  await exit()
+}
+
+if (projectType() === "mod") {
+  await curseforge.prepareMod()
+  await modrinth.prepareMod()
+}
 
 config.icon = await makeIcon(path.join(projectPath, "pack.png"), 400)
 
@@ -80,9 +91,9 @@ if (fs.existsSync(logoPath)) {
 
 // CurseForge
 
-if (!project.curseforge.id) {
+if (supports("curseforge") && !project.curseforge.id) {
   await curseforge.createProject()
-  await curseforge.uploadPack()
+  await curseforge.uploadFiles()
   await curseforge.uploadImages()
   await curseforge.setDetails()
 
@@ -91,9 +102,9 @@ if (!project.curseforge.id) {
 
 // Modrinth
 
-if (!project.modrinth.id) {
+if (supports("modrinth") && !project.modrinth.id) {
   await modrinth.createProject()
-  await modrinth.uploadPack()
+  await modrinth.uploadFiles()
   await modrinth.uploadImages()
   await modrinth.setDetails()
 
@@ -102,7 +113,7 @@ if (!project.modrinth.id) {
 
 // Ewan Howell
 
-if (settings.ewan && !project.ewanhowell?.ignore && newProject) {
+if (onWebsite() && newProject) {
   await ewanhowell.writeDetails()
   await ewanhowell.addImages()
 
@@ -111,7 +122,7 @@ if (settings.ewan && !project.ewanhowell?.ignore && newProject) {
 
 // Planet Minecraft
 
-if (!project.planetminecraft.id) {
+if (supports("planetminecraft") && !project.planetminecraft.id) {
   await planetminecraft.createProject()
 
   console.log("Planet Minecraft: Project fully created")

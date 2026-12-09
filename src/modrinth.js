@@ -33,7 +33,23 @@ const licenses = {
   "zlib License": "Zlib"
 }
 
+const environments = {
+  client_and_server: ["required", "required"],
+  client_only: ["required", "unsupported"],
+  client_only_server_optional: ["required", "optional"],
+  singleplayer_only: ["required", "unsupported"],
+  server_only: ["optional", "required"],
+  server_only_client_optional: ["optional", "required"],
+  dedicated_server_only: ["unsupported", "required"],
+  client_or_server: ["optional", "optional"],
+  client_or_server_prefers_both: ["optional", "optional"]
+}
+
 export default {
+  environments,
+  url() {
+    return `https://modrinth.com/${projectType() === "mod" ? "mod" : "resourcepack"}/${project.modrinth.slug}`
+  },
   async createProject() {
     const slug = project.modrinth.slug ?? project.config.id
     const taken = await fetch(`https://api.modrinth.com/v2/project/${slug}`, {
@@ -57,14 +73,14 @@ export default {
         description: project.config.modrinth.summary ?? project.config.summary,
         categories: Object.entries(project.config.modrinth.tags).filter(e => e[1] === "featured").map(e => e[0]),
         additional_categories: Object.entries(project.config.modrinth.tags).filter(e => e[1] && e[1] !== "featured").map(e => e[0]),
-        client_side: "required",
-        server_side: "unsupported",
+        client_side: projectType() === "mod" ? environments[project.config.modrinth.environment][0] : "required",
+        server_side: projectType() === "mod" ? environments[project.config.modrinth.environment][1] : "unsupported",
         body: "placeholder",
         issues_url: project.config.github ? project.config.github.replace(/\/+$/, "") + "/issues" : undefined,
         source_url: project.config.github || undefined,
         discord_url: settings.modrinth.discord,
         license_id: licenses[project.config.modrinth.license] ?? "LicenseRef-All-Rights-Reserved",
-        project_type: "resourcepack",
+        project_type: projectType(),
         is_draft: true,
         initial_versions: []
       }
@@ -99,7 +115,85 @@ export default {
     log("Project created")
     log(`Project URL: https://modrinth.com/project/${project.modrinth.slug}`)
   },
-  async uploadPack() {
+  async prepareMod() {
+    const versionsRequest = await fetch("https://api.modrinth.com/v2/tag/game_version")
+    if (!versionsRequest.ok) {
+      error("Failed getting version list", await versionsRequest.text())
+    }
+    const names = (await versionsRequest.json()).map(e => e.version)
+
+    const dependencies = {}
+    for (const slug of new Set(config.files.flatMap(e => e.dependencies))) {
+      const r = await fetch(`https://api.modrinth.com/v2/project/${slug}`)
+      if (!r.ok) {
+        error(`Cannot find the dependency "${slug}"`, `there is no Modrinth project with that slug (${r.status})`)
+      }
+      dependencies[slug] = (await r.json()).id
+    }
+
+    config.uploads ??= {}
+    config.uploads.modrinth = config.files.map(file => {
+      const matched = resolveGameVersions(file, "Modrinth", names)
+      return {
+        file,
+        gameVersions: matched,
+        oldest: matched[0],
+        label: `${loaderNames[file.loader]} ${versionLabel(matched)}`,
+        versionNumber: `${project.config.version}+${file.loader}-${versionLabel(matched)}`,
+        dependencies: file.dependencies.map(slug => ({
+          project_id: dependencies[slug],
+          dependency_type: "required"
+        }))
+      }
+    }).sort((a, b) => compareVersions(a.oldest, b.oldest) || a.file.loader.localeCompare(b.file.loader))
+
+    log(`Ready to upload ${config.uploads.modrinth.map(e => `${e.file.name} (${e.label})`).join(", ")}`)
+  },
+  async uploadFiles() {
+    if (projectType() === "mod") {
+      if (!config.uploads?.modrinth) {
+        await this.prepareMod()
+      }
+
+      for (const upload of config.uploads.modrinth) {
+        const form = makeForm({
+          data: {
+            name: `${project.config.name} ${project.config.version} (${upload.label})`,
+            version_number: upload.versionNumber,
+            changelog: config.changelog?.replaceAll("\n", "\n\n") ?? "Initial release",
+            dependencies: upload.dependencies,
+            game_versions: upload.gameVersions,
+            version_type: "release",
+            loaders: [upload.file.loader],
+            environment: project.config.modrinth.environment,
+            featured: false,
+            project_id: project.modrinth.id,
+            file_parts: ["file"],
+            primary_file: "file"
+          }
+        })
+
+        form.append("file", new Blob([upload.file.buffer], {
+          type: "application/java-archive"
+        }), upload.file.name)
+
+        const r = await fetch("https://api.modrinth.com/v2/version", {
+          method: "POST",
+          headers: {
+            Authorization: auth.modrinth
+          },
+          body: form
+        }).then(e => e.json())
+
+        if (r.error) {
+          error(`Failed to upload ${upload.file.name}`, r)
+        }
+
+        log(`Uploaded ${upload.file.name} (${upload.label})`)
+      }
+      return
+    }
+
     let versionsRequest = await fetch("https://api.modrinth.com/v2/tag/game_version").then(e => e.json())
 
     if (!project.config.versions.modrinth.snapshots) {
@@ -141,9 +235,9 @@ export default {
       }
     })
 
-    form.append("file", new Blob([config.pack], {
+    form.append("file", new Blob([config.files[0].buffer], {
       type: "application/zip"
-    }), `${project.config.name}.zip`)
+    }), config.files[0].name)
 
     const r = await fetch("https://api.modrinth.com/v2/version", {
       method: "POST",
@@ -162,7 +256,7 @@ export default {
   async uploadImages(images) {
     const duplicates = []
     for (const image of images ?? project.config.images) {
-      if (image.thumbnail || (settings.ewan && !project.ewanhowell?.ignore && image.logo)) continue
+      if (image.thumbnail || (onWebsite() && image.logo)) continue
       const ordering = project.config.images.indexOf(image)
       const r = await fetch(`https://api.modrinth.com/v2/project/${project.modrinth.id}/gallery?ext=png&featured=${!!image.featured}&title=${encodeURIComponent(image.name)}&description=${encodeURIComponent(image.description)}&ordering=${ordering}`, {
         method: "POST",
@@ -218,7 +312,7 @@ export default {
   },
   async setImageDetails() {
     const gallery = await this.getImages()
-    const images = project.config.images.filter(e => !e.thumbnail && !(settings.ewan && !project.ewanhowell?.ignore && e.logo))
+    const images = project.config.images.filter(e => !e.thumbnail && !(onWebsite() && e.logo))
 
     if (gallery.length !== images.length) {
       error("Failed to update image details", `Modrinth has ${gallery.length} images but the project has ${images.length}, so they cannot be paired up`)
@@ -269,10 +363,7 @@ export default {
       markdown = fs.readFileSync(path.join("templates", "modrinth.md"), "utf-8")
     }
 
-    markdown = markdown.replace(/{{\s*snippet:([a-z0-9_-]+)\s*}}/gi, (m, name) => {
-      const snippetPath = path.join("templates", "snippets", "modrinth", name + ".md")
-      return fs.existsSync(snippetPath) ? fs.readFileSync(snippetPath, "utf-8") : "undefined"
-    })
+    markdown = markdown.replace(/{{\s*snippet:([a-z0-9_-]+)\s*}}/gi, (m, name) => readSnippet("modrinth", name, ".md"))
 
     const replacements = Array.from(markdown.matchAll(/{{\s*([a-z0-9_.\[\]]+)\s*}}/gi))
 
@@ -296,9 +387,9 @@ export default {
         }
       } else if (replacement[1] === "logo") {
         const logo = gallery.find(e => e.title === "Project Logo")?.raw_url
-        if (project.config.images.some(e => e.logo) && (logo || (settings.ewan && !project.ewanhowell?.ignore))) {
-          if (settings.ewan && !project.ewanhowell?.ignore) {
-            str += `<img src="https://ewanhowell.com/assets/images/resourcepacks/${project.config.id}/logo.webp?rnd=${Math.random()}" width="${await ewanhowell.getLogoWidth()}" alt="${project.config.name} Logo"><br>`
+        if (project.config.images.some(e => e.logo) && (logo || onWebsite())) {
+          if (onWebsite()) {
+            str += `<img src="https://ewanhowell.com/assets/images/${ewanhowell.folder()}/${project.config.id}/logo.webp?rnd=${Math.random()}" width="${await ewanhowell.getLogoWidth()}" alt="${project.config.name} Logo"><br>`
           } else {
             str += `<img src="${logo}" width="${project.config.logoWidth ?? settings.logoWidth ?? 700}" alt="${project.config.name} Logo"><br>`
           }
@@ -388,6 +479,10 @@ export default {
     }
     const data = await dataRequest.json()
 
+    if (data.project_type !== projectType()) {
+      error("Cannot import project", `"${data.title}" is a ${data.project_type}, not a ${projectType()}. Set the right type in import.json`)
+    }
+
     config.versions.modrinth.version = data.game_versions.at(-1)
 
     for (const category of data.categories) {
@@ -444,7 +539,7 @@ export default {
         await sharp(await fetch(data.icon_url).then(e => e.arrayBuffer())).png().toFile(iconPath)
       }
 
-      if (settings.ewan && !project.ewanhowell?.ignore) {
+      if (onWebsite()) {
         const hasFeatured = data.gallery.some(e => e.featured)
         config.images = data.gallery.filter(e => e.title !== "Project Logo").map((e, i) => ({
           name: e.title,

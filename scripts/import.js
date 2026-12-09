@@ -4,6 +4,7 @@ const importData = JSON.parse(fs.readFileSync("./data/import.json"))
 
 globalThis.config = {
   id: importData.id,
+  type: importData.type,
   name: "",
   summary: "",
   description: [],
@@ -99,10 +100,30 @@ globalThis.config = {
 
 globalThis.project = {
   config,
-  curseforge: importData.curseforge,
-  planetminecraft: importData.planetminecraft,
-  modrinth: importData.modrinth,
+  curseforge: importData.curseforge ?? {},
+  planetminecraft: importData.planetminecraft ?? {},
+  modrinth: importData.modrinth ?? {},
   ewanhowell: importData.ewanhowell
+}
+
+if (projectType() === "mod") {
+  console.error("Error: mods cannot be imported")
+  await exit()
+}
+
+if (projectType() === "map") {
+  config.versions = {
+    curseforge: config.versions.curseforge
+  }
+  config.curseforge.mainCategory = "gameMap"
+  config.curseforge.additionalCategories = {}
+  config.planetminecraft = {
+    category: "Other",
+    progress: 100,
+    credit: "",
+    tags: []
+  }
+  delete config.modrinth
 }
 
 globalThis.projectPath = path.join("projects", config.id)
@@ -127,7 +148,7 @@ for (const entry of fs.readdirSync("templates")) {
 
 // CurseForge
 
-if (settings.ewan && !project.ewanhowell?.ignore) {
+if (onWebsite()) {
   if (project.curseforge.id) {
     await curseforge.import()
     save()

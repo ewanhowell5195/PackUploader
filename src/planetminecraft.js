@@ -48,12 +48,16 @@ function addToQueue(entry) {
   fs.writeFileSync("data/queue.json", JSON.stringify(queue, null, 2))
 }
 
+function manageUrl(page) {
+  return `https://www.planetminecraft.com/account/manage/${projectType() === "map" ? "projects" : "texture-packs"}/${page}`
+}
+
 async function request(body, referrer, json = true) {
   referrer ??= project.planetminecraft.id
-  const { status, text } = await makePost(`https://www.planetminecraft.com/account/manage/texture-packs/${referrer}`, "https://www.planetminecraft.com/ajax.php", auth.planetminecraft, {
+  const { status, text } = await makePost(manageUrl(referrer), "https://www.planetminecraft.com/ajax.php", auth.planetminecraft, {
     "x-pmc-csrf-token": token,
     cookie: auth.planetminecraft,
-    Referer: `https://www.planetminecraft.com/account/manage/texture-packs/${referrer}`
+    Referer: manageUrl(referrer)
   }, body)
 
   const r = {
@@ -96,12 +100,42 @@ const categories = {
   Other: 27
 }
 
+const mapCategories = {
+  "3D Art": 10,
+  "Air Structure": 18,
+  "Challenge / Adventure": 87,
+  Complex: 42,
+  Educational: 117,
+  "Environment / Landscaping": 15,
+  "Land Structure": 11,
+  Minecart: 21,
+  Music: 85,
+  "Nether Structure": 16,
+  Piston: 88,
+  "Pixel Art": 9,
+  "Redstone Device": 14,
+  "Underground Structure": 12,
+  "Water Structure": 13,
+  Other: 17
+}
+
+function category() {
+  if (projectType() === "resourcepack") {
+    return categories[project.config.planetminecraft.category] ?? 27
+  }
+  const id = mapCategories[project.config.planetminecraft.category]
+  if (!id) {
+    throw new Error(`Planet Minecraft: Unknown map category "${project.config.planetminecraft.category}"`)
+  }
+  return id
+}
+
 export default {
+  url() {
+    return `https://www.planetminecraft.com/${projectType() === "map" ? "project" : "texture-pack"}/${project.planetminecraft.slug}`
+  },
   async getProject(allowLoggedOut) {
-    const { status, html } = await getHtml(
-      `https://www.planetminecraft.com/account/manage/texture-packs/${project.planetminecraft.id}`,
-      auth.planetminecraft
-    )
+    const { status, html } = await getHtml(manageUrl(project.planetminecraft.id), auth.planetminecraft)
 
     ratelimited({ status })
 
@@ -121,10 +155,7 @@ export default {
     return $
   },
   async getProjectDom() {
-    const { status, html } = await getHtml(
-      `https://www.planetminecraft.com/account/manage/texture-packs/${project.planetminecraft.id}`,
-      auth.planetminecraft
-    )
+    const { status, html } = await getHtml(manageUrl(project.planetminecraft.id), auth.planetminecraft)
 
     ratelimited({ status })
 
@@ -145,10 +176,7 @@ export default {
   async createProject() {
     // Get New Project
 
-    const { status, html } = await getHtml(
-      "https://www.planetminecraft.com/account/manage/texture-packs/item/new",
-      auth.planetminecraft
-    )
+    const { status, html } = await getHtml(manageUrl("item/new"), auth.planetminecraft)
 
     ratelimited({ status })
 
@@ -178,7 +206,7 @@ export default {
       const r = await request(makeForm({
         module: "tools/tags",
         target_type: "resource",
-        item_subject: 4,
+        item_subject: $("[name=subject_id]").val(),
         target_id: project.planetminecraft.id,
         term: tag,
         action: "tagAdd"
@@ -203,19 +231,21 @@ export default {
 
     save()
 
-    log(`Project URL: https://www.planetminecraft.com/texture-pack/${project.planetminecraft.slug}`)
+    log(`Project URL: ${this.url()}`)
   },
   async createForm($, tags, keepVersion) {
     let downloadLink
-    if (settings.ewan && !project.ewanhowell?.ignore) {
-      downloadLink = `https://ewanhowell.com/resourcepacks/${project.config.id}`
+    if (onWebsite()) {
+      downloadLink = `https://ewanhowell.com/${ewanhowell.folder()}/${project.config.id}`
     } else if (project.modrinth.id && settings.planetminecraft.prefer === "modrinth") {
-      downloadLink = `https://modrinth.com/resourcepack/${project.modrinth.slug}`
+      downloadLink = modrinth.url()
     } else if (project.curseforge.id) {
-      downloadLink = `https://www.curseforge.com/minecraft/texture-packs/${project.curseforge.slug}`
+      downloadLink = curseforge.url()
     } else {
-      downloadLink = `https://modrinth.com/resourcepack/${project.modrinth.slug}`
+      downloadLink = modrinth.url()
     }
+
+    const pack = projectType() === "resourcepack"
 
     const form = makeForm({
       member_id: $("[name=member_id]").val(),
@@ -226,7 +256,7 @@ export default {
       module_task: $("[name=module_task]").val(),
       server_id: "",
       title: project.config.name,
-      op0: resolutions[project.config.planetminecraft.resolution] ?? 1,
+      op0: pack ? resolutions[project.config.planetminecraft.resolution] ?? 1 : undefined,
       progress: project.config.planetminecraft.progress ?? 100,
       youtube: project.config.video ? project.config.video : undefined,
       description: await this.getDescription(),
@@ -243,8 +273,12 @@ export default {
       tag_ids: tags.join(),
       allowcomments: 1,
       saved_data: "",
-      "folder_id[]": categories[project.config.planetminecraft.category] ?? 27
+      "folder_id[]": category()
     })
+
+    if (!pack) {
+      return form
+    }
 
     // Minecraft version number
     if (keepVersion) {
@@ -303,7 +337,7 @@ export default {
 
     let i = 0
     for (const image of project.config.images) {
-      if (image.logo && ((settings.ewan && !project.ewanhowell?.ignore) || project.curseforge.id || project.modrinth.id)) continue
+      if (image.logo && (onWebsite() || project.curseforge.id || project.modrinth.id)) continue
       if (i > 14) break
       i++
       const r = await request(form, "item/new")
@@ -332,7 +366,7 @@ export default {
   async setImageDetails() {
     const $ = await this.getProject()
     const existing = $(".image_list > .thumbnail[id]").map((i, e) => $(e).data("media-item-id")).get()
-    const images = project.config.images.filter(e => !(e.logo && ((settings.ewan && !project.ewanhowell?.ignore) || project.curseforge.id || project.modrinth.id))).slice(0, 15)
+    const images = project.config.images.filter(e => !(e.logo && (onWebsite() || project.curseforge.id || project.modrinth.id))).slice(0, 15)
 
     if (existing.length !== images.length) {
       error(`Planet Minecraft has ${existing.length} images but the project has ${images.length}, so they cannot be paired up`)
@@ -413,10 +447,7 @@ export default {
       bbcode = fs.readFileSync(path.join("templates", "planetminecraft.bbcode"), "utf-8")
     }
 
-    bbcode = bbcode.replace(/{{\s*snippet:([a-z0-9_-]+)\s*}}/gi, (m, name) => {
-      const snippetPath = path.join("templates", "snippets", "planetminecraft", name + ".bbcode")
-      return fs.existsSync(snippetPath) ? fs.readFileSync(snippetPath, "utf-8") : "undefined"
-    })
+    bbcode = bbcode.replace(/{{\s*snippet:([a-z0-9_-]+)\s*}}/gi, (m, name) => readSnippet("planetminecraft", name, ".bbcode"))
 
     const replacements = Array.from(bbcode.matchAll(/{{\s*([a-z0-9_.\[\]]+)\s*}}/gi))
 
@@ -436,9 +467,9 @@ export default {
         }
         str = imageList.join("\n\n")
       } else if (replacement[1] === "logo") {
-        if (project.config.images.some(e => e.logo) && (logo || (settings.ewan && !project.ewanhowell?.ignore))) {
-          if (settings.ewan && !project.ewanhowell?.ignore) {
-            str = `[img width=${await ewanhowell.getLogoWidth()}]https://ewanhowell.com/assets/images/resourcepacks/${project.config.id}/logo.webp[/img]`
+        if (project.config.images.some(e => e.logo) && (logo || onWebsite())) {
+          if (onWebsite()) {
+            str = `[img width=${await ewanhowell.getLogoWidth()}]https://ewanhowell.com/assets/images/${ewanhowell.folder()}/${project.config.id}/logo.webp[/img]`
           } else {
             str = `[img width=${project.config.logoWidth ?? settings.logoWidth ?? 700}]${logo}[/img]`
           }
@@ -549,18 +580,22 @@ export default {
   async import() {
     const document = await this.getProjectDom()
 
+    const pack = projectType() === "resourcepack"
     const category = document.getElementById("folder_id[]").value
-    const resolution = document.getElementById("op0").value
 
-    config.planetminecraft.category = Object.entries(categories).find(e => e[1] == category)[0]
-    config.planetminecraft.resolution = Object.entries(resolutions).find(e => e[1] == resolution)[0]
+    config.planetminecraft.category = Object.entries(pack ? categories : mapCategories).find(e => e[1] == category)[0]
     config.planetminecraft.progress = parseInt(document.getElementById("progress").value)
     config.planetminecraft.credit = document.querySelector('input[name="credit"]').value
 
-    for (const check of document.querySelectorAll("#main_folder_modified .folder-item")) {
-      const input = check.querySelector("input")
-      const label = check.querySelector("label").textContent.toLowerCase()
-      config.planetminecraft.modifies[label] = input.checked || 0
+    if (pack) {
+      const resolution = document.getElementById("op0").value
+      config.planetminecraft.resolution = Object.entries(resolutions).find(e => e[1] == resolution)[0]
+
+      for (const check of document.querySelectorAll("#main_folder_modified .folder-item")) {
+        const input = check.querySelector("input")
+        const label = check.querySelector("label").textContent.toLowerCase()
+        config.planetminecraft.modifies[label] = input.checked || 0
+      }
     }
 
     config.planetminecraft.tags = Array.from(document.querySelectorAll("#item_tags .tag")).map(e => e.textContent.trim())
@@ -569,24 +604,26 @@ export default {
       config.name = document.querySelector('[name="title"]').value
       config.video = document.querySelector('[name="youtube"]').value || false
 
-      const version = document.getElementById("op1").selectedOptions[0].textContent.slice(10)
+      if (pack) {
+        const version = document.getElementById("op1").selectedOptions[0].textContent.slice(10)
 
-      config.versions = {
-        curseforge: {
-          type: "exact",
-          version: version
-        },
-        planetminecraft: {
-          type: "exact",
-          version: version
-        },
-        modrinth: {
-          type: "exact",
-          version: version
+        config.versions = {
+          curseforge: {
+            type: "exact",
+            version: version
+          },
+          planetminecraft: {
+            type: "exact",
+            version: version
+          },
+          modrinth: {
+            type: "exact",
+            version: version
+          }
         }
       }
-      
-      if (!settings.ewan || project.ewanhowell?.ignore) {
+
+      if (!onWebsite()) {
         const fileCounts = {}
         const imageData = Array.from(document.querySelectorAll(".image_list > .thumbnail")).map((e, i) => {
           const url = e.dataset.fullFilename
