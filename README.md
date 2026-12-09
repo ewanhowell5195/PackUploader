@@ -539,7 +539,7 @@ For mods and maps, `mainCategory` and the `additionalCategories` keys both come 
 
 **Tags:** Enable relevant tags (use `0` for false, `true` for true, `"featured"` for featured tags - you can have up to 3 featured tags). Mods use Modrinth's mod categories, eg `worldgen` or `utility`.
 
-**Environment:** Required for mods. Where the mod needs to be installed, one of: `client_and_server`, `client_only`, `client_only_server_optional`, `singleplayer_only`, `server_only`, `server_only_client_optional`, `dedicated_server_only`, `client_or_server`, `client_or_server_prefers_both`. See [Modrinth's environments](https://modrinth.com/news/article/new-environments/#new-system).
+**Environment:** Required for mods. Where the mod needs to be installed, one of: `client_and_server`, `client_only`, `client_only_server_optional`, `singleplayer_only`, `server_only`, `server_only_client_optional`, `dedicated_server_only`, `client_or_server`, `client_or_server_prefers_both`. See [Modrinth's environments](https://modrinth.com/news/article/new-environments/#new-system). It also sets CurseForge's file environment: `client_only` and `singleplayer_only` are Client, `dedicated_server_only` is Server, and the rest are both.
 
 <details>
  <summary>License: Choose one of</summary>

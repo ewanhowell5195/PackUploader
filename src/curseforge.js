@@ -124,6 +124,21 @@ const loaders = {
   neoforge: 10150
 }
 
+const environments = {
+  client: 9638,
+  server: 9639
+}
+
+const environmentSides = {
+  client_only: ["client"],
+  singleplayer_only: ["client"],
+  dedicated_server_only: ["server"]
+}
+
+function environmentVersions() {
+  return (environmentSides[project.config.modrinth.environment] ?? ["client", "server"]).map(e => environments[e])
+}
+
 function primaryCategory() {
   const id = types[projectType()].main[project.config.curseforge.mainCategory]
   if (!id) {
@@ -306,7 +321,7 @@ export default {
         file,
         oldest: matched[0],
         label: `${loaderNames[file.loader]} ${versionLabel(matched)}`,
-        gameVersions: matched.map(name => versions.find(e => e.name === name).id).concat(loaders[file.loader]),
+        gameVersions: matched.map(name => versions.find(e => e.name === name).id).concat(loaders[file.loader], environmentVersions()),
         relations: file.dependencies.length ? {
           projects: file.dependencies.map(slug => ({
             slug,
