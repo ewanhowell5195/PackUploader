@@ -1,0 +1,104 @@
+{
+  "config": {
+    "id": "entity-tester",
+    "type": "map",
+    "name": "Entity Tester",
+    "summary": "A world to test your entity textures and models!",
+    "description": [
+      "This map has every entity laid out in a small area for easy access for testing models and textures!",
+      "",
+      "There are three modes to choose from:",
+      "<ul><li>Normal - Display every entity in the game</li><li>Babies - Display the baby variants for entities that have them</li><li>Jockeys - Display all of the jockeys in the game</li></ul>"
+    ],
+    "optifine": false,
+    "video": "uScROs4RF6I",
+    "github": "https://github.com/ewanhowell5195/EntityTester",
+    "version": "1.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "26.2"
+      }
+    },
+    "images": [
+      {
+        "name": "Entities",
+        "description": "Entities",
+        "file": "entities",
+        "embed": true,
+        "featured": true
+      },
+      {
+        "name": "Entities2",
+        "description": "Entities2",
+        "file": "entities2",
+        "embed": true
+      },
+      {
+        "name": "Map",
+        "description": "Map",
+        "file": "map",
+        "embed": true
+      },
+      {
+        "name": "Variants",
+        "description": "Variants",
+        "file": "variants"
+      },
+      {
+        "name": "Settings",
+        "description": "Settings",
+        "file": "settings"
+      },
+      {
+        "name": "Floor Customisation",
+        "description": "Floor customisation",
+        "file": "floor_customisation"
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "creation",
+      "additionalCategories": {
+        "adventure": 0,
+        "creation": 0,
+        "gameMap": 0,
+        "moddedWorld": 0,
+        "parkour": 0,
+        "puzzle": 0,
+        "survival": 0
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Other",
+      "progress": 100,
+      "credit": "",
+      "tags": [
+        "cem",
+        "cemanimation",
+        "entities",
+        "entity",
+        "model",
+        "models",
+        "optifine",
+        "other",
+        "test",
+        "tester",
+        "tests",
+        "testworld",
+        "texture",
+        "textures",
+        "useful"
+      ]
+    }
+  },
+  "curseforge": {
+    "id": 402746,
+    "slug": "entity-tester"
+  },
+  "planetminecraft": {
+    "id": 4723965,
+    "slug": "entity-tester"
+  },
+  "modrinth": {}
+}
