@@ -10,6 +10,10 @@ globalThis.projectPath = path.join("projects", config.id)
 
 globalThis.project = JSON.parse(fs.readFileSync(projectPath + "/project.json"))
 
+if (projectType() === "map") {
+  config.version = nextMapVersion(project.config.version, config.versions?.curseforge)
+}
+
 if (project.config.version === config.version) {
   console.error(`Error: "${config.id}" is already at version ${config.version}`)
   await exit()

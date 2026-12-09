@@ -490,7 +490,7 @@ export default {
   },
   async submitLog(args) {
     const logForm = makeForm({
-      log_title: `Update v${args.version}`,
+      log_title: `Update ${releaseName(args.version)}`,
       content: args.changelog,
       module: "public/resource/manage",
       module_plugin: "log",

@@ -129,6 +129,19 @@ globalThis.projectType = () => {
 
 globalThis.supports = platform => projectTypes[projectType()].includes(platform)
 
+globalThis.releaseName = version => projectType() === "map" ? version : `v${version}`
+
+globalThis.nextMapVersion = (previous, target) => {
+  if (target?.type !== "exact" || !target.version) {
+    throw new Error(`Maps target a single game version, set versions.curseforge to { "type": "exact", "version": "<game version>" }`)
+  }
+  const match = previous?.match(/^(.+?)(?: - v(\d+)\.(\d+))?$/)
+  if (match?.[1] !== target.version) {
+    return target.version
+  }
+  return match[2] ? `${target.version} - v${match[2]}.${Number(match[3]) + 1}` : `${target.version} - v1.1`
+}
+
 globalThis.onWebsite = () => settings.ewan && !project.ewanhowell?.ignore && projectType() !== "mod"
 
 globalThis.readSnippet = (platform, name, extension) => {

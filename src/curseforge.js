@@ -353,7 +353,7 @@ export default {
     for (const upload of uploads) {
       const form = makeForm({
         metadata: {
-          displayName: `${project.config.name} - v${project.config.version}${upload.label ? ` (${upload.label})` : ""}`,
+          displayName: `${project.config.name} - ${releaseName(project.config.version)}${upload.label ? ` (${upload.label})` : ""}`,
           changelog: config.changelog ?? "Initial release",
           gameVersions: upload.gameVersions,
           releaseType: "release",
@@ -885,6 +885,9 @@ export default {
           type: "exact",
           version: gameVersion
         }
+      }
+      if (files[0]) {
+        config.version = files[0].displayName.startsWith(`${data.name} - `) ? files[0].displayName.slice(data.name.length + 3) : gameVersion
       }
     } else {
       config.versions = {

@@ -35,6 +35,10 @@ if (fs.existsSync(projectPath)) {
     fs.cpSync("data/create/logo.png", path.join(projectPath, "logo.png"))
   }
 }
+
+if (projectType() === "map") {
+  config.version = nextMapVersion(null, config.versions?.curseforge)
+}
 save()
 
 const templates = path.join(projectPath, "templates")

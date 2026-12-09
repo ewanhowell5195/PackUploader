@@ -341,6 +341,9 @@ To set a file's Minecraft versions yourself, add `gameVersions` to `create.json`
 
 On CurseForge, mod projects allow third party distribution, so they can be included in modpacks.
 
+### Maps
+A map targets a single game version, so `versions.curseforge` must use `"exact"`. Leave `version` out of `create.json` and `update.json`: the first release for a game version is versioned as the game version (eg `26.4`), and each later release for the same game version adds `- v1.1`, `- v1.2` and so on. Files are named `<name> - <version>` and Planet Minecraft update logs `Update <version>`.
+
 ## Required Files
 - `create.json` - Main configuration file for your project
 - The release files for your [project type](#project-types)
@@ -374,7 +377,7 @@ Any property in `create.json` can be used in description templates:
 - `optifine` - Set to `false` (used only for ewanhowell.com)
 - `video` - YouTube video ID only (not full URL), or `false` if none
 - `github` - Repository URL, or `false` if none
-- `version` - Version number for this release
+- `version` - Version number for this release (not used by maps, see [Maps](#maps))
 
 ### Version Targeting
 Configure which Minecraft versions your pack supports on each platform. Mods do not use this, and maps only use `curseforge`.
@@ -730,7 +733,7 @@ Configure your update settings:
 ### Settings
 - `id` - Your project identifier (must match existing project)
 - `changelog` - Description of changes in this update (supports `\n` for newlines)
-- `version` - New version number for this release
+- `version` - New version number for this release (not used by maps, see [Maps](#maps))
 - `versions` - Minecraft version targeting (same format as create script)
 - `skip` - Optional list of platforms to leave out of this update, e.g. `["planetminecraft"]`
 - `gameVersions`: optional, mods only, see [Mods](#mods)
