@@ -4,7 +4,7 @@
     "name": "Borderlined",
     "summary": "A pack that adds an outline to everything!",
     "description": [
-      "This pack recreates the look of Minecraft Dungeons, where every block has a lighter outline around its edges!",
+      "This pack adds a lighter outline around the edges of every block!",
       "Blocks connect to each other, so the outlines follow the shape of your builds and the terrain instead of every single block. Slabs, stairs, and other partial blocks connect too.",
       "This pack uses vanilla core shaders, so OptiFine is no longer needed.",
       "This pack is compatible with almost any other resource pack."
@@ -101,9 +101,7 @@
         "borders",
         "connected",
         "coreshaders",
-        "dungeons",
         "minecraft",
-        "minecraftdungeons",
         "outline",
         "shader",
         "simple",
