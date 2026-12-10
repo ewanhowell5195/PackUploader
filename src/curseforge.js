@@ -121,7 +121,8 @@ const types = {
 
 const loaders = {
   fabric: 7499,
-  neoforge: 10150
+  neoforge: 10150,
+  forge: 7498
 }
 
 const environments = {
@@ -369,7 +370,7 @@ export default {
       const form = makeForm({
         metadata: {
           displayName: `${project.config.name} - ${releaseName(project.config.version)}${upload.label ? ` (${upload.label})` : ""}`,
-          changelog: config.changelog ?? "Initial release",
+          changelog: upload.file.changelog ?? config.changelog ?? "Initial release",
           gameVersions: upload.gameVersions,
           releaseType: "release",
           relations: upload.relations

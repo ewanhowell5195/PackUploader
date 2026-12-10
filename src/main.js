@@ -244,13 +244,18 @@ function readModsToml(text) {
 
 globalThis.loaderNames = {
   fabric: "Fabric",
-  neoforge: "NeoForge"
+  neoforge: "NeoForge",
+  forge: "Forge"
+}
+
+const dependencySlugs = {
+  fabric: "fabric-api"
 }
 
 function readJar(name, buffer) {
   const entries = readZip(buffer)
   const fabric = entries.get("fabric.mod.json")
-  const neoforge = entries.get("META-INF/neoforge.mods.toml")
+  const toml = ["META-INF/neoforge.mods.toml", "META-INF/mods.toml"].find(e => entries.has(e))
   if (fabric) {
     const depends = JSON.parse(readZipFile(buffer, fabric).toString("utf8").replace(/^﻿/, "")).depends ?? {}
     if (!depends.minecraft) {
@@ -262,28 +267,28 @@ function readJar(name, buffer) {
       loader: "fabric",
       range: [].concat(depends.minecraft).join(" || "),
       matches: fabricMatcher(depends.minecraft),
-      dependencies: Object.keys(depends).filter(e => !["minecraft", "java", "fabricloader"].includes(e))
+      dependencies: Object.keys(depends).filter(e => !["minecraft", "java", "fabricloader"].includes(e)).map(e => dependencySlugs[e] ?? e)
     }
   }
-  if (neoforge) {
-    const dependencies = readModsToml(readZipFile(buffer, neoforge).toString("utf8"))
+  if (toml) {
+    const dependencies = readModsToml(readZipFile(buffer, entries.get(toml)).toString("utf8"))
     const minecraft = dependencies.find(e => e.modId === "minecraft")
     if (!minecraft?.versionRange) {
-      throw new Error(`${name} does not depend on a Minecraft version in its neoforge.mods.toml`)
+      throw new Error(`${name} does not depend on a Minecraft version in its ${toml}`)
     }
     return {
       name,
       buffer,
-      loader: "neoforge",
+      loader: dependencies.some(e => e.modId === "forge") ? "forge" : "neoforge",
       range: minecraft.versionRange,
       matches: mavenMatcher(minecraft.versionRange),
-      dependencies: dependencies.filter(e => (e.type ?? (e.mandatory === "true" ? "required" : "optional")) === "required" && !["minecraft", "neoforge", "java"].includes(e.modId)).map(e => e.modId)
+      dependencies: dependencies.filter(e => (e.type ?? (e.mandatory === "true" ? "required" : "optional")) === "required" && !["minecraft", "neoforge", "forge", "java"].includes(e.modId)).map(e => e.modId)
     }
   }
-  throw new Error(`${name} has no fabric.mod.json or META-INF/neoforge.mods.toml`)
+  throw new Error(`${name} has no fabric.mod.json, META-INF/neoforge.mods.toml or META-INF/mods.toml`)
 }
 
-globalThis.readRelease = (dir, gameVersions = {}) => {
+globalThis.readRelease = (dir, gameVersions = {}, changelogs = {}) => {
   const type = projectType()
   if (type === "resourcepack") {
     const buffer = fs.readFileSync(path.join(dir, "pack.zip"))
@@ -309,12 +314,14 @@ globalThis.readRelease = (dir, gameVersions = {}) => {
     console.error(`Error: ${dir} has no .jar files`)
     return
   }
-  const unknown = Object.keys(gameVersions).filter(e => !jars.includes(e))
-  if (unknown.length) {
-    console.error(`Error: gameVersions names files that are not in ${dir}: ${unknown.join(", ")}`)
-    return
+  for (const [key, names] of [["gameVersions", gameVersions], ["changelogs", changelogs]]) {
+    const unknown = Object.keys(names).filter(e => !jars.includes(e))
+    if (unknown.length) {
+      console.error(`Error: ${key} names files that are not in ${dir}: ${unknown.join(", ")}`)
+      return
+    }
   }
-  return jars.map(name => Object.assign(readJar(name, fs.readFileSync(path.join(dir, name))), { gameVersions: gameVersions[name] }))
+  return jars.map(name => Object.assign(readJar(name, fs.readFileSync(path.join(dir, name))), { gameVersions: gameVersions[name], changelog: changelogs[name] }))
 }
 
 globalThis.resolveGameVersions = (file, platform, versions) => {

@@ -330,12 +330,19 @@ Set `type` in `create.json` to one of these. Without it, the project is a resour
 ewanhowell.com support only applies to resource packs and maps.
 
 ### Mods
-Each `.jar` is uploaded as its own file. Its loader, Minecraft versions and required dependencies are read from its `fabric.mod.json` or `META-INF/neoforge.mods.toml`, so `versions` is not used. Fabric and NeoForge are supported. A required dependency is linked by its mod ID, which must be its slug on CurseForge and Modrinth (eg `fabric-api`).
+Each `.jar` is uploaded as its own file. Its loader, Minecraft versions and required dependencies are read from its `fabric.mod.json`, `META-INF/neoforge.mods.toml` or `META-INF/mods.toml`, so `versions` is not used. Fabric, NeoForge and Forge are supported. A required dependency is linked by its mod ID, which must be its slug on CurseForge and Modrinth (eg `fabric-api`), except the old Fabric API mod ID `fabric`, which links to `fabric-api`.
 
 To set a file's Minecraft versions yourself, add `gameVersions` to `create.json` or `update.json`, listing exact version IDs per file:
 ```json
 "gameVersions": {
   "mymod-fabric-26.3-1.0.0.jar": ["26.3", "26.3.1"]
+}
+```
+
+To give some files a different changelog, add `changelogs` to `update.json`. Files not listed get `changelog`:
+```json
+"changelogs": {
+  "mymod-fabric-26.3-1.1.0.jar": "No changes on 26.3"
 }
 ```
 
@@ -737,6 +744,7 @@ Configure your update settings:
 - `versions` - Minecraft version targeting (same format as create script)
 - `skip` - Optional list of platforms to leave out of this update, e.g. `["planetminecraft"]`
 - `gameVersions`: optional, mods only, see [Mods](#mods)
+- `changelogs`: optional, mods only, see [Mods](#mods)
 
 ---
 

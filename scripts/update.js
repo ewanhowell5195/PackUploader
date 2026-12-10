@@ -19,7 +19,7 @@ if (project.config.version === config.version) {
   await exit()
 }
 
-const files = readRelease("data/update", config.gameVersions)
+const files = readRelease("data/update", config.gameVersions, config.changelogs)
 
 if (!files) {
   await exit()

@@ -160,7 +160,7 @@ export default {
           data: {
             name: `${project.config.name} ${project.config.version} (${upload.label})`,
             version_number: upload.versionNumber,
-            changelog: config.changelog?.replaceAll("\n", "\n\n") ?? "Initial release",
+            changelog: (upload.file.changelog ?? config.changelog)?.replaceAll("\n", "\n\n") ?? "Initial release",
             dependencies: upload.dependencies,
             game_versions: upload.gameVersions,
             version_type: "release",
