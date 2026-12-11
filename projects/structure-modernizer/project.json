@@ -6,7 +6,8 @@
     "summary": "Turns Minecraft's hardcoded structures into datapack files, so you can edit them like any other jigsaw structure!",
     "description": [
       "Some of Minecraft's structures, like strongholds, nether fortresses, end cities and woodland mansions, have their layout hardcoded in Java instead of using jigsaw structure files, so datapacks cannot change how they generate. This mod rebuilds each one from templates, template pools and processor lists, and keeps its vanilla id.",
-      "Put a file at the same path in your own datapack and the structure changes, with no code needed. The structures follow the same rules as vanilla and look the same on average, but a seed will not give the exact same layout as vanilla."
+      "Put a file at the same path in your own datapack and the structure changes, with no code needed. The structures follow the same rules as vanilla and look the same on average, but a seed will not give the exact same layout as vanilla.",
+      "It is made for datapack creators and mod creators. Any datapack, or any mod with its own data files, can replace these files to change how the structures generate."
     ],
     "optifine": false,
     "video": false,
