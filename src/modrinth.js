@@ -303,13 +303,6 @@ export default {
       }
     }).then(e => e.json()).then(e => e.gallery)
   },
-  getStatus() {
-    return fetch(`https://api.modrinth.com/v2/project/${project.modrinth.id}`, {
-      headers: {
-        Authorization: auth.modrinth
-      }
-    }).then(e => e.json()).then(e => e.status)
-  },
   async setImageDetails() {
     const gallery = await this.getImages()
     const images = project.config.images.filter(e => !e.thumbnail && !(onWebsite() && e.logo))

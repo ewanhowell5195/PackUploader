@@ -29,17 +29,10 @@ if (data.curseforge && project.curseforge.id) {
 }
 
 if (data.modrinth && project.modrinth.id) {
-  const images = await modrinth.getImages()
-  const keep = await modrinth.getStatus() === "approved" ? [] : images.slice(-1)
-
-  await modrinth.removeImages(images.filter(e => !keep.includes(e)))
-
-  const deferred = await modrinth.uploadImages()
-
-  if (keep.length) {
-    await modrinth.removeImages(keep)
-    await modrinth.uploadImages(deferred)
-  }
+  // under review Modrinth refuses removals that shrink the gallery below its checks, so new images go up first
+  const old = await modrinth.getImages()
+  const duplicates = await modrinth.uploadImages()
+  await modrinth.removeImages(old.filter(e => !duplicates.some(image => image.name === e.title)))
 }
 
 if (data.planetminecraft && project.planetminecraft.id) {
