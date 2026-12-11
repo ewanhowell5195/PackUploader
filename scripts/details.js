@@ -95,25 +95,13 @@ if (data.images) {
         await modrinth.uploadIcon()
       }
 
-      // Modrinth refuses gallery deletions that would empty the gallery while a project is under review
-      const images = await modrinth.getImages()
-      const underReview = await modrinth.getStatus() !== "approved"
-      const keep = underReview ? images.slice(-1) : []
-
-      await modrinth.removeImages(images.filter(e => !keep.includes(e)))
-      console.log("Modrinth: Removed project images")
-
-      const deferred = await modrinth.uploadImages()
+      // under review Modrinth refuses removals that shrink the gallery below its checks, so new images go up first
+      const old = await modrinth.getImages()
+      const duplicates = await modrinth.uploadImages()
       console.log("Modrinth: Added project images")
 
-      // with a single image there is never a second one to hold the gallery open, so the kept one has to stay
-      if (keep.length && config.images.filter(e => !e.thumbnail && !e.logo).length > 1) {
-        await modrinth.removeImages(keep)
-        await modrinth.uploadImages(deferred)
-        console.log("Modrinth: Replaced the image kept for review")
-      } else if (keep.length) {
-        console.log("Modrinth: Kept the existing image, the gallery cannot be emptied while under review")
-      }
+      await modrinth.removeImages(old.filter(e => !duplicates.some(image => image.name === e.title)))
+      console.log("Modrinth: Removed old project images")
     }
   }
 

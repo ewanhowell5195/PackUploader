@@ -347,7 +347,7 @@ export default {
         }
       })
       if (!deleteRequest.ok) {
-        await error(`Failed to remove image "${image.title}"`, deleteRequest)
+        error(`Failed to remove image "${image.title}"`, `${deleteRequest.status} ${await deleteRequest.text()}`)
       }
       log(`Removed image "${image.title}"`)
     }
