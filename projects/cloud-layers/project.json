@@ -1,0 +1,161 @@
+{
+  "config": {
+    "type": "resourcepack",
+    "id": "cloud-layers",
+    "name": "Cloud Layers",
+    "summary": "Extra cloud layers above the vanilla ones!",
+    "description": [
+      "This pack adds two extra layers of clouds high above the vanilla ones, making the sky look a lot fuller and more detailed!",
+      "Each layer has its own cloud pattern, and the higher a layer is, the more see through it is, so you can see the layers stacking up into the distance."
+    ],
+    "optifine": false,
+    "video": false,
+    "github": "https://github.com/ewanhowell5195/CloudLayers",
+    "version": "1.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "after",
+        "version": "26.3",
+        "snapshots": false
+      },
+      "modrinth": {
+        "type": "after",
+        "version": "26.3",
+        "snapshots": false
+      },
+      "planetminecraft": {
+        "type": "latest"
+      }
+    },
+    "images": [
+      {
+        "name": "Lake",
+        "description": "The extra cloud layers over a lake",
+        "file": "lake",
+        "featured": true,
+        "embed": true
+      },
+      {
+        "name": "Above the Clouds",
+        "description": "The extra cloud layers from above the vanilla clouds",
+        "file": "above-the-clouds",
+        "embed": true
+      },
+      {
+        "name": "Sunset",
+        "description": "The cloud layers at sunset",
+        "file": "sunset",
+        "embed": true
+      },
+      {
+        "name": "Forest",
+        "description": "The cloud layers over a forest",
+        "file": "forest"
+      },
+      {
+        "name": "Snowy Taiga",
+        "description": "The cloud layers over a snowy taiga",
+        "file": "snowy-taiga"
+      },
+      {
+        "name": "Night",
+        "description": "The cloud layers at night",
+        "file": "night"
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "16x",
+      "additionalCategories": {
+        "animated": false,
+        "dataPacks": false,
+        "fontPacks": false,
+        "medieval": false,
+        "modSupport": false,
+        "modern": false,
+        "photoRealistic": false,
+        "steampunk": false,
+        "traditional": false,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Simplistic",
+      "resolution": "16",
+      "progress": 100,
+      "credit": "",
+      "modifies": {
+        "armor": 0,
+        "art": 0,
+        "environment": true,
+        "font": 0,
+        "gui": 0,
+        "items": 0,
+        "misc": 0,
+        "mobs": 0,
+        "particles": 0,
+        "terrain": 0,
+        "audio": 0,
+        "models": 0
+      },
+      "tags": [
+        "atmosphere",
+        "clouds",
+        "coreshaders",
+        "environment",
+        "layers",
+        "minecraft",
+        "shader",
+        "simple",
+        "sky",
+        "vanilla"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": true,
+        "32x": 0,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": 0,
+        "combat": 0,
+        "core-shaders": "featured",
+        "cursed": 0,
+        "decoration": true,
+        "entities": 0,
+        "environment": "featured",
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": 0,
+        "locale": 0,
+        "modded": 0,
+        "models": 0,
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": 0,
+        "tweaks": true,
+        "utility": 0,
+        "vanilla-like": "featured"
+      },
+      "license": "All Rights Reserved/No License"
+    }
+  },
+  "curseforge": {
+    "id": 1867960,
+    "slug": "cloud-layers"
+  },
+  "planetminecraft": {
+    "id": 7122303,
+    "slug": "cloud-layers"
+  },
+  "modrinth": {
+    "slug": "extra-cloud-layers",
+    "id": "x7vOEsIu"
+  }
+}
