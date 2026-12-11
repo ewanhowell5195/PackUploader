@@ -10,12 +10,10 @@ console.log(`Creating project: ${config.id}`)
 
 globalThis.projectPath = path.join("projects", config.id)
 
-let newProject
 if (fs.existsSync(projectPath)) {
   globalThis.project = JSON.parse(fs.readFileSync(projectPath + "/project.json"))
   globalThis.config = project.config
 } else {
-  newProject = true
   fs.mkdirSync(projectPath)
   globalThis.project = {
     config: config,
@@ -93,6 +91,12 @@ if (fs.existsSync(logoPath)) {
   })
 }
 
+const addToWebsite = onWebsite() && !ewanhowell.listed()
+
+if (addToWebsite) {
+  await ewanhowell.addImages()
+}
+
 // CurseForge
 
 if (supports("curseforge") && !project.curseforge.id) {
@@ -117,9 +121,8 @@ if (supports("modrinth") && !project.modrinth.id) {
 
 // Ewan Howell
 
-if (onWebsite() && newProject) {
+if (addToWebsite) {
   await ewanhowell.writeDetails()
-  await ewanhowell.addImages()
 
   console.log("Ewan Howell: Project fully created")
 }

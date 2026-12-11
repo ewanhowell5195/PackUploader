@@ -33,6 +33,9 @@ export default {
 
     return html.trim()
   },
+  listed() {
+    return fs.existsSync(path.join(sitePath, "json", folder(), project.config.id + ".json"))
+  },
   writeDetails() {
     const dataPath = path.join(sitePath, "json", folder(), project.config.id + ".json")
     
