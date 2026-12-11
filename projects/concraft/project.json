@@ -29,38 +29,43 @@
     },
     "images": [
       {
-        "name": "Forest",
-        "description": "Woodland with every block flattened to one colour",
-        "file": "forest",
+        "name": "Ice Spikes",
+        "description": "Ice spikes rising out of the snow in flat colour",
+        "file": "ice-spikes",
         "featured": true,
         "embed": true
       },
       {
         "name": "House",
-        "description": "A village house in flat colour",
+        "description": "A brick house with a garden in flat colour",
         "file": "house",
         "embed": true
       },
       {
-        "name": "Spruce Forest",
-        "description": "A spruce forest in flat colour",
-        "file": "spruce",
+        "name": "Beach",
+        "description": "A sandy shore under stone cliffs in flat colour",
+        "file": "beach",
         "embed": true
       },
       {
-        "name": "Nether",
-        "description": "The Nether, stripped back to solid colour",
-        "file": "nether"
+        "name": "Forest",
+        "description": "A forest hillside with every block flattened to one colour",
+        "file": "forest"
       },
       {
-        "name": "Crimson Forest",
-        "description": "The crimson forest in flat colour",
-        "file": "crimson"
+        "name": "Taiga",
+        "description": "Spruce trees and mossy boulders in flat colour",
+        "file": "taiga"
       },
       {
-        "name": "Warped Forest",
-        "description": "The warped forest in flat colour",
-        "file": "warped"
+        "name": "Old Growth Taiga",
+        "description": "Giant spruce trees over podzol and moss in flat colour",
+        "file": "old-growth-taiga"
+      },
+      {
+        "name": "Nether Portal",
+        "description": "A Nether portal surrounded by fire, stripped back to solid colour",
+        "file": "nether-portal"
       }
     ],
     "curseforge": {
