@@ -9,21 +9,20 @@
     "optifine": false,
     "video": "m9yx6oATSQM",
     "github": false,
-    "version": "2.0.0",
+    "version": "3.0.0",
     "versions": {
       "curseforge": {
-        "type": "exact",
-        "version": "1.16.2",
+        "type": "after",
+        "version": "26.3",
+        "snapshots": false
+      },
+      "modrinth": {
+        "type": "after",
+        "version": "26.3",
         "snapshots": false
       },
       "planetminecraft": {
-        "type": "exact",
-        "version": "1.16.2"
-      },
-      "modrinth": {
-        "type": "exact",
-        "version": "1.16.2",
-        "snapshots": false
+        "type": "latest"
       }
     },
     "images": [
