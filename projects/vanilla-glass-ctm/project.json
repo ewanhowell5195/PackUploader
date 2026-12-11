@@ -1,0 +1,169 @@
+{
+  "config": {
+    "type": "resourcepack",
+    "id": "vanilla-glass-ctm",
+    "name": "Vanilla Glass CTM",
+    "summary": "Connected glass with no OptiFine or mods needed!",
+    "description": [
+      "This pack makes glass connect together, so windows and walls made of glass look like one big pane instead of lots of separate blocks!",
+      "Glass blocks and glass panes both connect, including stained glass and tinted glass.",
+      "This pack uses vanilla core shaders, so OptiFine is not needed."
+    ],
+    "optifine": false,
+    "video": false,
+    "github": false,
+    "version": "1.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "26.4",
+        "snapshots": false
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "26.4",
+        "snapshots": false
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "26.4"
+      }
+    },
+    "images": [
+      {
+        "name": "Lake House",
+        "description": "A wooden house on the water with glass walls on every floor",
+        "file": "lake-house",
+        "featured": true,
+        "embed": true
+      },
+      {
+        "name": "White House",
+        "description": "A white house with glass filling the gaps in its walls",
+        "file": "white-house",
+        "embed": true
+      },
+      {
+        "name": "Hillside",
+        "description": "A room built into a hillside with a glass front",
+        "file": "hillside",
+        "embed": true
+      },
+      {
+        "name": "Wynem Tower",
+        "description": "The tall glass windows of Wynem Tower",
+        "file": "wynem-tower"
+      },
+      {
+        "name": "Terrace",
+        "description": "Glass pane doors onto a poolside terrace",
+        "file": "terrace"
+      },
+      {
+        "name": "Red Roof",
+        "description": "Glass windows under a red roof",
+        "file": "red-roof"
+      },
+      {
+        "name": "Living Room",
+        "description": "A living room with a full glass window wall",
+        "file": "living-room"
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "16x",
+      "additionalCategories": {
+        "animated": false,
+        "dataPacks": false,
+        "fontPacks": false,
+        "medieval": false,
+        "modSupport": false,
+        "modern": false,
+        "photoRealistic": false,
+        "steampunk": false,
+        "traditional": false,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Simplistic",
+      "resolution": "16",
+      "progress": 100,
+      "credit": "",
+      "modifies": {
+        "armor": 0,
+        "art": 0,
+        "environment": 0,
+        "font": 0,
+        "gui": 0,
+        "items": 0,
+        "misc": 0,
+        "mobs": 0,
+        "particles": 0,
+        "terrain": true,
+        "audio": 0,
+        "models": true
+      },
+      "tags": [
+        "connected",
+        "coreshaders",
+        "ctm",
+        "glass",
+        "minecraft",
+        "panes",
+        "shader",
+        "simple",
+        "simplistic",
+        "vanilla",
+        "windows"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": true,
+        "32x": 0,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": "featured",
+        "combat": 0,
+        "core-shaders": "featured",
+        "cursed": 0,
+        "decoration": true,
+        "entities": 0,
+        "environment": 0,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": 0,
+        "locale": 0,
+        "modded": 0,
+        "models": true,
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": 0,
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": "featured"
+      },
+      "license": "All Rights Reserved/No License"
+    }
+  },
+  "curseforge": {
+    "id": 1866695,
+    "slug": "vanilla-glass-ctm"
+  },
+  "planetminecraft": {
+    "id": 7051767,
+    "slug": "vanilla-glass-ctm"
+  },
+  "modrinth": {
+    "id": "EAEfRIvx",
+    "slug": "vanilla-glass-ctm"
+  }
+}
