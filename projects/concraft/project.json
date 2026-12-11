@@ -4,7 +4,9 @@
     "name": "Concraft",
     "summary": "A Flat, Concrete Like Resource Pack",
     "description": [
-      "This pack turns every block texture into a 1x1 resolution, resulting in a Concrete appearance."
+      "This pack turns every texture into a 1x1 resolution, resulting in a flat, Concrete like appearance!",
+      "Blocks, items, entities, and particles all get flattened. It also works on top of other resource packs, as the textures are flattened in game rather than replaced.",
+      "This pack uses vanilla core shaders, so OptiFine is not needed."
     ],
     "optifine": false,
     "video": "m9yx6oATSQM",
