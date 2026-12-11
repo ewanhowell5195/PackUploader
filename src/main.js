@@ -96,6 +96,8 @@ globalThis.readZipFile = (buffer, entry) => {
   return entry.method === 0 ? data : zlib.inflateRawSync(data)
 }
 
+globalThis.packHasShaders = buffer => Array.from(readZip(buffer).keys()).some(name => /(^|\/)assets\/[^/]+\/shaders\//.test(name))
+
 globalThis.validatePack = buffer => {
   const entries = readZip(buffer)
   const mcmeta = entries.get("pack.mcmeta")

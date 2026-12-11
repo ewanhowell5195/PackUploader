@@ -329,6 +329,8 @@ Set `type` in `create.json` to one of these. Without it, the project is a resour
 
 ewanhowell.com support only applies to resource packs and maps.
 
+A resource pack whose `pack.zip` contains a `shaders` folder is uploaded to Modrinth with the Vanilla Shader loader as well as Minecraft, so it is listed as a shader too.
+
 ### Mods
 Each `.jar` is uploaded as its own file. Its loader, Minecraft versions and required dependencies are read from its `fabric.mod.json`, `META-INF/neoforge.mods.toml` or `META-INF/mods.toml`, so `versions` is not used. Fabric, NeoForge and Forge are supported. A required dependency is linked by its mod ID, which must be its slug on CurseForge and Modrinth (eg `fabric-api`), except the old Fabric API mod ID `fabric`, which links to `fabric-api`.
 

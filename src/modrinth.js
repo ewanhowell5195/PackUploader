@@ -227,7 +227,7 @@ export default {
         dependencies: [],
         game_versions: versions,
         version_type: "release",
-        loaders: ["minecraft"],
+        loaders: projectType() === "resourcepack" && packHasShaders(config.files[0].buffer) ? ["minecraft", "vanilla"] : ["minecraft"],
         featured: false,
         project_id: project.modrinth.id,
         file_parts: ["file"],
