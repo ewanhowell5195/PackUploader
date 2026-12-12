@@ -11,14 +11,14 @@ function folder() {
 export default {
   folder,
   getDescription() {
-    const templatePath = path.join("projects", project.config.id, "templates", "ewanhowell.html")
+    const templatePath = path.join("projects", project.config.id, "templates", "ewanhowell.md")
     if (!fs.existsSync(templatePath)) {
       return project.config.description.join("\n\n")
     }
 
-    let html = fs.readFileSync(templatePath, "utf-8")
+    let text = fs.readFileSync(templatePath, "utf-8")
 
-    for (const replacement of Array.from(html.matchAll(/{{\s*([a-z0-9_.\[\]]+)\s*}}/gi))) {
+    for (const replacement of Array.from(text.matchAll(/{{\s*([a-z0-9_.\[\]]+)\s*}}/gi))) {
       let str
       if (replacement[1] === "description") {
         str = project.config.description.join("\n\n")
@@ -28,10 +28,10 @@ export default {
           str = "undefined"
         }
       }
-      html = html.replaceAll(replacement[0], str)
+      text = text.replaceAll(replacement[0], str)
     }
 
-    return html.trim()
+    return text.trim()
   },
   listed() {
     return fs.existsSync(path.join(sitePath, "json", folder(), project.config.id + ".json"))
@@ -49,10 +49,18 @@ export default {
     data.optifine = project.config.optifine || undefined
     data.video = project.config.video || undefined
     data.images = project.config.images.filter(e => !e.thumbnail && !e.logo).map(e => e.file)
-    data.downloads ??= []
-    data.downloads[0] = {
-      text: "Download",
-      link: projectType() === "map" ? curseforge.url() : modrinth.url()
+    if (projectType() === "map") {
+      data.downloads ??= []
+      data.downloads[0] = {
+        text: "Download",
+        link: curseforge.url()
+      }
+    } else {
+      data.downloads ??= [{}]
+      Object.assign(data.downloads[0], {
+        modrinth: project.modrinth?.slug ? modrinth.url() : undefined,
+        curseforge: project.curseforge?.slug ? curseforge.url() : undefined
+      })
     }
 
     fs.writeFileSync(dataPath, JSON.stringify(data, null, 2))
@@ -91,7 +99,7 @@ export default {
   },
   async import() {
     const resourcePacks = JSON.parse(fs.readFileSync(path.join(sitePath, "json", folder() + ".json")))
-    const info = resourcePacks.categories.flatMap(e => e.entries).find(e => e.id === config.id)
+    const info = (resourcePacks.entries ?? resourcePacks.categories.flatMap(e => e.entries)).find(e => e.id === config.id)
     const data = JSON.parse(fs.readFileSync(path.join(sitePath, "json", folder(), config.id + ".json")))
     config.name = info.name ?? info.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
     config.summary = data.subtitle
