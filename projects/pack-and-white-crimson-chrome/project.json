@@ -133,7 +133,7 @@
         "realistic": 0,
         "simplistic": 0,
         "themed": "featured",
-        "tweaks": true,
+        "tweaks": 0,
         "utility": 0,
         "vanilla-like": "featured"
       },
