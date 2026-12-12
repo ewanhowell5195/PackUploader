@@ -4,23 +4,26 @@
     "name": "Pack & White: Crimson Chrome",
     "summary": "The Black & White pack where only the colour red remains!",
     "description": [
-      "This resource pack makes all the in game textures black and white, except for the red block."
+      "This pack is the regular vanilla Minecraft, but everything is now black and white, except for anything red!",
+      "This pack is compatible with almost any other resource pack.",
+      "Fabulous graphics are optional, but recommended for the full effect!"
     ],
     "video": false,
     "github": false,
-    "version": "1.0.0",
+    "version": "2.0.0",
     "versions": {
       "curseforge": {
-        "type": "exact",
-        "version": "1.16"
-      },
-      "planetminecraft": {
-        "type": "exact",
-        "version": "1.16"
+        "type": "after",
+        "version": "1.21.9",
+        "snapshots": false
       },
       "modrinth": {
-        "type": "exact",
-        "version": "1.16"
+        "type": "after",
+        "version": "1.21.9",
+        "snapshots": false
+      },
+      "planetminecraft": {
+        "type": "latest"
       }
     },
     "images": [
@@ -59,7 +62,7 @@
         "modSupport": 0,
         "modern": 0,
         "photoRealistic": 0,
-        "traditional": 0,
+        "traditional": true,
         "miscellaneous": true
       },
       "license": "All Rights Reserved"
@@ -113,35 +116,30 @@
         "256x": 0,
         "512x+": 0,
         "audio": 0,
-        "blocks": 0,
+        "blocks": true,
         "combat": 0,
-        "core-shaders": 0,
+        "core-shaders": "featured",
         "cursed": 0,
         "decoration": 0,
-        "entities": 0,
+        "entities": true,
         "environment": 0,
-        "equipment": 0,
+        "equipment": true,
         "fonts": 0,
         "gui": 0,
-        "items": 0,
+        "items": true,
         "locale": 0,
         "modded": 0,
         "models": 0,
         "realistic": 0,
         "simplistic": 0,
         "themed": "featured",
-        "tweaks": 0,
+        "tweaks": true,
         "utility": 0,
-        "vanilla-like": true
+        "vanilla-like": "featured"
       },
       "license": "All Rights Reserved/No License"
     },
-    "requirements": {
-      "level": "optional",
-      "fabric": [
-        "polytone"
-      ]
-    }
+    "requirements": false
   },
   "curseforge": {
     "id": 1868659,
