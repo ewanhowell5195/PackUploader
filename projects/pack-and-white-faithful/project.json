@@ -1,0 +1,158 @@
+{
+  "config": {
+    "id": "pack-and-white-faithful",
+    "name": "Pack & White: Faithful",
+    "summary": "The black and white resource pack.\nNow in 32x!",
+    "description": [
+      "**This pack is deprecated. The main pack now supports overlaying other resource packs.**",
+      "This pack is the regular vanilla Minecraft, but everything is now black and white!",
+      "This pack makes all the blocks, items, entities, and ui completely black and white!"
+    ],
+    "video": false,
+    "github": false,
+    "version": "1.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "1.16.3"
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "1.16.3"
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "1.16.3"
+      }
+    },
+    "images": [
+      {
+        "name": "House",
+        "description": "House",
+        "file": "house",
+        "embed": true
+      },
+      {
+        "name": "Entities",
+        "description": "Entities",
+        "file": "entities",
+        "embed": true,
+        "featured": true
+      },
+      {
+        "name": "Menu",
+        "description": "Menu",
+        "file": "menu",
+        "embed": true
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "32x",
+      "additionalCategories": {
+        "animated": 0,
+        "dataPacks": 0,
+        "fontPacks": 0,
+        "medieval": 0,
+        "modSupport": 0,
+        "modern": 0,
+        "photoRealistic": 0,
+        "traditional": 0,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Experimental",
+      "resolution": "32",
+      "progress": 100,
+      "credit": "Faithful",
+      "modifies": {
+        "armor": true,
+        "art": true,
+        "environment": true,
+        "font": 0,
+        "gui": true,
+        "items": true,
+        "misc": true,
+        "mobs": true,
+        "particles": true,
+        "terrain": 0,
+        "audio": 0,
+        "models": 0
+      },
+      "tags": [
+        "addon",
+        "armor",
+        "art",
+        "black",
+        "blackandwhite",
+        "environment",
+        "experimental",
+        "faithful",
+        "faithful32",
+        "faithful32x",
+        "faithfuladdon",
+        "faithfulx32",
+        "gui",
+        "items",
+        "misc",
+        "mobs",
+        "old",
+        "particles",
+        "simplistic",
+        "stylised",
+        "stylized",
+        "white"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": 0,
+        "32x": true,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": 0,
+        "combat": 0,
+        "core-shaders": 0,
+        "cursed": 0,
+        "decoration": 0,
+        "entities": 0,
+        "environment": 0,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": 0,
+        "locale": 0,
+        "modded": 0,
+        "models": 0,
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": "featured",
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": true
+      },
+      "license": "All Rights Reserved/No License"
+    },
+    "fabric": [
+      "polytone"
+    ]
+  },
+  "curseforge": {
+    "id": null,
+    "slug": "pack-and-white-faithful"
+  },
+  "planetminecraft": {
+    "id": 4820294,
+    "slug": "pack-amp-white-faithful"
+  },
+  "modrinth": {
+    "id": null,
+    "slug": "pack-and-white-faithful"
+  }
+}

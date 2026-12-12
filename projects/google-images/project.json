@@ -1,0 +1,151 @@
+{
+  "config": {
+    "id": "google-images",
+    "name": "Google Images",
+    "summary": "Every texture is a Google image!",
+    "description": [
+      "This pack changes every texture in the game into a Google Image.",
+      "It was not as simple as making a program to take textures from google. I am pretty sure I now hold a world record for the number of Google Captchas solved in 4 hours."
+    ],
+    "video": "gT_BS_aZHeY",
+    "github": false,
+    "version": "1.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "1.17.1"
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "1.17.1"
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "1.17.1"
+      }
+    },
+    "images": [
+      {
+        "name": "House",
+        "description": "House",
+        "file": "house",
+        "embed": true,
+        "featured": true
+      },
+      {
+        "name": "Farm",
+        "description": "Farm",
+        "file": "farm",
+        "embed": true
+      },
+      {
+        "name": "Forest",
+        "description": "Forest",
+        "file": "forest",
+        "embed": true
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "512x and Higher",
+      "additionalCategories": {
+        "animated": 0,
+        "dataPacks": 0,
+        "fontPacks": 0,
+        "medieval": 0,
+        "modSupport": 0,
+        "modern": 0,
+        "photoRealistic": 0,
+        "traditional": 0,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Experimental",
+      "resolution": "1024",
+      "progress": 100,
+      "credit": "Google",
+      "modifies": {
+        "armor": true,
+        "art": true,
+        "environment": true,
+        "font": 0,
+        "gui": true,
+        "items": true,
+        "misc": true,
+        "mobs": true,
+        "particles": true,
+        "terrain": 0,
+        "audio": 0,
+        "models": true
+      },
+      "tags": [
+        "armor",
+        "art",
+        "cursed",
+        "environment",
+        "experimental",
+        "google",
+        "googleimages",
+        "gui",
+        "hd",
+        "highres",
+        "highresolution",
+        "images",
+        "items",
+        "misc",
+        "mobs",
+        "models",
+        "optifine",
+        "particles"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": 0,
+        "32x": 0,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": true,
+        "audio": 0,
+        "blocks": 0,
+        "combat": 0,
+        "core-shaders": 0,
+        "cursed": "featured",
+        "decoration": 0,
+        "entities": 0,
+        "environment": 0,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": 0,
+        "locale": 0,
+        "modded": 0,
+        "models": 0,
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": 0,
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": 0
+      },
+      "license": "All Rights Reserved/No License"
+    },
+    "fabric": []
+  },
+  "curseforge": {
+    "id": null,
+    "slug": "google-images"
+  },
+  "planetminecraft": {
+    "id": 5287403,
+    "slug": "google-images"
+  },
+  "modrinth": {
+    "id": null,
+    "slug": "google-images"
+  }
+}
