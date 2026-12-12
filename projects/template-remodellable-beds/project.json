@@ -104,7 +104,7 @@
         "audio": 0,
         "blocks": true,
         "combat": 0,
-        "core-shaders": true,
+        "core-shaders": 0,
         "cursed": 0,
         "decoration": 0,
         "entities": "featured",

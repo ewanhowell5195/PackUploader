@@ -126,7 +126,7 @@
         "modded": 0,
         "models": true,
         "realistic": 0,
-        "simplistic": true,
+        "simplistic": 0,
         "themed": 0,
         "tweaks": "featured",
         "utility": "featured",
