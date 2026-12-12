@@ -46,6 +46,7 @@
       }
     ],
     "curseforge": {
+      "name": "Google Images Pack",
       "mainCategory": "512x and Higher",
       "additionalCategories": {
         "animated": 0,
@@ -137,15 +138,15 @@
     "requirements": false
   },
   "curseforge": {
-    "id": null,
-    "slug": "google-images"
+    "id": 1870722,
+    "slug": "google-images-pack"
   },
   "planetminecraft": {
     "id": 5287403,
     "slug": "google-images"
   },
   "modrinth": {
-    "id": null,
+    "id": "YsepAxYA",
     "slug": "google-images"
   }
 }
