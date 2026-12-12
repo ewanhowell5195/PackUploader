@@ -160,7 +160,8 @@
   },
   "planetminecraft": {
     "id": 7051767,
-    "slug": "vanilla-glass-ctm"
+    "slug": "vanilla-glass-ctm",
+    "live": false
   },
   "modrinth": {
     "id": "EAEfRIvx",

@@ -311,6 +311,20 @@ export default {
   url() {
     return `https://www.curseforge.com/minecraft/${types[projectType()].path}/${project.curseforge.slug}`
   },
+  async approved() {
+    const r = await fetch(`https://authors.curseforge.com/_api/projects/${project.curseforge.id}`, {
+      headers: {
+        cookie: auth.curseforge.cookie
+      }
+    })
+
+    if (!r.ok) {
+      await error("Failed getting project details", r)
+    }
+
+    // 4 is the author API's Approved status
+    return (await r.json()).status === 4
+  },
   async prepareMod() {
     const versions = await gameVersions()
     const names = versions.map(e => e.name)

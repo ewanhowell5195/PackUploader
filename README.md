@@ -33,6 +33,7 @@ PackUploader is an automation tool that streamlines the process of publishing Mi
 - [Updating Projects](#updating-projects)
 - [Editing Project Details](#editing-project-details)
 - [The Queue](#the-queue)
+- [Going Live](#going-live)
 
 ---
 
@@ -792,3 +793,11 @@ The same happens if your Planet Minecraft `pmc_autologin` cookie has expired. Th
 ## Usage
 1. Have a project be added to the queue. You will be told when this happens
 1. Double-click `run\queue.bat` to process your queue
+
+---
+
+# Going Live
+
+New Planet Minecraft projects are created as drafts, and are marked with `"live": false` in the `planetminecraft` section of their `project.json`. Set it on a project by hand to add one that was made some other way.
+
+Running `run\live.bat` checks every marked project, and sets it live on Planet Minecraft once its CurseForge and Modrinth projects are both approved. Projects still waiting are listed with the store they are waiting on.

@@ -132,6 +132,9 @@ if (addToWebsite) {
 if (supports("planetminecraft") && !project.planetminecraft.id) {
   await planetminecraft.createProject()
 
+  project.planetminecraft.live = false
+  save()
+
   console.log("Planet Minecraft: Project fully created")
 }
 

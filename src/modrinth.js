@@ -50,6 +50,19 @@ export default {
   url() {
     return `https://modrinth.com/${projectType() === "mod" ? "mod" : "resourcepack"}/${project.modrinth.slug}`
   },
+  async approved() {
+    const r = await fetch(`https://api.modrinth.com/v2/project/${project.modrinth.id}`, {
+      headers: {
+        Authorization: auth.modrinth
+      }
+    })
+
+    if (!r.ok) {
+      error("Failed getting project details", `${r.status} ${await r.text()}`)
+    }
+
+    return (await r.json()).status === "approved"
+  },
   async createProject() {
     const slug = project.modrinth.slug ?? project.config.id
     const taken = await fetch(`https://api.modrinth.com/v2/project/${slug}`, {

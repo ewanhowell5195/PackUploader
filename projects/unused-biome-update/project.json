@@ -148,7 +148,8 @@
   },
   "planetminecraft": {
     "id": 7122307,
-    "slug": "unused-biome-update"
+    "slug": "unused-biome-update",
+    "live": false
   },
   "modrinth": {
     "id": "J3Pqd9tI",
