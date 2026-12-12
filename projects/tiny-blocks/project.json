@@ -8,7 +8,13 @@
       "Blocks that are not full cubes are made of tiny blocks too, from fences, stairs and slabs to pistons, redstone, rails, bells and campfires.",
       "Chests, banners, heads, shulker boxes and other block entities need OptiFine or Entity Model Features to show as tiny blocks."
     ],
-    "optifine": "OptiFine or Entity Model Features is needed for chests, banners, heads and other block entities.",
+    "requirements": {
+      "level": "optional",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "JIqoX6-L9fY",
     "github": false,
     "version": "2.0.0",

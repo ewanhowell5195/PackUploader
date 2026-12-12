@@ -6,7 +6,13 @@
     "description": [
       "This is a resource pack that is perfect for Christmas and Winter Time as it makes the entire world snowy! A lot of other christmas references are in there too, such as Candy Cane Fences."
     ],
-    "optifine": "OptiFine is used to add support for remodelling entities.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "w-ZKOcfPeNA",
     "github": false,
     "version": "3.1.0",

@@ -6,7 +6,13 @@
     "description": [
       "This pack makes it so that every pixel in a texture is a block texture!"
     ],
-    "optifine": "OptiFine is optional, but the water may look strange without it.",
+    "requirements": {
+      "level": "optional",
+      "fabric": [
+        "continuity",
+        "polytone"
+      ]
+    },
     "video": "-6vtWeUxWeU",
     "github": "https://github.com/ewanhowell5195/pixelBlocks",
     "version": "2.8.0",

@@ -9,7 +9,7 @@
       "It only applies in first person, meaning items stay solid in your inventory, on the ground, and in item frames.",
       "This way they can stay regular size, but not obscure your vision."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "HF9kb62A9xs",
     "github": false,
     "version": "2.1.0",

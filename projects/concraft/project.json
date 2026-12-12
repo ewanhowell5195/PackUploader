@@ -8,7 +8,7 @@
       "Blocks, items, entities, and particles all get flattened. It also works on top of other resource packs, as the textures are flattened in game rather than replaced.",
       "This pack uses vanilla core shaders, so OptiFine is not needed."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "m9yx6oATSQM",
     "github": false,
     "version": "3.0.1",

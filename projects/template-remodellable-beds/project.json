@@ -7,7 +7,7 @@
       "In vanilla Minecraft, the bed models cannot be remodelled as they are entity models. This resource pack changes beds so that they can be remodelled using regular block models!",
       "A bonus feature is that beds no longer have a short render distance. They will render all the way to the edge of the main render distance."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": false,
     "version": "1.2.0",

@@ -6,7 +6,7 @@
     "description": [
       "This resource pack contains all the normally greyscaled textures in their coloured format, so that it is easy to use them for whatever you need to use them for."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": "https://github.com/ewanhowell5195/TemplateGreen",
     "version": "1.9.0",

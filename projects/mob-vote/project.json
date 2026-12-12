@@ -7,7 +7,13 @@
       "This pack adds 6 entities from the mob votes, excluding the Phantom and Glow Squid as they are already in the game.",
       "Entities:\n- The Lurker - Random squid spawn\n- The Great Hunger - Random spider spawn\n- The Blaze Knight - Random blaze spawn\n- The Iceologer - Evokers spawned in cold biomes\n- The Moobloom - Cows sspawned in flower biomes\n- The Glare - Random bee spawn"
     ],
-    "optifine": "OptiFine is used to add support for custom entity models and random entity textures.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "SeSEVDqPE9c",
     "github": false,
     "version": "1.3.0",

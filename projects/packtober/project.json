@@ -6,7 +6,13 @@
     "description": [
       "A halloween themed pack that turns bows into trumpets and double chests into coffins, then fills the world with graves, ghosts, pumpkins and skeletons."
     ],
-    "optifine": "OptiFine is used to add support for remodelling entities.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "PAYQjrzt1vI",
     "github": false,
     "version": "4.0.0",

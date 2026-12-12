@@ -6,7 +6,13 @@
     "description": [
       "This pack is made entirely from suggestions and ideas from the community."
     ],
-    "optifine": "OptiFine is used to add support for custom entity models and emissive textures.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "oi1UdNojCUk",
     "github": false,
     "version": "6.0.0",

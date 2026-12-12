@@ -12,7 +12,7 @@
       "Through our innovative edge-detection algorithms and proprietary pixel mapping technology, we've unlocked hidden details the original developers always intended you to see, but were limited by the technology of their time.",
       "Welcome to the future of Minecraft texturing - where bleeding-edge technology meets faithful representation in perfect harmony."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "OLCdC13p2zM",
     "github": false,
     "version": "1.2.0",

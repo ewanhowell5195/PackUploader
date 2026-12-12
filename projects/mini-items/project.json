@@ -6,7 +6,7 @@
     "description": [
       "This pack changes the size of items while held in hand making them less obtrusive, perfect for combat or small screens!"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "cOXiETe9FYA",
     "github": "https://github.com/ewanhowell5195/MiniItems",
     "version": "1.10.0",

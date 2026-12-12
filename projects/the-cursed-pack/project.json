@@ -7,7 +7,7 @@
       "This pack curses the game by swapping a load of textures around.",
       "Cows become pigs and pigs become cows. Sheep become chickens and chickens become sheep. Endermen become turtles and turtles become endermen. Ghasts become blazes and blazes become ghasts. Guardians become bees, villagers become Steve, and diamonds and coal trade places."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "jRM_BhxIaTQ",
     "github": false,
     "version": "2.0.0",

@@ -6,7 +6,7 @@
     "description": [
       "This pack uses the new 1.21.2 equipment models feature to disable the cape texture from showing on the elytra!"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": false,
     "version": "1.5.0",

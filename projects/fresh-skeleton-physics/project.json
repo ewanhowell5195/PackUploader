@@ -7,7 +7,13 @@
       "This pack makes it so that when any of the skeleton entities die, instead of falling over to the side like normal, they collapse into a pile of bones!",
       "Now with Fresh Animations support! This pack is fully compatible with Fresh Animations!"
     ],
-    "optifine": "OptiFine is used to add support for custom entity models",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "E-mUOjjhp5A",
     "github": false,
     "version": "2.1.0",

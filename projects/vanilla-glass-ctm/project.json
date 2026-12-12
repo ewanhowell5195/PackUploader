@@ -9,7 +9,7 @@
       "Glass blocks and glass panes both connect, including stained glass and tinted glass.",
       "This pack uses vanilla core shaders, so OptiFine is not needed."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": false,
     "version": "1.0.0",

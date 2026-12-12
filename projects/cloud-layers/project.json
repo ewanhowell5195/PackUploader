@@ -8,7 +8,7 @@
       "This pack adds two extra layers of clouds high above the vanilla ones, making the sky look a lot fuller and more detailed!",
       "Each layer has its own cloud pattern, and the higher a layer is, the more see through it is, so you can see the layers stacking up into the distance."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": "https://github.com/ewanhowell5195/CloudLayers",
     "version": "1.0.0",

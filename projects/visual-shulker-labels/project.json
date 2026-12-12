@@ -7,7 +7,7 @@
       "This pack makes it so that you can give a shulker box an item name and the shulker gets a visual label of the item on it!",
       "Shulkers must be named to exactly match the name of the item you wish it to display. Names are case sensitive, but fully lowercase and fully uppercase are also supported!"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "WUfUnJDw7IU",
     "github": "https://github.com/ewanhowell5195/VisualShulkerLabels",
     "version": "2.0.0",

@@ -383,7 +383,7 @@ Any property in `create.json` can be used in description templates:
 - `name` - Display name of your project
 - `summary` - Short description
 - `description` - Array of description paragraphs (each array entry is a paragraph, use `\n` for newlines within paragraphs)
-- `optifine` - Set to `false` (used only for ewanhowell.com)
+- `requirements` - `false`, or `{ "level": "required" | "optional", "fabric": [...] }` where `fabric` lists the Modrinth slugs of the Fabric mods that replace OptiFine, eg `["entity-model-features", "entitytexturefeatures"]` (used only for ewanhowell.com)
 - `video` - YouTube video ID only (not full URL), or `false` if none
 - `github` - Repository URL, or `false` if none
 - `version` - Version number for this release (not used by maps, see [Maps](#maps))

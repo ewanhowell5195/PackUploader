@@ -134,7 +134,7 @@
       },
       "license": "All Rights Reserved/No License"
     },
-    "fabric": []
+    "requirements": false
   },
   "curseforge": {
     "id": null,

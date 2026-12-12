@@ -7,7 +7,13 @@
       "This pack adds dragonflies to the game, which replace the bees.",
       "There are three different colours of Dragonfly which can be found, all spawning randomly."
     ],
-    "optifine": "OptiFine is used to add support for remodelling bees and randomising entity textures.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "pCnBhaqKaD4",
     "github": false,
     "version": "1.4.0",

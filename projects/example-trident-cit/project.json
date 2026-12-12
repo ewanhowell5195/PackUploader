@@ -11,7 +11,13 @@
       "Custom atlases are included to allow trident textures from the entity folder to be applied to item models. This is optional and can be skipped if your textures are stored in the \"block\" or \"item\" folders.",
       "Proper trident CIT was not possible before 1.21.5 and requires OptiFine CEM (or a compatible alternative mod)."
     ],
-    "optifine": true,
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": false,
     "github": false,
     "version": "1.1.0",

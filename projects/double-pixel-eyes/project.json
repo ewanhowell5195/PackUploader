@@ -6,7 +6,7 @@
     "description": [
       "Baby mobs in Minecraft have only a single pixel for their eyes. This pack gives every baby mob proper double pixel eyes, matching the look of their adult counterparts!"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "-iZ4ud0Qz74",
     "github": "https://github.com/ewanhowell5195/DoublePixelEyes",
     "version": "1.2.0",

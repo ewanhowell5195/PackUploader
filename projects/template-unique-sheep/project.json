@@ -8,7 +8,13 @@
       "Because textures are no longer restricted to tinting, you can freely customise each sheep colour — whether by designing unique patterns, adjusting shades, or applying hue shifting directly in the textures.",
       "Ideal for anyone who wants more variety, creative freedom, or themed designs for their sheep."
     ],
-    "optifine": "OptiFine is used to add support for remodelling entities, and changing the entity textures based on specific conditions.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": false,
     "github": false,
     "version": "1.2.0",

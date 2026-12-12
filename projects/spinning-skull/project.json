@@ -6,7 +6,7 @@
     "description": [
       "This pack makes the skull in the burning skull painting spin!"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "zC8DkctEhKk",
     "github": false,
     "version": "1.6.0",

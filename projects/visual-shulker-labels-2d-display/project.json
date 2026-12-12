@@ -10,7 +10,12 @@
       "This list shows all of the valid names for a shulker box.\nIn these examples, I will be using the item \"Apple\".\n- Apple\n- Apple Shulker\n- Apple Box\n- Apple Shulker Box\n- Any Prefix You Want Apple\n- Any Prefix You Want Apple Shulker\n- Any Prefix You Want Apple Box\n- Any Prefix You Want Apple Shulker Box",
       "All of these are case insensitive!"
     ],
-    "optifine": "OptiFine is used to add the ability to change item models by renaming the item.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "cit-resewn"
+      ]
+    },
     "video": "BOBpQRMauQ4",
     "github": false,
     "version": "1.1.0",

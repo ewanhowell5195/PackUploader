@@ -7,7 +7,7 @@
       "This pack brings back the original dyed sheep design that was used before the 1.21.5 update, when Mojang adjusted the design for parity with Bedrock Edition.",
       "In the 1.21.5 update, the sheep were changed so that their undercoats follow their dye colour. This means that their faces now get dyed too, rather than stay white. With this resource pack, the sheep's faces will remain white again when dyed!"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": false,
     "version": "1.3.0",

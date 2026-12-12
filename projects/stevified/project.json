@@ -6,7 +6,13 @@
     "description": [
       "This pack replaces all entities that can be modelled with a Steve model and Texture."
     ],
-    "optifine": "OptiFine is used to add support for remodelling entities.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "z2mVXMIH-E8",
     "github": false,
     "version": "2.0.0",

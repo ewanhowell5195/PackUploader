@@ -46,7 +46,11 @@ export default {
 
     data.subtitle = project.config.summary
     data.description = this.getDescription()
-    data.optifine = project.config.optifine || undefined
+    if (projectType() === "map") data.optifine = project.config.optifine || undefined
+    else {
+      delete data.optifine
+      data.requirements = project.config.requirements || undefined
+    }
     data.video = project.config.video || undefined
     data.images = project.config.images.filter(e => !e.thumbnail && !e.logo).map(e => e.file)
     if (projectType() === "map") {
@@ -104,7 +108,8 @@ export default {
     config.name = info.name ?? info.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
     config.summary = data.subtitle
     config.description = data.description.split("\n")
-    config.optifine = data.optifine ?? false
+    if (projectType() === "map") config.optifine = data.optifine ?? false
+    else config.requirements = data.requirements ?? false
     config.video = data.video ?? false
     const repoName = config.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("")
     const res = await fetch(`https://github.com/ewanhowell5195/${repoName}`, { redirect: "manual" })

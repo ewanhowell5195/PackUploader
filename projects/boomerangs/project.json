@@ -6,7 +6,13 @@
     "description": [
       "This pack changes the trident model, texture, and name to resemble a boomerang."
     ],
-    "optifine": "OptiFine is used to add support for remodelling tridents.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "JKhWrToOQ60",
     "github": "https://github.com/ewanhowell5195/Boomerangs",
     "version": "1.7.0",

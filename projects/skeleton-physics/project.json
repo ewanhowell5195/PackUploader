@@ -6,7 +6,13 @@
     "description": [
       "This pack makes it so that when any of the skeleton entities die, instead of falling over to the side like normal, they collapse into a pile of bones!\n\nThe entities this applies to are as follows:\n- Skeleton\n- Skeleton Horse\n- Stray\n- Wither Skeleton\n- The Wither\n- Bogged"
     ],
-    "optifine": "OptiFine is used to add support for custom entity models",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "26GUodU9zjg",
     "github": "https://github.com/ewanhowell5195/SkeletonPhysics",
     "version": "1.8.0",

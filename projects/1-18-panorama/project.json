@@ -6,7 +6,7 @@
     "description": [
       "This pack brings the 1.18 panorama into other game versions so you can enjoy it in any version of the game!"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": false,
     "version": "1.8.0",

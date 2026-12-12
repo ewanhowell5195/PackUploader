@@ -9,7 +9,7 @@
       "This pack uses vanilla core shaders, so OptiFine is no longer needed.",
       "This pack is compatible with almost any other resource pack."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "ZC1psRU9b4Y",
     "github": false,
     "version": "2.0.1",

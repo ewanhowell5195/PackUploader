@@ -6,7 +6,7 @@
     "description": [
       "At the Minecraft Experience event, some lily pad textures were used that don't appear in vanilla Minecraft. This pack adds those textures into the game!"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "STWKmsgjtk0",
     "github": false,
     "version": "1.5.0",

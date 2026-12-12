@@ -6,7 +6,14 @@
     "description": [
       "A complete rebuild of the original pack, with remodelled mobs, blocks and items from PewDiePie's videos."
     ],
-    "optifine": "OptiFine is used to add support for custom entity models, random entity textures, and custom item textures.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures",
+        "cit-resewn"
+      ]
+    },
     "video": "hAmZDoVQjbs",
     "github": false,
     "version": "1.0.0",

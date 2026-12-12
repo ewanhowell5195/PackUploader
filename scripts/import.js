@@ -8,7 +8,6 @@ globalThis.config = {
   name: "",
   summary: "",
   description: [],
-  optifine: false,
   video: false,
   github: false,
   version: "1.0.0",

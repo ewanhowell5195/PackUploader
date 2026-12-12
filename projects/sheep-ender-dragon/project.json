@@ -8,7 +8,13 @@
       "",
       "This pack is compatible with any pack that changes the vanilla sheep texture!"
     ],
-    "optifine": "OptiFine is used to add support for remodelling the Ender Dragon.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "vvAwfg3A1uE",
     "github": false,
     "version": "1.0.0",

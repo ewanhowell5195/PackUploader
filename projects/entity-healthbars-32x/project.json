@@ -7,7 +7,13 @@
       "This pack adds 32x resolution healthbars to all of the entities that support OptiFine entity models!",
       "When you damage an entity, you can now see its health update live. You never need to wonder again if an entity is about to crush you, or almost dead!"
     ],
-    "optifine": false,
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "EF7SNETTMvU",
     "github": false,
     "version": "3.0.0",

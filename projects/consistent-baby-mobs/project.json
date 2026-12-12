@@ -7,7 +7,13 @@
       "In Minecraft 26.1, Mojang updated the baby mobs to have their own unique textures and models, but now there is no consistency between them and the adults at all!",
       "This pack fixes Mojang's terrible inconsistencies and makes the babies consistent with the adults again!"
     ],
-    "optifine": "OptiFine is needed to add support for changing the entity models",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "KM5eWSR4O4o",
     "github": "https://github.com/ewanhowell5195/ConsistentBabyMobs",
     "version": "1.0.1",

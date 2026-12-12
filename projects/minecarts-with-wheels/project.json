@@ -7,7 +7,13 @@
       "Have you ever thought that the minecarts in Minecraft look too static? Well this is the pack for you!",
       "This pack adds working wheels to the minecarts. When the minecart moves, the wheels turn. The faster the minecart goes, the faster they will spin!"
     ],
-    "optifine": "OptiFine is used to add support for remodelling minecarts.",
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    },
     "video": "5tgUBWr22Vw",
     "github": false,
     "version": "1.6.0",

@@ -11,7 +11,7 @@
       "By default, solid blocks do not support transparent textures, resulting in them rendering like the first image.",
       "This pack makes it so that you can use transparent textures with them, meaning they instead can render like the second image."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": false,
     "version": "5.0.0",

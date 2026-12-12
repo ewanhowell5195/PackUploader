@@ -6,7 +6,7 @@
     "description": [
       "This pack replaces the Minecraft Bee mob with Butterflies!"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "5mtykgHM6NQ",
     "github": false,
     "version": "1.8.0",

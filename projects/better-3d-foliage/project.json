@@ -7,7 +7,7 @@
       "This pack makes all of the grass in the world 3D.",
       "It is an addon for Better 3D, and works on its own or alongside it."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": false,
     "version": "2.0.0",

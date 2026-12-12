@@ -7,7 +7,7 @@
       "This is the Faithful version of Fences+, which changes all of the fence models to be more unique and exciting!",
       "It is an addon, so Fences+ has to be installed underneath it."
     ],
-    "optifine": false,
+    "requirements": false,
     "video": false,
     "github": false,
     "version": "1.0.0",
