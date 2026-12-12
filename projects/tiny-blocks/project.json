@@ -1,0 +1,153 @@
+{
+  "config": {
+    "id": "tiny-blocks",
+    "name": "Tiny Blocks",
+    "summary": "A pack that makes all blocks tiny!",
+    "description": [
+      "This pack changes the block textures and models to make them look half the size!"
+    ],
+    "optifine": "Custom entity models are used to remodel chests to be smaller.",
+    "video": "JIqoX6-L9fY",
+    "github": false,
+    "version": "1.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "1.16.4"
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "1.16.4"
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "1.16.4"
+      }
+    },
+    "images": [
+      {
+        "name": "Farm",
+        "description": "Farm",
+        "file": "farm",
+        "embed": true
+      },
+      {
+        "name": "Warped",
+        "description": "Warped",
+        "file": "warped",
+        "embed": true
+      },
+      {
+        "name": "Crimson",
+        "description": "Crimson",
+        "file": "crimson",
+        "embed": true
+      },
+      {
+        "name": "House",
+        "description": "House",
+        "file": "house"
+      },
+      {
+        "name": "Ground",
+        "description": "Ground",
+        "file": "ground",
+        "featured": true
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "32x",
+      "additionalCategories": {
+        "animated": 0,
+        "dataPacks": 0,
+        "fontPacks": 0,
+        "medieval": 0,
+        "modSupport": 0,
+        "modern": 0,
+        "photoRealistic": 0,
+        "steampunk": 0,
+        "traditional": 0,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Experimental",
+      "resolution": "16",
+      "progress": 100,
+      "credit": "",
+      "modifies": {
+        "armor": 0,
+        "art": 0,
+        "environment": true,
+        "font": 0,
+        "gui": 0,
+        "items": 0,
+        "misc": 0,
+        "mobs": 0,
+        "particles": 0,
+        "terrain": 0,
+        "audio": 0,
+        "models": true
+      },
+      "tags": [
+        "block",
+        "blocks",
+        "environment",
+        "experimental",
+        "models",
+        "small",
+        "smallblocks",
+        "smallpack",
+        "tiny",
+        "tinyblocks"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": 0,
+        "32x": true,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": "featured",
+        "combat": 0,
+        "core-shaders": 0,
+        "cursed": 0,
+        "decoration": true,
+        "entities": 0,
+        "environment": 0,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": 0,
+        "locale": 0,
+        "modded": 0,
+        "models": "featured",
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": 0,
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": 0
+      },
+      "license": "All Rights Reserved/No License"
+    }
+  },
+  "curseforge": {
+    "id": 418338,
+    "slug": "tiny-blocks"
+  },
+  "planetminecraft": {
+    "id": 4828712,
+    "slug": "tiny-blocks-4828712"
+  },
+  "modrinth": {
+    "id": "A2PZSj6C",
+    "slug": "tiny-blocks-pack"
+  }
+}
