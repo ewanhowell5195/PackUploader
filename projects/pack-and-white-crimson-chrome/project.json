@@ -136,20 +136,23 @@
       },
       "license": "All Rights Reserved/No License"
     },
-    "fabric": [
-      "polytone"
-    ]
+    "requirements": {
+      "level": "optional",
+      "fabric": [
+        "polytone"
+      ]
+    }
   },
   "curseforge": {
-    "id": null,
-    "slug": "pack-and-white-crimson-chrome"
+    "id": 1868659,
+    "slug": "pack-white-crimson-chrome"
   },
   "planetminecraft": {
     "id": 4721298,
     "slug": "pack-amp-white-crimson-chrome"
   },
   "modrinth": {
-    "id": null,
+    "id": "tCieOldd",
     "slug": "pack-and-white-crimson-chrome"
   }
 }

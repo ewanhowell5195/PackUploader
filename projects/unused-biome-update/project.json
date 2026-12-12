@@ -1,0 +1,151 @@
+{
+  "config": {
+    "type": "resourcepack",
+    "id": "unused-biome-update",
+    "name": "Unused Biome Update",
+    "summary": "A pack to bring the biome vote features into the game",
+    "description": [
+      "This pack aims to bring in all the features from the biome vote biomes that were not chosen."
+    ],
+    "optifine": "OptiFine is used to add support for remodelling entities.",
+    "video": "HuDg-Lj4i18",
+    "github": false,
+    "version": "1.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "1.14",
+        "snapshots": false
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "1.14",
+        "snapshots": false
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "1.14"
+      }
+    },
+    "images": [
+      {
+        "name": "Both",
+        "description": "A frog and a boat with a chest in a swamp",
+        "file": "both",
+        "featured": true,
+        "embed": true
+      },
+      {
+        "name": "Frog",
+        "description": "A frog in the swamp",
+        "file": "frog",
+        "embed": true
+      },
+      {
+        "name": "Boat",
+        "description": "A boat with a chest on the water",
+        "file": "boat",
+        "embed": true
+      },
+      {
+        "name": "Cactus",
+        "description": "A flowering cactus mob in the badlands",
+        "file": "cactus"
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "16x",
+      "additionalCategories": {
+        "animated": false,
+        "dataPacks": false,
+        "fontPacks": false,
+        "medieval": false,
+        "modSupport": false,
+        "modern": false,
+        "photoRealistic": false,
+        "steampunk": false,
+        "traditional": false,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Experimental",
+      "resolution": "16",
+      "progress": 100,
+      "credit": "",
+      "modifies": {
+        "armor": 0,
+        "art": 0,
+        "environment": 0,
+        "font": 0,
+        "gui": 0,
+        "items": 0,
+        "misc": 0,
+        "mobs": true,
+        "particles": 0,
+        "terrain": true,
+        "audio": 0,
+        "models": true
+      },
+      "tags": [
+        "biome",
+        "biomevote",
+        "boat",
+        "cactus",
+        "frog",
+        "minecraft",
+        "mobs",
+        "models",
+        "swamp",
+        "update"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": true,
+        "32x": 0,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": true,
+        "combat": 0,
+        "core-shaders": 0,
+        "cursed": 0,
+        "decoration": 0,
+        "entities": "featured",
+        "environment": 0,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": 0,
+        "locale": 0,
+        "modded": 0,
+        "models": "featured",
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": "featured",
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": 0
+      },
+      "license": "All Rights Reserved/No License"
+    }
+  },
+  "curseforge": {
+    "id": 1868664,
+    "slug": "unused-biome-update"
+  },
+  "planetminecraft": {
+    "id": 7122307,
+    "slug": "unused-biome-update"
+  },
+  "modrinth": {
+    "id": "J3Pqd9tI",
+    "slug": "unused-biome-update"
+  }
+}

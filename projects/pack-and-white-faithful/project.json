@@ -139,20 +139,23 @@
       },
       "license": "All Rights Reserved/No License"
     },
-    "fabric": [
-      "polytone"
-    ]
+    "requirements": {
+      "level": "optional",
+      "fabric": [
+        "polytone"
+      ]
+    }
   },
   "curseforge": {
-    "id": null,
-    "slug": "pack-and-white-faithful"
+    "id": 1868662,
+    "slug": "pack-white-faithful"
   },
   "planetminecraft": {
     "id": 4820294,
     "slug": "pack-amp-white-faithful"
   },
   "modrinth": {
-    "id": null,
+    "id": "dXmmfGc0",
     "slug": "pack-and-white-faithful"
   }
 }
