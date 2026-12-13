@@ -34,6 +34,26 @@
         "description": "The Vanilla Shaders for Sodium thumbnail",
         "file": "primary",
         "featured": true
+      },
+      {
+        "name": "Rainbow Waves",
+        "description": "A core shader pack that makes the terrain wave up and down in a rainbow, running in Sodium",
+        "file": "rainbow_waves"
+      },
+      {
+        "name": "Planet",
+        "description": "A core shader pack that wraps the world into a tiny planet, running in Sodium",
+        "file": "planet"
+      },
+      {
+        "name": "Curved World",
+        "description": "A core shader pack that curves the world away from the camera, running in Sodium",
+        "file": "curved_world"
+      },
+      {
+        "name": "Twist",
+        "description": "A core shader pack that twists the terrain as it goes up, running in Sodium",
+        "file": "twist"
       }
     ]
   },
