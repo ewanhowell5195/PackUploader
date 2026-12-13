@@ -12,7 +12,7 @@
     ],
     "requirements": false,
     "video": false,
-    "github": false,
+    "github": "https://github.com/ewanhowell5195/Snowverlays",
     "version": "1.0.0",
     "versions": {
       "curseforge": {
