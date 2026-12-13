@@ -6,24 +6,20 @@
     "description": [
       "This pack changes the complete look of the game to cover everything in the world in a layer of snow, even across dimensions!"
     ],
-    "requirements": {
-      "level": "required",
-      "fabric": [
-        "continuity",
-        "polytone"
-      ]
-    },
+    "requirements": false,
     "video": "PRz212unQoE",
     "github": "https://github.com/ewanhowell5195/snowstorm",
-    "version": "2.4.0",
+    "version": "3.0.0",
     "versions": {
       "curseforge": {
         "type": "after",
-        "version": "1.21.9"
+        "version": "26.4",
+        "snapshots": false
       },
       "modrinth": {
         "type": "after",
-        "version": "1.21.9"
+        "version": "26.4",
+        "snapshots": false
       },
       "planetminecraft": {
         "type": "latest"
