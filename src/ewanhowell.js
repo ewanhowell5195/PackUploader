@@ -46,26 +46,15 @@ export default {
 
     data.subtitle = project.config.summary
     data.description = this.getDescription()
-    if (projectType() === "map") data.optifine = project.config.optifine || undefined
-    else {
-      delete data.optifine
-      data.requirements = project.config.requirements || undefined
-    }
+    delete data.optifine
+    data.requirements = project.config.requirements || undefined
     data.video = project.config.video || undefined
     data.images = project.config.images.filter(e => !e.thumbnail && !e.logo).map(e => e.file)
-    if (projectType() === "map") {
-      data.downloads ??= []
-      data.downloads[0] = {
-        text: "Download",
-        link: curseforge.url()
-      }
-    } else {
-      data.downloads ??= [{}]
-      Object.assign(data.downloads[0], {
-        modrinth: project.modrinth?.slug ? modrinth.url() : undefined,
-        curseforge: project.curseforge?.slug ? curseforge.url() : undefined
-      })
-    }
+    data.downloads ??= [{}]
+    Object.assign(data.downloads[0], {
+      modrinth: project.modrinth?.slug ? modrinth.url() : undefined,
+      curseforge: project.curseforge?.slug ? curseforge.url() : undefined
+    })
 
     fs.writeFileSync(dataPath, JSON.stringify(data, null, 2))
   },
@@ -102,14 +91,12 @@ export default {
     }
   },
   async import() {
-    const resourcePacks = JSON.parse(fs.readFileSync(path.join(sitePath, "json", folder() + ".json")))
-    const info = (resourcePacks.entries ?? resourcePacks.categories.flatMap(e => e.entries)).find(e => e.id === config.id)
+    const info = JSON.parse(fs.readFileSync(path.join(sitePath, "json", "minecraft.json"))).entries.find(e => e.id === config.id)
     const data = JSON.parse(fs.readFileSync(path.join(sitePath, "json", folder(), config.id + ".json")))
     config.name = info.name ?? info.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
     config.summary = data.subtitle
     config.description = data.description.split("\n")
-    if (projectType() === "map") config.optifine = data.optifine ?? false
-    else config.requirements = data.requirements ?? false
+    config.requirements = data.requirements ?? false
     config.video = data.video ?? false
     const repoName = config.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("")
     const res = await fetch(`https://github.com/ewanhowell5195/${repoName}`, { redirect: "manual" })

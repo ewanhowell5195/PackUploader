@@ -236,7 +236,7 @@ export default {
   async createForm($, tags, keepVersion) {
     let downloadLink
     if (onWebsite()) {
-      downloadLink = `https://ewanhowell.com/${ewanhowell.folder()}/${project.config.id}`
+      downloadLink = `https://ewanhowell.com/minecraft/${project.config.id}`
     } else if (project.modrinth.id && settings.planetminecraft.prefer === "modrinth") {
       downloadLink = modrinth.url()
     } else if (project.curseforge.id) {
