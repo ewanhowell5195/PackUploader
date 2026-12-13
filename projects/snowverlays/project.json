@@ -1,0 +1,156 @@
+{
+  "config": {
+    "type": "resourcepack",
+    "id": "snowverlays",
+    "name": "Snowverlays",
+    "summary": "Snow on top of a block now covers its sides too!",
+    "description": [
+      "This pack adds a snowy overlay to the sides of any block with snow on top of it, just like snowy grass blocks!",
+      "It works on stone, sand, ice, leaves, and almost every other solid block, so mountains, forests, and ice spikes all look properly covered in snow.",
+      "This pack uses vanilla core shaders, so no mods are needed.",
+      "Smooth Lighting needs to be turned on for the overlay to show on leaves."
+    ],
+    "requirements": false,
+    "video": false,
+    "github": false,
+    "version": "1.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "26.4",
+        "snapshots": false
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "26.4",
+        "snapshots": false
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "26.4"
+      }
+    },
+    "images": [
+      {
+        "name": "Mountain",
+        "description": "Snow covered stone and dirt on a mountainside",
+        "file": "mountain",
+        "featured": true,
+        "embed": true
+      },
+      {
+        "name": "Taiga",
+        "description": "Snow on the leaves of a snowy taiga forest",
+        "file": "taiga",
+        "embed": true
+      },
+      {
+        "name": "Sandstone",
+        "description": "Snowy sandstone cliffs and spruce trees",
+        "file": "sandstone",
+        "embed": true
+      },
+      {
+        "name": "Ice Spikes",
+        "description": "Snow on the packed ice of an ice spikes biome",
+        "file": "ice-spikes"
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "16x",
+      "additionalCategories": {
+        "animated": false,
+        "dataPacks": false,
+        "fontPacks": false,
+        "medieval": false,
+        "modSupport": false,
+        "modern": false,
+        "photoRealistic": false,
+        "steampunk": false,
+        "traditional": false,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved",
+      "name": "Snowverlays"
+    },
+    "planetminecraft": {
+      "category": "Simplistic",
+      "resolution": "16",
+      "progress": 100,
+      "credit": "",
+      "modifies": {
+        "armor": 0,
+        "art": 0,
+        "environment": 0,
+        "font": 0,
+        "gui": 0,
+        "items": 0,
+        "misc": 0,
+        "mobs": 0,
+        "particles": 0,
+        "terrain": true,
+        "audio": 0,
+        "models": true
+      },
+      "tags": [
+        "coreshaders",
+        "minecraft",
+        "overlay",
+        "shader",
+        "simple",
+        "snow",
+        "snowy",
+        "terrain",
+        "vanilla",
+        "winter"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": true,
+        "32x": 0,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": "featured",
+        "combat": 0,
+        "core-shaders": "featured",
+        "cursed": 0,
+        "decoration": 0,
+        "entities": 0,
+        "environment": true,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": 0,
+        "locale": 0,
+        "modded": 0,
+        "models": true,
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": true,
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": "featured"
+      },
+      "license": "All Rights Reserved/No License"
+    }
+  },
+  "curseforge": {
+    "id": 1873203,
+    "slug": "snowverlays"
+  },
+  "planetminecraft": {
+    "id": 7124154,
+    "slug": "snowverlays",
+    "live": false
+  },
+  "modrinth": {
+    "id": "aOl52zo3",
+    "slug": "snowverlays"
+  }
+}
