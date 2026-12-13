@@ -95,7 +95,7 @@ export default {
     const data = JSON.parse(fs.readFileSync(path.join(sitePath, "json", folder(), config.id + ".json")))
     config.name = info.name ?? info.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
     config.summary = data.subtitle
-    config.description = data.description.split("\n")
+    config.description = data.description.split("\n").filter(Boolean)
     config.requirements = data.requirements ?? false
     config.video = data.video ?? false
     const repoName = config.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("")
