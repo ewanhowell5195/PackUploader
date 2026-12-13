@@ -1,0 +1,151 @@
+{
+  "config": {
+    "id": "fluorescence",
+    "type": "resourcepack",
+    "name": "Fluorescence",
+    "summary": "The pack where everything glows!",
+    "description": [
+      "This pack uses emissive textures to make lots of blocks in the game glow.",
+      "During the day everything looks normal, but at night everything comes alive!"
+    ],
+    "video": "4EGAwIG4HZ0",
+    "github": false,
+    "version": "2.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "1.15.2"
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "1.15.2"
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "1.15.2",
+        "snapshots": false
+      }
+    },
+    "images": [
+      {
+        "name": "Forest",
+        "description": "Forest",
+        "file": "forest",
+        "embed": true,
+        "featured": true
+      },
+      {
+        "name": "Monument",
+        "description": "Monument",
+        "file": "monument",
+        "embed": true
+      },
+      {
+        "name": "Bees",
+        "description": "Bees",
+        "file": "bees",
+        "embed": true
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "16x",
+      "additionalCategories": {
+        "animated": 0,
+        "dataPacks": 0,
+        "fontPacks": 0,
+        "medieval": 0,
+        "modSupport": 0,
+        "modern": 0,
+        "photoRealistic": 0,
+        "steampunk": 0,
+        "traditional": true,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Other",
+      "resolution": "16",
+      "progress": 100,
+      "credit": "",
+      "modifies": {
+        "armor": 0,
+        "art": 0,
+        "environment": true,
+        "font": 0,
+        "gui": 0,
+        "items": 0,
+        "misc": 0,
+        "mobs": 0,
+        "particles": 0,
+        "terrain": 0,
+        "audio": 0,
+        "models": 0
+      },
+      "tags": [
+        "emissive",
+        "emissiveores",
+        "emissivetextures",
+        "environment",
+        "fluorescent",
+        "glow",
+        "glowing",
+        "glowingtexture",
+        "glowingtextures",
+        "other"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": true,
+        "32x": 0,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": "featured",
+        "combat": 0,
+        "core-shaders": 0,
+        "cursed": 0,
+        "decoration": 0,
+        "entities": 0,
+        "environment": 0,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": 0,
+        "locale": 0,
+        "modded": 0,
+        "models": 0,
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": "featured",
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": 0
+      },
+      "license": "All Rights Reserved/No License"
+    },
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "continuity"
+      ]
+    }
+  },
+  "curseforge": {
+    "id": 364776,
+    "slug": "fluorescence"
+  },
+  "planetminecraft": {
+    "id": 4499287,
+    "slug": "fluorescence-4499287"
+  },
+  "modrinth": {
+    "id": "eLDms5rf",
+    "slug": "fluorescence-pack"
+  }
+}

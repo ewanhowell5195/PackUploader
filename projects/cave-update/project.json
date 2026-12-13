@@ -1,0 +1,162 @@
+{
+  "config": {
+    "id": "cave-update",
+    "type": "resourcepack",
+    "name": "Cave Update",
+    "summary": "The 1.17 Recreation Resource Pack",
+    "description": [
+      "This pack aims to recreate all the blocks and entities from the 1.17 Caves & Cliffs Update!"
+    ],
+    "video": "USWo_44zXdc",
+    "github": false,
+    "version": "1.2.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "1.16.3"
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "1.16.3"
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "1.16.3",
+        "snapshots": false
+      }
+    },
+    "images": [
+      {
+        "name": "Plants",
+        "description": "Plants",
+        "file": "plants",
+        "embed": true,
+        "featured": true
+      },
+      {
+        "name": "Skulk",
+        "description": "Skulk",
+        "file": "skulk",
+        "embed": true
+      },
+      {
+        "name": "All",
+        "description": "All",
+        "file": "all",
+        "embed": true
+      },
+      {
+        "name": "Presented",
+        "description": "Presented",
+        "file": "presented"
+      },
+      {
+        "name": "Without",
+        "description": "Without",
+        "file": "without"
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "16x",
+      "additionalCategories": {
+        "animated": 0,
+        "dataPacks": 0,
+        "fontPacks": 0,
+        "medieval": 0,
+        "modSupport": 0,
+        "modern": 0,
+        "photoRealistic": 0,
+        "steampunk": 0,
+        "traditional": 0,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Experimental",
+      "resolution": "16",
+      "progress": 100,
+      "credit": "Minecraft Wiki",
+      "modifies": {
+        "armor": 0,
+        "art": 0,
+        "environment": 0,
+        "font": 0,
+        "gui": 0,
+        "items": true,
+        "misc": true,
+        "mobs": true,
+        "particles": 0,
+        "terrain": 0,
+        "audio": 0,
+        "models": true
+      },
+      "tags": [
+        "117update",
+        "cave",
+        "cavesandcliffs",
+        "caveupdate",
+        "cliff",
+        "cliffupdate",
+        "copper",
+        "experimental",
+        "items",
+        "minecon",
+        "mineconearth",
+        "minecraftlive",
+        "misc",
+        "mobs",
+        "models",
+        "recreation",
+        "update"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": true,
+        "32x": 0,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": "featured",
+        "combat": 0,
+        "core-shaders": 0,
+        "cursed": 0,
+        "decoration": 0,
+        "entities": "featured",
+        "environment": 0,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": true,
+        "locale": 0,
+        "modded": 0,
+        "models": true,
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": "featured",
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": 0
+      },
+      "license": "All Rights Reserved/No License"
+    },
+    "requirements": false
+  },
+  "curseforge": {
+    "id": 414195,
+    "slug": "cave-update"
+  },
+  "planetminecraft": {
+    "id": 4803610,
+    "slug": "cave-update-full-1-17-recreation"
+  },
+  "modrinth": {
+    "id": "vZbgKHG8",
+    "slug": "cave-update"
+  }
+}

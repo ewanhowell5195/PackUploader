@@ -1,0 +1,133 @@
+{
+  "config": {
+    "id": "glide",
+    "type": "resourcepack",
+    "name": "Glide",
+    "summary": "A pack where entities glide along...",
+    "description": [
+      "This pack removes all the entity animations so that they... glide... along."
+    ],
+    "video": "K74u8bXTPY0",
+    "github": false,
+    "version": "1.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "1.16.5"
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "1.16.5"
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "1.16.5"
+      }
+    },
+    "images": [
+      {
+        "name": "Dragon",
+        "description": "Dragon",
+        "file": "dragon",
+        "embed": true,
+        "featured": true
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "16x",
+      "additionalCategories": {
+        "animated": 0,
+        "dataPacks": 0,
+        "fontPacks": 0,
+        "medieval": 0,
+        "modSupport": 0,
+        "modern": 0,
+        "photoRealistic": 0,
+        "steampunk": 0,
+        "traditional": 0,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Experimental",
+      "resolution": "16",
+      "progress": 100,
+      "credit": "OptiFine",
+      "modifies": {
+        "armor": 0,
+        "art": 0,
+        "environment": 0,
+        "font": 0,
+        "gui": 0,
+        "items": 0,
+        "misc": 0,
+        "mobs": 0,
+        "particles": 0,
+        "terrain": 0,
+        "audio": 0,
+        "models": 0
+      },
+      "tags": [
+        "animation",
+        "animationless",
+        "cursed",
+        "experimental",
+        "glide"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": 0,
+        "32x": 0,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": 0,
+        "combat": 0,
+        "core-shaders": 0,
+        "cursed": 0,
+        "decoration": 0,
+        "entities": 0,
+        "environment": 0,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": 0,
+        "items": 0,
+        "locale": 0,
+        "modded": 0,
+        "models": 0,
+        "realistic": 0,
+        "simplistic": 0,
+        "themed": 0,
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": 0
+      },
+      "license": "All Rights Reserved/No License"
+    },
+    "requirements": {
+      "level": "required",
+      "fabric": [
+        "entity-model-features",
+        "entitytexturefeatures"
+      ]
+    }
+  },
+  "curseforge": {
+    "id": 470754,
+    "slug": "glide"
+  },
+  "planetminecraft": {
+    "id": 4977406,
+    "slug": "glide"
+  },
+  "modrinth": {
+    "id": null,
+    "slug": "glide-pack"
+  }
+}

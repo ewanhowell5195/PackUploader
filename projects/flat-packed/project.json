@@ -1,0 +1,149 @@
+{
+  "config": {
+    "id": "flat-packed",
+    "type": "resourcepack",
+    "name": "Flat Packed",
+    "summary": "A Flat, Vanilla Style Resource Pack",
+    "description": [
+      "This pack flattens every texture in the game down to just a few colours per block, while keeping the vanilla style."
+    ],
+    "video": "Lv9HAJvZk7E",
+    "github": false,
+    "version": "2.0.0",
+    "versions": {
+      "curseforge": {
+        "type": "exact",
+        "version": "1.16"
+      },
+      "planetminecraft": {
+        "type": "exact",
+        "version": "1.16"
+      },
+      "modrinth": {
+        "type": "exact",
+        "version": "1.13",
+        "snapshots": false
+      }
+    },
+    "images": [
+      {
+        "name": "Grass",
+        "description": "Grass",
+        "file": "grass",
+        "embed": true,
+        "featured": true
+      },
+      {
+        "name": "House",
+        "description": "House",
+        "file": "house",
+        "embed": true
+      },
+      {
+        "name": "Farm",
+        "description": "Farm",
+        "file": "farm",
+        "embed": true
+      },
+      {
+        "name": "Underwater",
+        "description": "Underwater",
+        "file": "underwater"
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "16x",
+      "additionalCategories": {
+        "animated": 0,
+        "dataPacks": 0,
+        "fontPacks": 0,
+        "medieval": 0,
+        "modSupport": 0,
+        "modern": 0,
+        "photoRealistic": 0,
+        "steampunk": 0,
+        "traditional": 0,
+        "miscellaneous": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "planetminecraft": {
+      "category": "Simplistic",
+      "resolution": "16",
+      "progress": 100,
+      "credit": "",
+      "modifies": {
+        "armor": true,
+        "art": true,
+        "environment": true,
+        "font": 0,
+        "gui": true,
+        "items": 0,
+        "misc": 0,
+        "mobs": true,
+        "particles": true,
+        "terrain": 0,
+        "audio": 0,
+        "models": 0
+      },
+      "tags": [
+        "armor",
+        "art",
+        "environment",
+        "flat",
+        "gui",
+        "mobs",
+        "particles",
+        "simplistic",
+        "vanilla"
+      ]
+    },
+    "modrinth": {
+      "tags": {
+        "8x-": 0,
+        "16x": true,
+        "32x": 0,
+        "48x": 0,
+        "64x": 0,
+        "128x": 0,
+        "256x": 0,
+        "512x+": 0,
+        "audio": 0,
+        "blocks": "featured",
+        "combat": 0,
+        "core-shaders": 0,
+        "cursed": 0,
+        "decoration": 0,
+        "entities": true,
+        "environment": 0,
+        "equipment": 0,
+        "fonts": 0,
+        "gui": true,
+        "items": true,
+        "locale": 0,
+        "modded": 0,
+        "models": 0,
+        "realistic": 0,
+        "simplistic": "featured",
+        "themed": 0,
+        "tweaks": 0,
+        "utility": 0,
+        "vanilla-like": "featured"
+      },
+      "license": "All Rights Reserved/No License"
+    },
+    "requirements": false
+  },
+  "curseforge": {
+    "id": 364680,
+    "slug": "flat-packed"
+  },
+  "planetminecraft": {
+    "id": 4498917,
+    "slug": "flat-packed"
+  },
+  "modrinth": {
+    "id": "AjmzIvMq",
+    "slug": "flat-packed"
+  }
+}
