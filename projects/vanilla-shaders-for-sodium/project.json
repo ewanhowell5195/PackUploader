@@ -1,0 +1,48 @@
+{
+  "config": {
+    "type": "mod",
+    "id": "vanilla-shaders-for-sodium",
+    "name": "Vanilla Shaders for Sodium",
+    "summary": "Makes resource packs with vanilla core shaders work with Sodium!",
+    "description": [
+      "Sodium normally ignores packs that replace the terrain shaders (terrain.vsh, terrain.fsh, or the light.glsl and fog.glsl includes). With this mod they work without any changes to the pack, and Sodium no longer warns about them.",
+      "There are two modes, in Sodium's video settings on the Terrain page. Fast (the default) runs the pack's shaders on Sodium's terrain. This is a lot faster, but some packs might look slightly different to vanilla. Exact builds terrain the same way vanilla does, so packs look exactly as they should. This is slower and uses more memory. If a pack looks wrong in Fast, switch to Exact.",
+      "Without a pack that replaces the terrain shaders, neither mode does anything and Sodium renders as normal."
+    ],
+    "optifine": false,
+    "video": false,
+    "github": "https://github.com/ewanhowell5195/vanilla-shaders-for-sodium",
+    "version": "1.0.0",
+    "curseforge": {
+      "mainCategory": "utilityQoL",
+      "additionalCategories": {
+        "cosmetic": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "modrinth": {
+      "tags": {
+        "utility": "featured"
+      },
+      "environment": "client_only",
+      "license": "All Rights Reserved/No License"
+    },
+    "images": [
+      {
+        "name": "Vanilla Shaders for Sodium",
+        "description": "The Vanilla Shaders for Sodium thumbnail",
+        "file": "primary",
+        "featured": true
+      }
+    ]
+  },
+  "curseforge": {
+    "id": 1872534,
+    "slug": "vanilla-shaders-for-sodium"
+  },
+  "planetminecraft": {},
+  "modrinth": {
+    "id": "8GOsZoxD",
+    "slug": "vanilla-shaders-for-sodium"
+  }
+}
