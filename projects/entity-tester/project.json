@@ -10,7 +10,7 @@
       "There are three modes to choose from:",
       "<ul><li>Normal - Display every entity in the game</li><li>Babies - Display the baby variants for entities that have them</li><li>Jockeys - Display all of the jockeys in the game</li></ul>"
     ],
-    "optifine": false,
+    "requirements": false,
     "video": "uScROs4RF6I",
     "github": "https://github.com/ewanhowell5195/EntityTester",
     "version": "26.4",
