@@ -6,7 +6,6 @@
     "summary": "A world to test your entity textures and models!",
     "description": [
       "This map has every entity laid out in a small area for easy access for testing models and textures!",
-      "",
       "There are three modes to choose from:",
       "<ul><li>Normal - Display every entity in the game</li><li>Babies - Display the baby variants for entities that have them</li><li>Jockeys - Display all of the jockeys in the game</li></ul>"
     ],
@@ -29,7 +28,7 @@
         "featured": true
       },
       {
-        "name": "Entities2",
+        "name": "Entities 2",
         "description": "Entities2",
         "file": "entities2",
         "embed": true
