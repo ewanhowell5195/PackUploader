@@ -5,8 +5,8 @@
     "name": "Snowverlays",
     "summary": "Snow on top of a block now covers its sides too!",
     "description": [
-      "This pack adds a snowy overlay to the sides of any block with snow on top of it, just like snowy grass blocks!",
-      "It works on stone, sand, ice, leaves, and almost every other solid block, so mountains, forests, and ice spikes all look properly covered in snow.",
+      "This pack adds universal snow overlays, giving the sides of any block with snow on top of it a snowy overlay, just like snowy grass blocks!",
+      "It works on stone, sand, ice, leaves, and almost every other solid block, so mountains, forests, and icebergs all look properly covered in snow.",
       "This pack uses vanilla core shaders, so no mods are needed.",
       "Smooth Lighting needs to be turned on for the overlay to show on leaves."
     ],
@@ -32,28 +32,48 @@
     },
     "images": [
       {
-        "name": "Mountain",
-        "description": "Snow covered stone and dirt on a mountainside",
-        "file": "mountain",
+        "name": "Taiga",
+        "description": "Snow on the leaves of a snowy taiga forest",
+        "file": "taiga",
         "featured": true,
         "embed": true
       },
       {
-        "name": "Taiga",
-        "description": "Snow on the leaves of a snowy taiga forest",
-        "file": "taiga",
+        "name": "Mountain",
+        "description": "Snow covered stone and dirt on a mountainside",
+        "file": "mountain",
         "embed": true
       },
       {
-        "name": "Sandstone",
-        "description": "Snowy sandstone cliffs and spruce trees",
-        "file": "sandstone",
+        "name": "Taiga Mountain",
+        "description": "Snow on a taiga mountain and its spruce trees",
+        "file": "taiga-mountain",
         "embed": true
       },
       {
-        "name": "Ice Spikes",
-        "description": "Snow on the packed ice of an ice spikes biome",
-        "file": "ice-spikes"
+        "name": "Iceberg",
+        "description": "Snow on the packed ice of an iceberg",
+        "file": "iceberg"
+      },
+      {
+        "name": "Taiga Comparison",
+        "description": "A snowy taiga forest with and without the pack",
+        "file": "taiga-comparison"
+      },
+      {
+        "name": "Mountain Comparison",
+        "description": "A snowy mountainside with and without the pack",
+        "file": "mountain-comparison"
+      },
+      {
+        "name": "Taiga Mountain Comparison",
+        "description": "A taiga mountain with and without the pack",
+        "file": "taiga-mountain-comparison"
+      },
+      {
+        "name": "Iceberg Comparison",
+        "description": "An iceberg with and without the pack",
+        "file": "iceberg-comparison"
       }
     ],
     "curseforge": {
