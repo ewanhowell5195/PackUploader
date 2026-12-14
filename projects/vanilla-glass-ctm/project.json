@@ -11,8 +11,8 @@
     ],
     "requirements": false,
     "video": false,
-    "github": false,
-    "version": "1.0.0",
+    "github": "https://github.com/ewanhowell5195/VanillaGlassCTM",
+    "version": "1.0.1",
     "versions": {
       "curseforge": {
         "type": "exact",
