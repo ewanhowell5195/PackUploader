@@ -31,6 +31,7 @@ PackUploader is an automation tool that streamlines the process of publishing Mi
 - [Creating Projects](#creating-projects)
 - [Importing Projects](#importing-projects)
 - [Updating Projects](#updating-projects)
+- [Editing Uploads](#editing-uploads)
 - [Editing Project Details](#editing-project-details)
 - [The Queue](#the-queue)
 - [Going Live](#going-live)
@@ -748,6 +749,45 @@ Configure your update settings:
 - `skip` - Optional list of platforms to leave out of this update, e.g. `["planetminecraft"]`
 - `gameVersions`: optional, mods only, see [Mods](#mods)
 - `changelogs`: optional, mods only, see [Mods](#mods)
+
+---
+
+# Editing Uploads
+
+Used for changing the Minecraft versions or changelog of a release that is already uploaded to CurseForge and Modrinth, without uploading a new file. Not available for mods.
+
+## Usage
+1. Configure `data/edit/edit.json` (see configuration below)
+2. Double-click `run\edit.bat` to edit the uploads
+
+## Configuration (edit.json)
+
+```json
+{
+  "id": "borderlined",
+  "versions": {
+    "curseforge": {
+      "type": "range",
+      "version": "26.4",
+      "to": "26.4.1"
+    },
+    "modrinth": {
+      "type": "range",
+      "version": "26.4",
+      "to": "26.4.1"
+    }
+  }
+}
+```
+
+`edit.json` can also be a list of these, to edit several projects in one run.
+
+### Settings
+- `id` - Your project identifier (must match existing project)
+- `version` - Optional, the release to edit. Defaults to the project's current version
+- `versions` - Optional, Minecraft version targeting (same format as create script). Platforms left out use the project's saved targeting. When editing the current version, the new targeting is saved to the project
+- `changelog` - Optional, replaces the release's changelog (supports `\n` for newlines)
+- `skip` - Optional list of platforms to leave out, e.g. `["modrinth"]`
 
 ---
 

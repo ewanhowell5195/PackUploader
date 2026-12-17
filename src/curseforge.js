@@ -199,6 +199,28 @@ async function gameVersions() {
   })
 }
 
+async function uploadVersions() {
+  if (projectType() !== "resourcepack") {
+    return gameVersions()
+  }
+
+  const versionsRequest = await fetch(`https://authors.curseforge.com/_api/project-files/${project.curseforge.id}/create-project-file-form-data`, {
+    headers: {
+      cookie: auth.curseforge.cookie
+    }
+  })
+
+  if (!versionsRequest.ok) {
+    await error("Failed getting version list", versionsRequest)
+  }
+
+  return versionsRequest.json().then(e => e.versionsData[0].flatMap(e => e.choices))
+}
+
+function changelogHTML(changelog) {
+  return changelog.split("\n").map(line => `<p>${line.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</p>`).join("")
+}
+
 const licenses = {
   "Academic Free License v3.0": 3,
   "Ace3 Style BSD": 162,
@@ -357,26 +379,9 @@ export default {
     }
 
     if (!uploads) {
-      let versions
-      if (projectType() === "resourcepack") {
-        const versionsRequest = await fetch(`https://authors.curseforge.com/_api/project-files/${project.curseforge.id}/create-project-file-form-data`, {
-          headers: {
-            cookie: auth.curseforge.cookie
-          }
-        })
-
-        if (!versionsRequest.ok) {
-          await error("Failed getting version list", versionsRequest)
-        }
-
-        versions = await versionsRequest.json().then(e => e.versionsData[0].flatMap(e => e.choices))
-      } else {
-        versions = await gameVersions()
-      }
-
       uploads = [{
         file: config.files[0],
-        gameVersions: selectVersions(versions, project.config.versions.curseforge)
+        gameVersions: selectVersions(await uploadVersions(), project.config.versions.curseforge)
       }]
     }
 
@@ -408,6 +413,58 @@ export default {
 
       log(`Uploaded ${upload.file.name}${upload.label ? ` (${upload.label})` : ""}`)
     }
+  },
+  async editFile(version, target, changelog) {
+    const headers = {
+      cookie: auth.curseforge.cookie
+    }
+
+    const name = `${project.config.name} - ${releaseName(version)}`
+
+    const filesRequest = await fetch(`https://authors.curseforge.com/_api/project-files?${new URLSearchParams({
+      filter: `{"projectId": ${project.curseforge.id}}`,
+      range: "[0, 199]",
+      sort: '["DateCreated", "DESC"]'
+    })}`, { headers })
+
+    if (!filesRequest.ok) {
+      await error("Failed to get project files", filesRequest)
+    }
+
+    const file = (await filesRequest.json()).find(e => e.displayName === name)
+    if (!file) {
+      throw new Error(`CurseForge: No file named "${name}"`)
+    }
+
+    const fileRequest = await fetch(`https://authors.curseforge.com/_api/project-files/${project.curseforge.id}/files/${file.id}`, { headers })
+
+    if (!fileRequest.ok) {
+      await error(`Failed to get ${name}`, fileRequest)
+    }
+
+    const body = Object.assign(await fileRequest.json(), {
+      gameVersions: selectVersions(await uploadVersions(), target),
+      includeDefaultProjectRelations: true,
+      addedProjectRelations: [],
+      removedProjectRelations: []
+    })
+
+    if (changelog !== undefined) {
+      body.changelog = changelogHTML(changelog)
+      body.changelogType = 1
+    }
+
+    const editRequest = await fetch(`https://authors.curseforge.com/_api/project-files/${project.curseforge.id}/files/${file.id}`, {
+      method: "PUT",
+      headers: Object.assign({ "Content-Type": "application/json" }, headers),
+      body: JSON.stringify(body)
+    })
+
+    if (!editRequest.ok) {
+      await error(`Failed to edit ${name}`, editRequest)
+    }
+
+    log(`Edited ${name}`)
   },
   async uploadImages() {
     for (const image of project.config.images) {

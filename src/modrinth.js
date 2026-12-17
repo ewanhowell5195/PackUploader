@@ -45,6 +45,27 @@ const environments = {
   client_or_server_prefers_both: ["optional", "optional"]
 }
 
+async function selectVersions(target) {
+  let list = await fetch("https://api.modrinth.com/v2/tag/game_version").then(e => e.json())
+
+  if (!target.snapshots) {
+    list = list.filter(e => e.version_type === "release")
+  }
+
+  switch (target.type) {
+    case "latest":
+      return [list[0].version]
+    case "exact":
+      return [list.find(e => e.version === target.version).version]
+    case "after":
+      return list.slice(0, list.findIndex(e => e.version === target.version) + 1).map(e => e.version)
+    case "range":
+      const start = list.findIndex(e => e.version === target.version)
+      const end = list.findIndex(e => e.version === target.to)
+      return list.slice(Math.min(start, end), Math.max(start, end) + 1).map(e => e.version)
+  }
+}
+
 export default {
   environments,
   url() {
@@ -207,30 +228,7 @@ export default {
       return
     }
 
-    let versionsRequest = await fetch("https://api.modrinth.com/v2/tag/game_version").then(e => e.json())
-
-    if (!project.config.versions.modrinth.snapshots) {
-      versionsRequest = versionsRequest.filter(e => e.version_type === "release")
-    }
-
-    const versions = []
-
-    switch (project.config.versions.modrinth.type) {
-      case "latest":
-        versions.push(versionsRequest[0].version)
-        break      
-      case "exact":
-        versions.push(versionsRequest.find(e => e.version === project.config.versions.modrinth.version).version)
-        break
-      case "after":
-        versions.push(...versionsRequest.slice(0, versionsRequest.findIndex(e => e.version === project.config.versions.modrinth.version) + 1).map(e => e.version))
-        break
-      case "range":
-        const start = versionsRequest.findIndex(e => e.version === project.config.versions.modrinth.version)
-        const end = versionsRequest.findIndex(e => e.version === project.config.versions.modrinth.to)
-        versions.push(...versionsRequest.slice(Math.min(start, end), Math.max(start, end) + 1).map(e => e.version))
-        break
-    }
+    const versions = await selectVersions(project.config.versions.modrinth)
 
     const form = makeForm({
       data: {
@@ -265,6 +263,45 @@ export default {
     }
 
     log("Pack uploaded")
+  },
+  async editVersion(version, target, changelog) {
+    const versionsRequest = await fetch(`https://api.modrinth.com/v2/project/${project.modrinth.id}/version`, {
+      headers: {
+        Authorization: auth.modrinth
+      }
+    })
+
+    if (!versionsRequest.ok) {
+      error("Failed getting project versions", `${versionsRequest.status} ${await versionsRequest.text()}`)
+    }
+
+    const existing = (await versionsRequest.json()).find(e => e.version_number === version.toString())
+    if (!existing) {
+      throw new Error(`Modrinth: No version ${version}`)
+    }
+
+    const body = {
+      game_versions: await selectVersions(target)
+    }
+
+    if (changelog !== undefined) {
+      body.changelog = changelog.replaceAll("\n", "\n\n")
+    }
+
+    const r = await fetch(`https://api.modrinth.com/v2/version/${existing.id}`, {
+      method: "PATCH",
+      headers: {
+        Authorization: auth.modrinth,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    })
+
+    if (!r.ok) {
+      error(`Failed to edit version ${version}`, `${r.status} ${await r.text()}`)
+    }
+
+    log(`Edited version ${version}`)
   },
   async uploadImages(images) {
     const duplicates = []
