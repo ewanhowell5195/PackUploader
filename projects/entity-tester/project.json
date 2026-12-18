@@ -12,11 +12,11 @@
     "requirements": false,
     "video": "uScROs4RF6I",
     "github": "https://github.com/ewanhowell5195/EntityTester",
-    "version": "26.4",
+    "version": "26.4.1",
     "versions": {
       "curseforge": {
         "type": "exact",
-        "version": "26.4"
+        "version": "26.4.1"
       }
     },
     "images": [
