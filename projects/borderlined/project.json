@@ -15,14 +15,14 @@
     "version": "2.1.0",
     "versions": {
       "curseforge": {
-        "type": "exact",
+        "type": "range",
         "version": "26.4",
-        "snapshots": false
+        "to": "26.4.1"
       },
       "modrinth": {
-        "type": "exact",
+        "type": "range",
         "version": "26.4",
-        "snapshots": false
+        "to": "26.4.1"
       },
       "planetminecraft": {
         "type": "exact",
