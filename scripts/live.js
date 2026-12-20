@@ -17,12 +17,11 @@ for (const dir of pending) {
   globalThis.project = JSON.parse(fs.readFileSync(path.join(dir, "project.json")))
   globalThis.config = project.config
 
-  const waiting = []
-  if (project.curseforge?.id && !await curseforge.approved()) waiting.push("CurseForge")
-  if (project.modrinth?.id && !await modrinth.approved()) waiting.push("Modrinth")
+  const onCurseforge = project.curseforge?.id && await curseforge.approved()
+  const onModrinth = project.modrinth?.id && await modrinth.approved()
 
-  if (waiting.length) {
-    console.log(`${config.name}: Waiting on ${waiting.join(" and ")} approval`)
+  if (!onCurseforge && !onModrinth) {
+    console.log(`${config.name}: Waiting on CurseForge or Modrinth approval`)
     continue
   }
 
@@ -34,6 +33,10 @@ for (const dir of pending) {
 
   delete project.planetminecraft.live
   save()
+
+  if (onModrinth) {
+    await modrinth.setDetails(true)
+  }
 
   console.log(`${config.name}: Live on Planet Minecraft`)
 }

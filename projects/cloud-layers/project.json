@@ -152,8 +152,7 @@
   },
   "planetminecraft": {
     "id": 7122303,
-    "slug": "cloud-layers",
-    "live": false
+    "slug": "cloud-layers"
   },
   "modrinth": {
     "slug": "extra-cloud-layers",
