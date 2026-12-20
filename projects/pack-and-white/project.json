@@ -8,7 +8,9 @@
       "This pack is compatible with almost any other resource pack.",
       "Fabulous graphics are optional, but recommended for the full effect!"
     ],
-    "requirements": false,
+    "requirements": {
+      "sodium": true
+    },
     "video": "vehclKJo_1o",
     "github": "https://github.com/ewanhowell5195/PackAndWhite",
     "version": "3.1.0",

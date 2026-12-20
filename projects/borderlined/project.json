@@ -9,7 +9,9 @@
       "This pack uses vanilla core shaders, so OptiFine is no longer needed.",
       "This pack is compatible with almost any other resource pack."
     ],
-    "requirements": false,
+    "requirements": {
+      "sodium": true
+    },
     "video": "ZC1psRU9b4Y",
     "github": "https://github.com/ewanhowell5195/Borderlined",
     "version": "2.1.0",

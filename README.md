@@ -238,6 +238,7 @@ These variables have special handling and are not standard text insertion:
 - `{{ description }}` - Project description paragraphs (formatted for each platform)
 - `{{ images }}` - Embedded project images
 - `{{ video }}` - YouTube video embed (Modrinth only - CurseForge and Planet Minecraft use native video support)
+- `{{ comments }}` - Buttons linking to the comments on Planet Minecraft and CurseForge, for whichever of them the project is public on (Modrinth only). Their images (`planetminecraft.png` and `curseforge.png`) load from `commentImages` in `templateDefaults`
 
 ## Inline Formatting
 
@@ -385,7 +386,7 @@ Any property in `create.json` can be used in description templates:
 - `name` - Display name of your project
 - `summary` - Short description
 - `description` - Array of description paragraphs (each array entry is a paragraph, use `\n` for newlines within paragraphs)
-- `requirements` - `false`, or `{ "level": "required" | "optional", "fabric": [...] }` where `fabric` lists the Modrinth slugs of the Fabric mods that replace OptiFine, eg `["entity-model-features", "entitytexturefeatures"]` (used only for ewanhowell.com)
+- `requirements` - `false`, or `{ "level": "required" | "optional", "fabric": [...] }` where `fabric` lists the Modrinth slugs of the Fabric mods that replace OptiFine, eg `["entity-model-features", "entitytexturefeatures"]` (used only for ewanhowell.com). For a pack that replaces the terrain shaders, add `"sodium": true`, on its own or alongside `level`. It links [Vanilla Shaders for Sodium](https://ewanhowell.com/minecraft/vanilla-shaders-for-sodium) at the end of the description and adds it as an optional dependency on CurseForge and Modrinth
 - `video` - YouTube video ID only (not full URL), or `false` if none
 - `github` - Repository URL, or `false` if none
 - `version` - Version number for this release (not used by maps, see [Maps](#maps))
@@ -754,7 +755,7 @@ Configure your update settings:
 
 # Editing Uploads
 
-Used for changing the Minecraft versions or changelog of a release that is already uploaded to CurseForge and Modrinth, without uploading a new file. Not available for mods.
+Used for changing the Minecraft versions or changelog of a release that is already uploaded to CurseForge and Modrinth, without uploading a new file. It also adds the optional dependency to packs with `requirements.sodium`. Not available for mods.
 
 ## Usage
 1. Configure `data/edit/edit.json` (see configuration below)
@@ -840,4 +841,4 @@ The same happens if your Planet Minecraft `pmc_autologin` cookie has expired. Th
 
 New Planet Minecraft projects are created as drafts, and are marked with `"live": false` in the `planetminecraft` section of their `project.json`. Set it on a project by hand to add one that was made some other way.
 
-Running `run\live.bat` checks every marked project, and sets it live on Planet Minecraft once its CurseForge and Modrinth projects are both approved. Projects still waiting are listed with the store they are waiting on.
+Running `run\live.bat` checks every marked project, and sets it live on Planet Minecraft once its CurseForge or Modrinth project is approved. Projects still waiting on both are listed.

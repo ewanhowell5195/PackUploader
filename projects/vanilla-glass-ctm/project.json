@@ -9,7 +9,9 @@
       "Glass blocks and glass panes both connect, including stained glass and tinted glass.",
       "This pack uses vanilla core shaders, so OptiFine is not needed."
     ],
-    "requirements": false,
+    "requirements": {
+      "sodium": true
+    },
     "video": false,
     "github": "https://github.com/ewanhowell5195/VanillaGlassCTM",
     "version": "1.0.3",
@@ -160,8 +162,7 @@
   },
   "planetminecraft": {
     "id": 7051767,
-    "slug": "vanilla-glass-ctm",
-    "live": false
+    "slug": "vanilla-glass-ctm"
   },
   "modrinth": {
     "id": "EAEfRIvx",

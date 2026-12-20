@@ -43,6 +43,17 @@ globalThis.makeIcon = async (file, size) => {
 
 globalThis.getReplacementPath = (obj, path) => path.replace(/\[(\d+)\]/g, ".$1").split(".").reduce((o, k) => (o && k in o ? o[k] : undefined), obj)
 
+globalThis.sodiumMod = {
+  slug: "vanilla-shaders-for-sodium",
+  curseforge: 1872534,
+  modrinth: "8GOsZoxD",
+  note: "If you use Sodium, you also need [Vanilla Shaders for Sodium](https://ewanhowell.com/minecraft/vanilla-shaders-for-sodium) for this pack to work properly."
+}
+
+globalThis.needsSodiumMod = () => !!project.config.requirements?.sodium
+
+globalThis.descriptionParagraphs = () => project.config.description.concat(needsSodiumMod() ? sodiumMod.note : [])
+
 globalThis.formatInline = (str, platform) => {
   if (platform === "modrinth") return str
   const r = {

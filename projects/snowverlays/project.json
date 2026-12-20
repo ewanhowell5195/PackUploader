@@ -10,7 +10,9 @@
       "This pack uses vanilla core shaders, so no mods are needed.",
       "Smooth Lighting needs to be turned on for the overlay to show on leaves."
     ],
-    "requirements": false,
+    "requirements": {
+      "sodium": true
+    },
     "video": false,
     "github": "https://github.com/ewanhowell5195/Snowverlays",
     "version": "1.0.0",
@@ -166,8 +168,7 @@
   },
   "planetminecraft": {
     "id": 7124154,
-    "slug": "snowverlays",
-    "live": false
+    "slug": "snowverlays"
   },
   "modrinth": {
     "id": "aOl52zo3",

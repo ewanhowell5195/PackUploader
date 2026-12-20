@@ -139,7 +139,9 @@
       },
       "license": "All Rights Reserved/No License"
     },
-    "requirements": false
+    "requirements": {
+      "sodium": true
+    }
   },
   "curseforge": {
     "id": 1868659,

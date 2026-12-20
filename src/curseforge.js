@@ -251,6 +251,22 @@ const licenses = {
   "zlib/libpng License": 12
 }
 
+async function sodiumRelations() {
+  if (!needsSodiumMod()) {
+    return
+  }
+  if (!await curseforge.approved(sodiumMod.curseforge)) {
+    log(`Skipped adding ${sodiumMod.slug} as an optional dependency, it is not approved on CurseForge yet`)
+    return
+  }
+  return {
+    projects: [{
+      slug: sodiumMod.slug,
+      type: "optionalDependency"
+    }]
+  }
+}
+
 export default {
   async createProject() {
     // Icon Upload
@@ -333,8 +349,8 @@ export default {
   url() {
     return `https://www.curseforge.com/minecraft/${types[projectType()].path}/${project.curseforge.slug}`
   },
-  async approved() {
-    const r = await fetch(`https://authors.curseforge.com/_api/projects/${project.curseforge.id}`, {
+  async approved(id = project.curseforge.id) {
+    const r = await fetch(`https://authors.curseforge.com/_api/projects/${id}`, {
       headers: {
         cookie: auth.curseforge.cookie
       }
@@ -381,7 +397,8 @@ export default {
     if (!uploads) {
       uploads = [{
         file: config.files[0],
-        gameVersions: selectVersions(await uploadVersions(), project.config.versions.curseforge)
+        gameVersions: selectVersions(await uploadVersions(), project.config.versions.curseforge),
+        relations: await sodiumRelations()
       }]
     }
 
@@ -462,6 +479,26 @@ export default {
 
     if (!editRequest.ok) {
       await error(`Failed to edit ${name}`, editRequest)
+    }
+
+    const relations = await sodiumRelations()
+    if (relations) {
+      const relationsRequest = await fetch(`https://minecraft.curseforge.com/api/projects/${project.curseforge.id}/update-file`, {
+        method: "POST",
+        headers: {
+          "X-Api-Token": auth.curseforge.token
+        },
+        body: makeForm({
+          metadata: {
+            fileID: file.id,
+            relations
+          }
+        })
+      })
+
+      if (!relationsRequest.ok) {
+        await error(`Failed to set the relations of ${name}`, relationsRequest)
+      }
     }
 
     log(`Edited ${name}`)
@@ -856,7 +893,7 @@ export default {
     for (const replacement of replacements) {
       let str = ""
       if (replacement[1] === "description") {
-        str += project.config.description.map(e => `<p>${formatInline(e, "curseforge").replaceAll("\n", "<br>")}</p>`).join("")
+        str += descriptionParagraphs().map(e => `<p>${formatInline(e, "curseforge").replaceAll("\n", "<br>")}</p>`).join("")
       } else if (replacement[1] === "images") {
         const images = project.config.images.filter(e => e.embed)
         for (const image of images) {

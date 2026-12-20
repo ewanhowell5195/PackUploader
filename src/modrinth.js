@@ -66,6 +66,28 @@ async function selectVersions(target) {
   }
 }
 
+function sodiumDependencies() {
+  return [{
+    project_id: sodiumMod.modrinth,
+    dependency_type: "optional"
+  }]
+}
+
+async function commentButtons() {
+  const sites = []
+  if (project.planetminecraft?.id && project.planetminecraft.live !== false) {
+    sites.push({ name: "Planet Minecraft", image: "planetminecraft", url: `${planetminecraft.url()}/#resource-commenting` })
+  }
+  if (project.curseforge?.id && await curseforge.approved()) {
+    sites.push({ name: "CurseForge", image: "curseforge", url: `${curseforge.url()}/comments` })
+  }
+  if (!sites.length) {
+    return ""
+  }
+  const buttons = sites.map(e => `<a href="${e.url}"><img src="${settings.templateDefaults.commentImages}/${e.image}.png" width="104" alt="Comment on ${e.name}"></a>`)
+  return `\n\n<br>\n\n### Leave a comment!\n\n${buttons.join("&nbsp;&nbsp;&nbsp;")}`
+}
+
 export default {
   environments,
   url() {
@@ -235,7 +257,7 @@ export default {
         name: project.config.name,
         version_number: project.config.version.toString(),
         changelog: config.changelog?.replaceAll("\n", "\n\n") ?? "Initial release",
-        dependencies: [],
+        dependencies: needsSodiumMod() ? sodiumDependencies() : [],
         game_versions: versions,
         version_type: "release",
         loaders: projectType() === "resourcepack" && packHasShaders(config.files[0].buffer) ? ["minecraft", "vanilla"] : ["minecraft"],
@@ -282,6 +304,10 @@ export default {
 
     const body = {
       game_versions: await selectVersions(target)
+    }
+
+    if (needsSodiumMod()) {
+      body.dependencies = existing.dependencies.filter(e => e.project_id !== sodiumMod.modrinth).concat(sodiumDependencies())
     }
 
     if (changelog !== undefined) {
@@ -413,7 +439,7 @@ export default {
     for (const replacement of replacements) {
       let str = ""
       if (replacement[1] === "description") {
-        str = project.config.description.map(e => formatInline(e, "modrinth") + "\n\n").join("").trim()
+        str = descriptionParagraphs().map(e => formatInline(e, "modrinth") + "\n\n").join("").trim()
       } else if (replacement[1] === "images") {
         const images = project.config.images.filter(e => e.embed)
         for (const image of images) {
@@ -428,6 +454,8 @@ export default {
         if (project.config.video) {
           str = `<iframe src="https://www.youtube.com/embed/${project.config.video}" width="${project.config.imageWidths ?? settings.imageWidths ?? 600}" title="${project.config.name} showcase video" allowfullscreen="allowfullscreen"></iframe><br><br><br>\n\n`
         }
+      } else if (replacement[1] === "comments") {
+        str = await commentButtons()
       } else if (replacement[1] === "logo") {
         const logo = gallery.find(e => e.title === "Project Logo")?.raw_url
         if (project.config.images.some(e => e.logo) && (logo || onWebsite())) {

@@ -7,7 +7,9 @@
       "This pack changes the complete look of the game to cover everything in the world in a layer of snow, even across dimensions!",
       "It also includes universal snow overlays, so the sides of any block with snow on top of it get a snowy overlay, just like snowy grass blocks!"
     ],
-    "requirements": false,
+    "requirements": {
+      "sodium": true
+    },
     "video": "PRz212unQoE",
     "github": "https://github.com/ewanhowell5195/snowstorm",
     "version": "3.1.0",
@@ -163,7 +165,7 @@
   },
   "planetminecraft": {
     "id": 4866517,
-    "slug": "snowstorm"
+    "slug": "snowstorm-4866517"
   },
   "modrinth": {
     "id": "PFPUNiJp",

@@ -6,7 +6,9 @@
     "description": [
       "In this pack, every texture is set up to look like it is scrolling to the side."
     ],
-    "requirements": false,
+    "requirements": {
+      "sodium": true
+    },
     "video": "hp-bpgvnqiU",
     "github": "https://github.com/ewanhowell5195/ScrollingTextures",
     "version": "2.1.0",

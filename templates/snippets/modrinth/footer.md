@@ -14,4 +14,4 @@
 <br><br>
 [<img src="{{ kofiIcon }}" width="48" height="48" alt="Ko-fi"> 
 <br>
-<u>Support me on Ko-fi!</u>]( {{ kofi }})
+<u>Support me on Ko-fi!</u>]( {{ kofi }}){{ comments }}
