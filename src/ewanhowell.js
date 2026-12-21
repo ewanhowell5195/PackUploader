@@ -5,7 +5,7 @@ function error(err) {
 }
 
 function folder() {
-  return projectType() === "map" ? "maps" : "resourcepacks"
+  return { map: "maps", mod: "mods" }[projectType()] ?? "resourcepacks"
 }
 
 export default {
@@ -35,6 +35,9 @@ export default {
   },
   listed() {
     return fs.existsSync(path.join(sitePath, "json", folder(), project.config.id + ".json"))
+  },
+  hasPage() {
+    return !!settings.ewan && !project.ewanhowell?.ignore && this.listed()
   },
   writeDetails() {
     const dataPath = path.join(sitePath, "json", folder(), project.config.id + ".json")
