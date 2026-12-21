@@ -820,7 +820,7 @@ Make all desired changes to your project files in the `/projects/yourprojectid/`
 
 ### Settings
 - `id` - Your project identifier (must match existing project)
-- `images` - Set to `true` to also reupload project icon and images across all platforms
+- `images` - Set to `true` to also reupload project icon and images across all platforms. Set to `"details"` to only update image titles and descriptions on CurseForge and Modrinth; Planet Minecraft images are always reuploaded
 - `live` - If the Modrinth project is not yet approved, this must be set to `false` to prevent crashes, otherwise set to `true`. Also controls Planet Minecraft's live/draft status so it stays hidden until the Modrinth project is approved. Does nothing for CurseForge.
 
 ---

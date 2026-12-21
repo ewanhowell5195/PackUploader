@@ -76,15 +76,12 @@ if (data.images) {
   }
 
   if (project.planetminecraft.id) {
-    if (detailsOnly) {
-      await planetminecraft.setImageDetails()
-    } else {
-      await planetminecraft.removeImages()
-      console.log("Planet Minecraft: Removed project images")
+    // saving a new file onto an existing Planet Minecraft image can delete the gallery's stored files
+    await planetminecraft.removeImages()
+    console.log("Planet Minecraft: Removed project images")
 
-      await planetminecraft.uploadImages()
-      console.log("Planet Minecraft: Added project images")
-    }
+    await planetminecraft.uploadImages()
+    console.log("Planet Minecraft: Added project images")
   }
 
   if (project.modrinth.id) {
