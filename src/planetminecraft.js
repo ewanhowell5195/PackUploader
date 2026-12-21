@@ -49,9 +49,9 @@ function addToQueue(entry) {
 }
 
 const paths = {
-  resourcepack: { manage: "texture-packs", page: "texture-pack" },
-  map: { manage: "projects", page: "project" },
-  mod: { manage: "mods", page: "mod" }
+  resourcepack: { manage: "texture-packs", page: "texture-pack", maxImages: 15 },
+  map: { manage: "projects", page: "project", maxImages: 20 },
+  mod: { manage: "mods", page: "mod", maxImages: 10 }
 }
 
 function manageUrl(page) {
@@ -376,15 +376,21 @@ export default {
       connect_id: project.planetminecraft.id
     })
 
-    if (project.config.images.length > 15) {
-      console.error(`Too many images! Planet Minecraft supports a maximum of 15 images. Some will not be uploaded`)
+    const max = paths[projectType()].maxImages
+    let images = project.config.images.filter(e => !(e.logo && (onWebsite() || project.curseforge.id || project.modrinth.id)))
+
+    if (images.length > max) {
+      console.error(`Too many images! Planet Minecraft supports a maximum of ${max} images for a ${projectType()}. Some will not be uploaded`)
+      const keep = new Set(images.filter(e => e.thumbnail || e.featured || e.embed).slice(0, max))
+      for (const image of images) {
+        if (keep.size >= max) break
+        keep.add(image)
+      }
+      images = images.filter(e => keep.has(e))
     }
 
-    let i = 0
-    for (const image of project.config.images) {
-      if (image.logo && (onWebsite() || project.curseforge.id || project.modrinth.id)) continue
-      if (i > 14) break
-      i++
+    const ids = []
+    for (const image of images) {
       const r = await request(form, "item/new")
       if (!r.media_id) {
         error(`Failed to create image "${image.file}"`, r)
@@ -405,8 +411,23 @@ export default {
       if (r2.status !== "success") {
         error(`Failed to upload image "${image.file}"`, r2)
       }
+      ids.push(r.media_id)
       log(`Uploaded image "${image.file}"`)
     }
+
+    await this.updateOrder(ids)
+  },
+  async updateOrder(ids) {
+    // without an explicit order every image shares position 1, and listings pick any of them as the primary image
+    await request(makeForm({
+      module: "tools/media",
+      myaction: "update_order",
+      modern: true,
+      media_key: "image_key",
+      connect_id: project.planetminecraft.id,
+      order: ids.join()
+    }), "item/new", false)
+    log("Set the image order")
   },
   async removeImages() {
     const $ = await this.getProject()
