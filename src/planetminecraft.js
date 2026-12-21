@@ -48,8 +48,14 @@ function addToQueue(entry) {
   fs.writeFileSync("data/queue.json", JSON.stringify(queue, null, 2))
 }
 
+const paths = {
+  resourcepack: { manage: "texture-packs", page: "texture-pack" },
+  map: { manage: "projects", page: "project" },
+  mod: { manage: "mods", page: "mod" }
+}
+
 function manageUrl(page) {
-  return `https://www.planetminecraft.com/account/manage/${projectType() === "map" ? "projects" : "texture-packs"}/${page}`
+  return `https://www.planetminecraft.com/account/manage/${paths[projectType()].manage}/${page}`
 }
 
 async function request(body, referrer, json = true) {
@@ -119,20 +125,46 @@ const mapCategories = {
   Other: 17
 }
 
+const modCategories = {
+  Aesthetic: 54,
+  Fix: 53,
+  Functional: 55,
+  "New Content": 56,
+  Program: 101,
+  Server: 57,
+  Other: 59
+}
+
 function category() {
-  if (projectType() === "resourcepack") {
+  const type = projectType()
+  if (type === "resourcepack") {
     return categories[project.config.planetminecraft.category] ?? 27
   }
-  const id = mapCategories[project.config.planetminecraft.category]
+  const id = (type === "map" ? mapCategories : modCategories)[project.config.planetminecraft.category]
   if (!id) {
-    throw new Error(`Planet Minecraft: Unknown map category "${project.config.planetminecraft.category}"`)
+    throw new Error(`Planet Minecraft: Unknown ${type} category "${project.config.planetminecraft.category}"`)
   }
   return id
 }
 
+async function modGameVersion() {
+  let versions = config.uploads?.modrinth?.flatMap(e => e.gameVersions)
+  if (!versions && project.modrinth.id) {
+    const r = await fetch(`https://api.modrinth.com/v2/project/${project.modrinth.id}`)
+    if (!r.ok) {
+      error("Failed to fetch the mod's Minecraft versions from Modrinth", await r.text())
+    }
+    versions = (await r.json()).game_versions
+  }
+  if (!versions?.length) {
+    throw new Error("Planet Minecraft: Cannot work out the mod's newest Minecraft version, it needs to be on Modrinth")
+  }
+  return versions.filter(e => /^\d+(\.\d+)*$/.test(e)).sort(compareVersions).at(-1)
+}
+
 export default {
   url() {
-    return `https://www.planetminecraft.com/${projectType() === "map" ? "project" : "texture-pack"}/${project.planetminecraft.slug}`
+    return `https://www.planetminecraft.com/${paths[projectType()].page}/${project.planetminecraft.slug}`
   },
   async getProject(allowLoggedOut) {
     const { status, html } = await getHtml(manageUrl(project.planetminecraft.id), auth.planetminecraft)
@@ -276,7 +308,7 @@ export default {
       "folder_id[]": category()
     })
 
-    if (!pack) {
+    if (projectType() === "map") {
       return form
     }
 
@@ -289,14 +321,27 @@ export default {
         name: $(option).text().slice(10)
       })).get().filter(e => e.name !== "Bedrock" && e.name !== "Dungeons")
 
-      switch (project.config.versions.planetminecraft.type) {
-        case "latest":
-          form.append("op1", versions[0].id)
-          break
-        case "exact":
-          form.append("op1", versions.find(e => e.name === project.config.versions.planetminecraft.version).id)
-          break
+      if (!pack) {
+        const version = await modGameVersion()
+        const option = versions.find(e => e.name === version)
+        if (!option) {
+          error(`Minecraft ${version} is not in the game version list yet`, versions.slice(0, 5).map(e => e.name).join(", "))
+        }
+        form.append("op1", option.id)
+      } else {
+        switch (project.config.versions.planetminecraft.type) {
+          case "latest":
+            form.append("op1", versions[0].id)
+            break
+          case "exact":
+            form.append("op1", versions.find(e => e.name === project.config.versions.planetminecraft.version).id)
+            break
+        }
       }
+    }
+
+    if (!pack) {
+      return form
     }
 
     const modifies = {
@@ -483,7 +528,7 @@ export default {
         addToQueue({
           version: args.version,
           changelog: args.changelog,
-          versions: config.versions.planetminecraft
+          versions: config.versions?.planetminecraft
         })
         return
       }
@@ -502,7 +547,7 @@ export default {
       addToQueue({
         version: config.version,
         changelog: config.changelog,
-        versions: config.versions.planetminecraft
+        versions: config.versions?.planetminecraft
       })
       return
     }

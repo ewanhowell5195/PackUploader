@@ -128,7 +128,7 @@ globalThis.validatePack = buffer => {
 
 globalThis.projectTypes = {
   resourcepack: ["curseforge", "modrinth", "planetminecraft"],
-  mod: ["curseforge", "modrinth"],
+  mod: ["curseforge", "modrinth", "planetminecraft"],
   map: ["curseforge", "planetminecraft"]
 }
 

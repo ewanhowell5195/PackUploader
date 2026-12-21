@@ -28,6 +28,21 @@
       "environment": "client_only",
       "license": "All Rights Reserved/No License"
     },
+    "planetminecraft": {
+      "category": "Fix",
+      "progress": 100,
+      "credit": "",
+      "tags": [
+        "compatibility",
+        "coreshaders",
+        "fabric",
+        "neoforge",
+        "resourcepacks",
+        "shaders",
+        "sodium",
+        "vanilla"
+      ]
+    },
     "images": [
       {
         "name": "Vanilla Shaders for Sodium",
@@ -61,7 +76,11 @@
     "id": 1872534,
     "slug": "vanilla-shaders-for-sodium"
   },
-  "planetminecraft": {},
+  "planetminecraft": {
+    "id": 7130145,
+    "slug": "vanilla-shaders-for-sodium",
+    "live": false
+  },
   "modrinth": {
     "id": "8GOsZoxD",
     "slug": "vanilla-shaders-for-sodium"

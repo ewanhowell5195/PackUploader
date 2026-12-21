@@ -327,7 +327,7 @@ Set `type` in `create.json` to one of these. Without it, the project is a resour
 | Type | Platforms | Release files |
 |---|---|---|
 | `resourcepack` | CurseForge, Modrinth, Planet Minecraft | `pack.zip` |
-| `mod` | CurseForge, Modrinth | Every `.jar` in the folder |
+| `mod` | CurseForge, Modrinth, Planet Minecraft | Every `.jar` in the folder |
 | `map` | CurseForge, Planet Minecraft | `map.zip`, with `level.dat` in its root or in a single world folder |
 
 ewanhowell.com support only applies to resource packs and maps.
@@ -352,6 +352,8 @@ To give some files a different changelog, add `changelogs` to `update.json`. Fil
 ```
 
 On CurseForge, mod projects allow third party distribution, so they can be included in modpacks.
+
+Planet Minecraft only takes one game version, so a mod is listed under the newest Minecraft version its files support on Modrinth.
 
 ### Maps
 A map targets a single game version, so `versions.curseforge` must use `"exact"`. Leave `version` out of `create.json` and `update.json`: the first release for a game version is versioned as the game version (eg `26.4`), and each later release for the same game version adds `- v1.1`, `- v1.2` and so on. Files are named `<name> - <version>` and Planet Minecraft update logs `Update <version>`.
@@ -614,6 +616,19 @@ If a project is imported with a license that PackUploader doesn't support (e.g. 
 - `Redstone Device`
 - `Underground Structure`
 - `Water Structure`
+- `Other`
+
+</details>
+
+<details>
+  <summary>Mod category: Choose one of</summary>
+
+- `Aesthetic`
+- `Fix`
+- `Functional`
+- `New Content`
+- `Program`
+- `Server`
 - `Other`
 
 </details>

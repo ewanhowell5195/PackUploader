@@ -27,6 +27,23 @@
       "environment": "server_only",
       "license": "All Rights Reserved/No License"
     },
+    "planetminecraft": {
+      "category": "Functional",
+      "progress": 100,
+      "credit": "",
+      "tags": [
+        "datapack",
+        "fabric",
+        "forge",
+        "fortress",
+        "jigsaw",
+        "mansion",
+        "neoforge",
+        "stronghold",
+        "structures",
+        "worldgen"
+      ]
+    },
     "images": [
       {
         "name": "Structure Modernizer",
@@ -158,7 +175,11 @@
     "id": 1863625,
     "slug": "structure-modernizer"
   },
-  "planetminecraft": {},
+  "planetminecraft": {
+    "id": 7130154,
+    "slug": "structure-modernizer",
+    "live": false
+  },
   "modrinth": {
     "id": "pB1iVfQO",
     "slug": "structure-modernizer"
