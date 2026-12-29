@@ -416,13 +416,20 @@ export default {
         type: upload.file.name.endsWith(".jar") ? "application/java-archive" : "application/zip"
       }), upload.file.name)
 
-      const uploadRequest = await fetch(`https://minecraft.curseforge.com/api/projects/${project.curseforge.id}/upload-file`, {
-        method: "POST",
-        headers: {
-          "X-Api-Token": auth.curseforge.token
-        },
-        body: form
-      })
+      let uploadRequest
+      for (let attempt = 0; attempt < 5; attempt++) {
+        uploadRequest = await fetch(`https://minecraft.curseforge.com/api/projects/${project.curseforge.id}/upload-file`, {
+          method: "POST",
+          headers: {
+            "X-Api-Token": auth.curseforge.token
+          },
+          body: form
+        })
+        // CurseForge can refuse files with error 1006 for a while after a project is created
+        if (uploadRequest.ok || !(await uploadRequest.clone().text()).includes('"errorCode":1006')) break
+        log(`${upload.file.name} was refused, retrying`)
+        await new Promise(fulfil => setTimeout(fulfil, 5000 * (attempt + 1)))
+      }
 
       if (!uploadRequest.ok) {
         await error(`Failed to upload ${upload.file.name}`, uploadRequest)
