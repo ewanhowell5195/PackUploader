@@ -73,12 +73,12 @@ function sodiumDependencies() {
   }]
 }
 
-async function commentButtons() {
+function commentButtons() {
   const sites = []
-  if (project.planetminecraft?.id && project.planetminecraft.live !== false) {
+  if (project.planetminecraft?.id) {
     sites.push({ name: "Planet Minecraft", image: "planetminecraft", url: `${planetminecraft.url()}/#resource-commenting` })
   }
-  if (project.curseforge?.id && await curseforge.approved()) {
+  if (project.curseforge?.id) {
     sites.push({ name: "CurseForge", image: "curseforge", url: `${curseforge.url()}/comments` })
   }
   if (!sites.length) {
@@ -455,7 +455,7 @@ export default {
           str = `<iframe src="https://www.youtube.com/embed/${project.config.video}" width="${project.config.imageWidths ?? settings.imageWidths ?? 600}" title="${project.config.name} showcase video" allowfullscreen="allowfullscreen"></iframe><br><br><br>\n\n`
         }
       } else if (replacement[1] === "comments") {
-        str = await commentButtons()
+        str = commentButtons()
       } else if (replacement[1] === "logo") {
         const logo = gallery.find(e => e.title === "Project Logo")?.raw_url
         if (project.config.images.some(e => e.logo) && (logo || onWebsite())) {

@@ -238,7 +238,7 @@ These variables have special handling and are not standard text insertion:
 - `{{ description }}` - Project description paragraphs (formatted for each platform)
 - `{{ images }}` - Embedded project images
 - `{{ video }}` - YouTube video embed (Modrinth only - CurseForge and Planet Minecraft use native video support)
-- `{{ comments }}` - Buttons linking to the comments on Planet Minecraft and CurseForge, for whichever of them the project is public on (Modrinth only). Their images (`planetminecraft.png` and `curseforge.png`) load from `commentImages` in `templateDefaults`
+- `{{ comments }}` - Buttons linking to the comments on Planet Minecraft and CurseForge, for whichever of them the project is uploaded to (Modrinth only). Their images (`planetminecraft.png` and `curseforge.png`) load from `commentImages` in `templateDefaults`
 
 ## Inline Formatting
 

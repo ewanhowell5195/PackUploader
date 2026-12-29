@@ -135,6 +135,10 @@ if (supports("planetminecraft") && !project.planetminecraft.id) {
   project.planetminecraft.live = false
   save()
 
+  if (project.modrinth.id) {
+    await modrinth.setDetails(await modrinth.approved())
+  }
+
   console.log("Planet Minecraft: Project fully created")
 }
 

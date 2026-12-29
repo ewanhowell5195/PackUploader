@@ -34,10 +34,6 @@ for (const dir of pending) {
   delete project.planetminecraft.live
   save()
 
-  if (onModrinth) {
-    await modrinth.setDetails(true)
-  }
-
   console.log(`${config.name}: Live on Planet Minecraft`)
 }
 
