@@ -1,0 +1,113 @@
+{
+  "config": {
+    "type": "mod",
+    "id": "structure-studio",
+    "name": "Structure Studio",
+    "summary": "A full structure editor for Minecraft! View every structure in one world, and edit their blocks, loot and entities.",
+    "description": [
+      "This mod adds a world type with every structure laid out in it, each with its own structure block. You can resize them, change their loot tables, and edit and move their entities, then save them straight into your datapack or mod.",
+      "To make a world, hold Alt while clicking World Type on the create world screen to get Structure Studio. Click Customize to pick the datapack or mod to save into. Structures from data packs show up in the world too.",
+      "Some things work in any world. You can resize structures by dragging the corners of their outline, instead of typing in the size. Structure voids are invisible and you can click straight through them, until you hold a structure void. The markers for barriers and light blocks no longer flicker, and show up straight away."
+    ],
+    "optifine": false,
+    "video": false,
+    "github": "https://github.com/ewanhowell5195/structure-studio",
+    "version": "1.0.0",
+    "curseforge": {
+      "mainCategory": "utilityQoL",
+      "additionalCategories": {
+        "worldGenStructures": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "modrinth": {
+      "tags": {
+        "utility": "featured",
+        "worldgen": "featured"
+      },
+      "environment": "client_and_server",
+      "license": "All Rights Reserved/No License"
+    },
+    "planetminecraft": {
+      "category": "Functional",
+      "progress": 100,
+      "credit": "",
+      "tags": [
+        "datapack",
+        "editor",
+        "entities",
+        "fabric",
+        "loot",
+        "neoforge",
+        "structureblock",
+        "structures",
+        "worldtype"
+      ]
+    },
+    "images": [
+      {
+        "name": "Structure Studio",
+        "description": "The Structure Studio logo over a world full of village houses",
+        "file": "primary",
+        "featured": true
+      },
+      {
+        "name": "Studio World",
+        "description": "Every structure laid out in one world",
+        "file": "world",
+        "embed": true
+      },
+      {
+        "name": "Structure Group",
+        "description": "Structures are grouped by folder, with a label above each group",
+        "file": "group"
+      },
+      {
+        "name": "Resizing",
+        "description": "Drag the arrows on a corner to resize a structure",
+        "file": "resizing",
+        "embed": true
+      },
+      {
+        "name": "Structure Block",
+        "description": "Save a structure, or discard your changes",
+        "file": "structure_block"
+      },
+      {
+        "name": "Loot Table",
+        "description": "Set the loot table of a container, with a preview of the loot",
+        "file": "loot_table",
+        "embed": true
+      },
+      {
+        "name": "Entity Editor",
+        "description": "Edit the name, equipment, properties and NBT of an entity",
+        "file": "entity_editor",
+        "embed": true
+      },
+      {
+        "name": "Moving Entities",
+        "description": "Drag the arrows and ring to move and rotate an entity",
+        "file": "moving_entities"
+      },
+      {
+        "name": "Unsaved Changes",
+        "description": "Every structure with unsaved changes, before cleaning up the world",
+        "file": "unsaved_changes"
+      }
+    ]
+  },
+  "curseforge": {
+    "id": 1916804,
+    "slug": "structure-studio"
+  },
+  "planetminecraft": {
+    "id": 7130182,
+    "slug": "structure-studio",
+    "live": false
+  },
+  "modrinth": {
+    "id": "Z6TwwGfh",
+    "slug": "structure-studio"
+  }
+}
