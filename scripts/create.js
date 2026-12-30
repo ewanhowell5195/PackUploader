@@ -13,14 +13,16 @@ globalThis.projectPath = path.join("projects", config.id)
 if (fs.existsSync(projectPath)) {
   globalThis.project = JSON.parse(fs.readFileSync(projectPath + "/project.json"))
   globalThis.config = project.config
+  ewanhowell.checkTags()
 } else {
-  fs.mkdirSync(projectPath)
   globalThis.project = {
     config: config,
     curseforge: {},
     planetminecraft: {},
     modrinth: {}
   }
+  ewanhowell.checkTags()
+  fs.mkdirSync(projectPath)
 
   fs.cpSync("data/create/images", path.join(projectPath, "images"), { recursive: true })
   fs.cpSync("data/create/pack.png", path.join(projectPath, "pack.png"))
@@ -58,6 +60,8 @@ if (!config.files) {
   await exit()
 }
 
+const addToWebsite = ewanhowell.enabled() && !ewanhowell.listed()
+
 if (projectType() === "mod") {
   await curseforge.prepareMod()
   await modrinth.prepareMod()
@@ -91,8 +95,6 @@ if (fs.existsSync(logoPath)) {
   })
 }
 
-const addToWebsite = onWebsite() && !ewanhowell.listed()
-
 if (addToWebsite) {
   await ewanhowell.addImages()
 }
@@ -122,7 +124,10 @@ if (supports("modrinth") && !project.modrinth.id) {
 // Ewan Howell
 
 if (addToWebsite) {
-  await ewanhowell.writeDetails()
+  ewanhowell.writeDetails()
+  if (projectType() === "mod") {
+    ewanhowell.addEntry()
+  }
 
   console.log("Ewan Howell: Project fully created")
 }

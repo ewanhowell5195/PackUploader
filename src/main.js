@@ -155,7 +155,7 @@ globalThis.nextMapVersion = (previous, target) => {
   return match[2] ? `${target.version} - v${match[2]}.${Number(match[3]) + 1}` : `${target.version} - v1.1`
 }
 
-globalThis.onWebsite = () => settings.ewan && !project.ewanhowell?.ignore && projectType() !== "mod"
+globalThis.onWebsite = () => ewanhowell.enabled() && projectType() !== "mod"
 
 globalThis.readSnippet = (platform, name, extension) => {
   for (const file of [path.join("templates", "snippets", platform, projectType(), name + extension), path.join("templates", "snippets", platform, name + extension)]) {

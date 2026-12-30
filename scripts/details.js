@@ -38,6 +38,8 @@ if (!fs.existsSync(templates)) {
   }
 }
 
+const updateWebsite = onWebsite() || ewanhowell.hasPage()
+
 // Reupload icon & images
 
 if (data.images) {
@@ -102,7 +104,7 @@ if (data.images) {
     }
   }
 
-  if (onWebsite() && !detailsOnly) {
+  if (updateWebsite && !detailsOnly) {
     await ewanhowell.removeImages()
     console.log("Ewan Howell: Removed project images")
 
@@ -127,7 +129,7 @@ if (project.planetminecraft.id) {
   await planetminecraft.updateDetails()
 }
 
-if (onWebsite()) {
+if (updateWebsite) {
   ewanhowell.writeDetails()
   console.log("Ewan Howell: Updated project details")
 }

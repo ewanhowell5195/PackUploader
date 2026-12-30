@@ -4,12 +4,27 @@ function error(err) {
   throw new Error(`Ewan Howell: ${err}`)
 }
 
+function readIndex() {
+  return JSON.parse(fs.readFileSync(path.join(sitePath, "json", "minecraft.json")))
+}
+
+function titleCase(id) {
+  return id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
+}
+
+function hasThumbnail() {
+  return fs.existsSync(path.join("projects", project.config.id, "thumbnail.png"))
+}
+
 function folder() {
   return { map: "maps", mod: "mods" }[projectType()] ?? "resourcepacks"
 }
 
 export default {
   folder,
+  enabled() {
+    return !!settings.ewan && !project.ewanhowell?.ignore
+  },
   getDescription() {
     const templatePath = path.join("projects", project.config.id, "templates", "ewanhowell.md")
     if (!fs.existsSync(templatePath)) {
@@ -37,7 +52,41 @@ export default {
     return fs.existsSync(path.join(sitePath, "json", folder(), project.config.id + ".json"))
   },
   hasPage() {
-    return !!settings.ewan && !project.ewanhowell?.ignore && this.listed()
+    return this.enabled() && this.listed()
+  },
+  cover() {
+    if (projectType() !== "mod" || hasThumbnail()) return
+    const images = project.config.images.filter(e => !e.logo)
+    return images.length > 1 ? images.find(e => e.featured) : undefined
+  },
+  gallery() {
+    const cover = this.cover()
+    return project.config.images.filter(e => !e.thumbnail && !e.logo && e !== cover)
+  },
+  checkTags() {
+    if (projectType() !== "mod" || !this.enabled() || this.listed()) return
+    const known = Object.keys(readIndex().tags)
+    const tags = project.config.website?.tags
+    if (!tags?.length || tags.some(e => !known.includes(e))) {
+      error(`website.tags must list one or more of: ${known.join(", ")}`)
+    }
+  },
+  addEntry() {
+    const index = readIndex()
+    if (index.entries.some(e => e.id === project.config.id)) return
+
+    index.entries.splice(index.entries.findLastIndex(e => e.type === "mod") + 1, 0, {
+      id: project.config.id,
+      name: project.config.name === titleCase(project.config.id) ? undefined : project.config.name,
+      type: "mod",
+      image: this.gallery()[0].file,
+      cover: !!this.cover() || hasThumbnail() || undefined,
+      tags: project.config.website.tags,
+      released: new Date().toLocaleDateString("en-CA"),
+      versions: index.versions.filter(version => project.config.files.some(file => file.gameVersions?.includes(version) ?? file.matches(version)))
+    })
+
+    fs.writeFileSync(path.join(sitePath, "json", "minecraft.json"), JSON.stringify(index, null, 2) + "\n")
   },
   writeDetails() {
     const dataPath = path.join(sitePath, "json", folder(), project.config.id + ".json")
@@ -50,14 +99,23 @@ export default {
     data.subtitle = project.config.summary
     data.description = this.getDescription()
     delete data.optifine
+    if (projectType() === "mod") {
+      if (project.config.files) {
+        data.loaders = Array.from(new Set(project.config.files.map(e => e.loader))).sort()
+      }
+      data.galleryCover = !!this.cover() || undefined
+    }
     data.requirements = project.config.requirements || undefined
     data.video = project.config.video || undefined
-    data.images = project.config.images.filter(e => !e.thumbnail && !e.logo).map(e => e.file)
+    data.images = this.gallery().map(e => e.file)
     data.downloads ??= [{}]
     Object.assign(data.downloads[0], {
       modrinth: project.modrinth?.slug ? modrinth.url() : undefined,
       curseforge: project.curseforge?.slug ? curseforge.url() : undefined
     })
+    if (projectType() === "mod" && project.curseforge?.id) {
+      data.downloads[0].curseforgeId = project.curseforge.id
+    }
 
     fs.writeFileSync(dataPath, JSON.stringify(data, null, 2))
   },
@@ -65,7 +123,7 @@ export default {
     const imgPath = path.join(sitePath, "images", folder(), project.config.id, "images")
 
     // some packs have an image the site card points at that is not in the gallery, so only clear what is
-    const managed = new Set(project.config.images.filter(e => !e.thumbnail && !e.logo).map(e => e.file + ".webp"))
+    const managed = new Set(this.gallery().map(e => e.file + ".webp"))
 
     fs.readdirSync(imgPath).filter(f => managed.has(f)).forEach(f => fs.unlinkSync(path.join(imgPath, f)))
   },
@@ -73,8 +131,7 @@ export default {
     const imgPath = path.join(sitePath, "images", folder(), project.config.id)
     fs.mkdirSync(path.join(imgPath, "images"), { recursive: true })
 
-    for (const img of project.config.images) {
-      if (img.thumbnail || img.logo) continue
+    for (const img of this.gallery()) {
       await sharp(path.join("projects", project.config.id, "images", img.file + ".png")).resize(1920, 1080, { fit: "inside", withoutEnlargement: true }).webp({ quality: 95 }).toFile(path.join(imgPath, "images", img.file + ".webp"))
     }
 
@@ -88,15 +145,15 @@ export default {
       await sharp(logoPath).resize(1280, 256, { fit: "inside", withoutEnlargement: true }).webp({ quality: 95 }).toFile(path.join(imgPath, "logo.webp"))
     }
 
-    const thumbnailPath = path.join("projects", project.config.id, "thumbnail.png")
-    if (fs.existsSync(thumbnailPath)) {
-      await sharp(thumbnailPath).resize(1280, 720, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 95 }).toFile(path.join(imgPath, "cover.jpg"))
+    const cover = this.cover()
+    if (cover || hasThumbnail()) {
+      await sharp(path.join("projects", project.config.id, cover ? path.join("images", cover.file + ".png") : "thumbnail.png")).resize(1280, 720, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 95 }).toFile(path.join(imgPath, "cover.jpg"))
     }
   },
   async import() {
     const info = JSON.parse(fs.readFileSync(path.join(sitePath, "json", "minecraft.json"))).entries.find(e => e.id === config.id)
     const data = JSON.parse(fs.readFileSync(path.join(sitePath, "json", folder(), config.id + ".json")))
-    config.name = info.name ?? info.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
+    config.name = info.name ?? titleCase(info.id)
     config.summary = data.subtitle
     config.description = data.description.split("\n").filter(Boolean)
     config.requirements = data.requirements ?? false

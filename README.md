@@ -330,8 +330,6 @@ Set `type` in `create.json` to one of these. Without it, the project is a resour
 | `mod` | CurseForge, Modrinth, Planet Minecraft | Every `.jar` in the folder |
 | `map` | CurseForge, Planet Minecraft | `map.zip`, with `level.dat` in its root or in a single world folder |
 
-ewanhowell.com support only applies to resource packs and maps.
-
 A resource pack whose `pack.zip` contains a `shaders` folder is uploaded to Modrinth with the Vanilla Shader loader as well as Minecraft, so it is listed as a shader too.
 
 ### Mods
@@ -392,6 +390,7 @@ Any property in `create.json` can be used in description templates:
 - `video` - YouTube video ID only (not full URL), or `false` if none
 - `github` - Repository URL, or `false` if none
 - `version` - Version number for this release (not used by maps, see [Maps](#maps))
+- `website` - Mods only, `{ "tags": [...] }` where `tags` lists the project's tags on ewanhowell.com, eg `["pack-dev", "worldgen"]` (not needed when `ewan` is `false`)
 
 ### Version Targeting
 Configure which Minecraft versions your pack supports on each platform. Mods do not use this, and maps only use `curseforge`.
