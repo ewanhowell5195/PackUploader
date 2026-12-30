@@ -1,0 +1,102 @@
+{
+  "config": {
+    "type": "mod",
+    "id": "boundless-structures",
+    "name": "Boundless Structures",
+    "summary": "Removes the size limits on structures! Build and save structures far bigger than 48 blocks, and generate huge jigsaw structures without them being cut off.",
+    "description": [
+      "This mod raises the limits on structure blocks and jigsaw structures, so your datapacks and mods can go a lot bigger. Large structures also generate and place faster.",
+      "Structure blocks have no max size, and can detect corners in any loaded chunk. Jigsaw structures can have up to 256 levels and reach 1024 blocks from their center, instead of 20 levels and 128 blocks.",
+      "On a server, players can join without the mod and will still see the bigger structures. They only need it themselves to use the higher limits in the structure block and jigsaw block screens."
+    ],
+    "optifine": false,
+    "video": false,
+    "github": "https://github.com/ewanhowell5195/boundless-structures",
+    "version": "1.0.0",
+    "curseforge": {
+      "mainCategory": "worldGenStructures",
+      "additionalCategories": {
+        "utilityQoL": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "modrinth": {
+      "tags": {
+        "worldgen": "featured",
+        "utility": "featured"
+      },
+      "environment": "server_only_client_optional",
+      "license": "All Rights Reserved/No License"
+    },
+    "planetminecraft": {
+      "category": "Functional",
+      "progress": 100,
+      "credit": "",
+      "tags": [
+        "datapack",
+        "fabric",
+        "jigsaw",
+        "limits",
+        "neoforge",
+        "structureblock",
+        "structures",
+        "village",
+        "worldgen"
+      ]
+    },
+    "images": [
+      {
+        "name": "Boundless Structures",
+        "description": "The Boundless Structures logo over a huge village",
+        "file": "primary",
+        "featured": true
+      },
+      {
+        "name": "Ancient City",
+        "description": "A huge ancient city, with the city center in the middle",
+        "file": "ancient_city",
+        "embed": true
+      },
+      {
+        "name": "Comparison",
+        "description": "The same village at the vanilla limit, and with Boundless Structures",
+        "file": "comparison",
+        "embed": true
+      },
+      {
+        "name": "Structure Block",
+        "description": "A structure block outline around a whole village, next to the vanilla max of 48 blocks",
+        "file": "structure_block",
+        "embed": true
+      },
+      {
+        "name": "Village",
+        "description": "A huge village at sunset",
+        "file": "village"
+      },
+      {
+        "name": "Structure Block Screen",
+        "description": "A structure block set to a size of 236 blocks",
+        "file": "structure_block_screen"
+      },
+      {
+        "name": "Jigsaw Block Screen",
+        "description": "A jigsaw block set to 256 levels",
+        "file": "jigsaw_block_screen"
+      }
+    ]
+  },
+  "curseforge": {
+    "id": 1921241,
+    "slug": "boundless-structures"
+  },
+  "planetminecraft": {
+    "id": 7138046,
+    "slug": "boundless-structures",
+    "live": false
+  },
+  "modrinth": {
+    "id": "WsskQdDX",
+    "slug": "boundless-structures"
+  }
+}
