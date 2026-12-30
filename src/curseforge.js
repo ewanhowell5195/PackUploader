@@ -582,6 +582,30 @@ export default {
         await error(`Failed to update metadata for image "${image.file}"`, r, true)
       }
     }
+
+    await this.setMediaOrder()
+  },
+  async setMediaOrder() {
+    const position = media => {
+      if (media.type === 2) return -1
+      const index = project.config.images.findIndex(e => media.title === e.name || media.title === e.file + ".jpg")
+      return index === -1 ? project.config.images.length : index
+    }
+    const media = (await this.getMedia()).sort((a, b) => position(a) - position(b))
+
+    const orderRequest = await fetch(`https://authors.curseforge.com/_api/image-attachments/${project.curseforge.id}/update-display-order`, {
+      method: "PUT",
+      headers: {
+        cookie: auth.curseforge.cookie,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(media.map((e, i) => ({ ...e, displayIndex: i + 1 })))
+    })
+    if (!orderRequest.ok) {
+      await error("Failed to set the gallery order", orderRequest)
+    }
+
+    log("Set the gallery order")
   },
   async setImageDetails() {
     const existing = (await this.getMedia()).filter(e => e.type === 1 && e.title !== "logo.png" && e.title !== "Project Logo")
@@ -655,7 +679,7 @@ export default {
     log("Icon set")
   },
   async getMedia() {
-    const mediaDataRequest = await fetch(`https://authors.curseforge.com/_api/image-attachments/${project.curseforge.id}?filter=%7B%7D&range=%5B0%2C24%5D&sort=%5B%22id%22%2C%22DESC%22%5D`, {
+    const mediaDataRequest = await fetch(`https://authors.curseforge.com/_api/image-attachments/${project.curseforge.id}?filter=%7B%7D&range=%5B0%2C99%5D&sort=%5B%22id%22%2C%22DESC%22%5D`, {
       headers: {
         cookie: auth.curseforge.cookie
       }
@@ -863,26 +887,7 @@ export default {
         await error("Failed to update metadata for video", metadataRequest, true)
       }
 
-      const orderRequest = await fetch(`https://authors.curseforge.com/_api/image-attachments/${project.curseforge.id}/update-display-order`, {
-        method: "PUT",
-        headers: {
-          cookie: auth.curseforge.cookie,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify([
-          {
-            id: videoData.result.attachmentId,
-            displayIndex: 1
-          },
-          ...imageData.filter(e => e.type === 1).map((e, i) => {
-            e.displayIndex = i + 2
-            return e
-          })
-        ])
-      })
-      if (!orderRequest.ok) {
-        await error("Failed to move video before images", orderRequest)
-      }
+      await this.setMediaOrder()
     }
 
     let html
