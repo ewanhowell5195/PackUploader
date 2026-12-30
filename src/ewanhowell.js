@@ -131,6 +131,13 @@ export default {
     const imgPath = path.join(sitePath, "images", folder(), project.config.id)
     fs.mkdirSync(path.join(imgPath, "images"), { recursive: true })
 
+    // the website build only makes thumbnails that are missing
+    for (const name of this.gallery().map(e => e.file).concat("cover")) {
+      for (const thumbs of ["thumbs", "thumbs/small"]) {
+        fs.rmSync(path.join(imgPath, thumbs, name + ".avif"), { force: true })
+      }
+    }
+
     for (const img of this.gallery()) {
       await sharp(path.join("projects", project.config.id, "images", img.file + ".png")).resize(1920, 1080, { fit: "inside", withoutEnlargement: true }).webp({ quality: 95 }).toFile(path.join(imgPath, "images", img.file + ".webp"))
     }
