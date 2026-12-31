@@ -342,7 +342,7 @@ To set a file's Minecraft versions yourself, add `gameVersions` to `create.json`
 }
 ```
 
-To give some files a different changelog, add `changelogs` to `update.json`. Files not listed get `changelog`:
+To give some files a different changelog, add `changelogs` to `update.json`. Files not listed get `changelog.md`:
 ```json
 "changelogs": {
   "mymod-fabric-26.3-1.1.0.jar": "No changes on 26.3"
@@ -721,13 +721,15 @@ Used for uploading updates to existing projects on all platforms.
 
 ## Usage
 1. Navigate to the `data/update/` folder
-2. Add your required files (release files, update.json)
+2. Add your required files (release files, update.json, changelog.md)
 3. Configure your `update.json` file (see configuration below)
-4. Double-click `run\update.bat` to upload the update
+4. Write the [changelog](#changelog-changelogmd) in `changelog.md`
+5. Double-click `run\update.bat` to upload the update
 
 ## Required Files
 - The release files for your [project type](#project-types)
 - `update.json` - Update configuration file
+- `changelog.md` - Description of changes in this update
 
 ## Configuration (update.json)
 
@@ -736,7 +738,6 @@ Configure your update settings:
 ```json
 {
   "id": "better-bows",
-  "changelog": "Updated for 1.21.8\nThe crossbow now supports spectral arrows, tipped arrows, and multishot showing three arrows",
   "version": "1.2.0",
   "versions": {
     "curseforge": {
@@ -758,12 +759,27 @@ Configure your update settings:
 
 ### Settings
 - `id` - Your project identifier (must match existing project)
-- `changelog` - Description of changes in this update (supports `\n` for newlines)
 - `version` - New version number for this release (not used by maps, see [Maps](#maps))
 - `versions` - Minecraft version targeting (same format as create script)
 - `skip` - Optional list of platforms to leave out of this update, e.g. `["planetminecraft"]`
 - `gameVersions`: optional, mods only, see [Mods](#mods)
 - `changelogs`: optional, mods only, see [Mods](#mods)
+
+## Changelog (changelog.md)
+
+Written in Markdown, and converted to HTML for CurseForge and BBCode for Planet Minecraft:
+
+```md
+Updated for **1.21.8**
+
+### Added
+- Spectral arrows and tipped arrows in the crossbow
+- Multishot shows three arrows
+```
+
+- Every new line is kept as a line break
+- HTML is not supported, and is shown as text
+- On Planet Minecraft, headings are shown as bold text, and code, quotes and tables as plain text
 
 ---
 
@@ -801,7 +817,7 @@ Used for changing the Minecraft versions or changelog of a release that is alrea
 - `id` - Your project identifier (must match existing project)
 - `version` - Optional, the release to edit. Defaults to the project's current version
 - `versions` - Optional, Minecraft version targeting (same format as create script). Platforms left out use the project's saved targeting. When editing the current version, the new targeting is saved to the project
-- `changelog` - Optional, replaces the release's changelog (supports `\n` for newlines)
+- `changelog` - Optional, the name of a file in `data/edit/` to replace the release's changelog with, e.g. `"changelog.md"`. Written the same way as the [update changelog](#changelog-changelogmd)
 - `skip` - Optional list of platforms to leave out, e.g. `["modrinth"]`
 
 ---

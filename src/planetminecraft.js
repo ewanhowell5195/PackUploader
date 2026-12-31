@@ -528,7 +528,7 @@ export default {
   async submitLog(args) {
     const logForm = makeForm({
       log_title: `Update ${releaseName(args.version)}`,
-      content: args.changelog,
+      content: formatChangelog(args.changelog, "planetminecraft"),
       module: "public/resource/manage",
       module_plugin: "log",
       module_plugin_task: "create",

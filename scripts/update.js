@@ -2,6 +2,11 @@ import "../src/main.js"
 
 globalThis.config = JSON.parse(fs.readFileSync("./data/update/update.json"))
 
+if (config.changelog !== undefined) {
+  console.error("Error: the changelog goes in data/update/changelog.md, not update.json")
+  await exit()
+}
+
 console.log(`Uploading update for project: ${config.id}`)
 
 // Setup
@@ -25,7 +30,7 @@ if (!files) {
   await exit()
 }
 
-const changelog = config.changelog
+const changelog = readChangelog("data/update/changelog.md")
 const skip = config.skip ?? []
 const version = config.version
 const versions = config.versions

@@ -216,7 +216,7 @@ export default {
           data: {
             name: `${project.config.name} ${project.config.version} (${upload.label})`,
             version_number: upload.versionNumber,
-            changelog: (upload.file.changelog ?? config.changelog)?.replaceAll("\n", "\n\n") ?? "Initial release",
+            changelog: formatChangelog(upload.file.changelog ?? config.changelog ?? "Initial release", "modrinth"),
             dependencies: upload.dependencies,
             game_versions: upload.gameVersions,
             version_type: "release",
@@ -256,7 +256,7 @@ export default {
       data: {
         name: project.config.name,
         version_number: project.config.version.toString(),
-        changelog: config.changelog?.replaceAll("\n", "\n\n") ?? "Initial release",
+        changelog: formatChangelog(config.changelog ?? "Initial release", "modrinth"),
         dependencies: needsSodiumMod() ? sodiumDependencies() : [],
         game_versions: versions,
         version_type: "release",
@@ -311,7 +311,7 @@ export default {
     }
 
     if (changelog !== undefined) {
-      body.changelog = changelog.replaceAll("\n", "\n\n")
+      body.changelog = formatChangelog(changelog, "modrinth")
     }
 
     const r = await fetch(`https://api.modrinth.com/v2/version/${existing.id}`, {

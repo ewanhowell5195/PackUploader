@@ -10,6 +10,7 @@ globalThis.curseforge = (await import("./curseforge.js")).default
 globalThis.planetminecraft = (await import("./planetminecraft.js")).default
 globalThis.modrinth = (await import("./modrinth.js")).default
 globalThis.ewanhowell = (await import("./ewanhowell.js")).default
+const changelogFormats = (await import("./changelog.js")).default
 
 const { closeBrowser } = await import("./puppeteer.js")
 globalThis.exit = async (code = 0) => {
@@ -80,6 +81,16 @@ globalThis.formatInline = (str, platform) => {
   str = str.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, (_, t) => r.italic(t))
   str = str.replace(/__(.+?)__/g, (_, t) => r.underline(t))
   return str.replace(/\u0000(\d+)\u0000/g, (_, i) => links[i])
+}
+
+globalThis.formatChangelog = (changelog, platform) => changelogFormats[platform](changelog)
+
+globalThis.readChangelog = file => {
+  const changelog = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "").replaceAll("\r\n", "\n").trim()
+  if (!changelog) {
+    throw new Error(`${file} is empty`)
+  }
+  return changelog
 }
 
 globalThis.readZip = buffer => {

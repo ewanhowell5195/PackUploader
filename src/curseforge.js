@@ -217,10 +217,6 @@ async function uploadVersions() {
   return versionsRequest.json().then(e => e.versionsData[0].flatMap(e => e.choices))
 }
 
-function changelogHTML(changelog) {
-  return changelog.split("\n").map(line => `<p>${line.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</p>`).join("")
-}
-
 const licenses = {
   "Academic Free License v3.0": 3,
   "Ace3 Style BSD": 162,
@@ -406,7 +402,8 @@ export default {
       const form = makeForm({
         metadata: {
           displayName: `${project.config.name} - ${releaseName(project.config.version)}${upload.label ? ` (${upload.label})` : ""}`,
-          changelog: upload.file.changelog ?? config.changelog ?? "Initial release",
+          changelog: formatChangelog(upload.file.changelog ?? config.changelog ?? "Initial release", "curseforge"),
+          changelogType: "html",
           gameVersions: upload.gameVersions,
           releaseType: "release",
           relations: upload.relations
@@ -474,7 +471,7 @@ export default {
     })
 
     if (changelog !== undefined) {
-      body.changelog = changelogHTML(changelog)
+      body.changelog = formatChangelog(changelog, "curseforge")
       body.changelogType = 1
     }
 
