@@ -63,6 +63,16 @@
         "file": "group"
       },
       {
+        "name": "Filter",
+        "description": "Filter the world down to the structures you want",
+        "file": "filter"
+      },
+      {
+        "name": "Advanced Filter",
+        "description": "Combine filters with AND and OR to narrow it down further",
+        "file": "advanced_filter"
+      },
+      {
         "name": "Resizing",
         "description": "Drag the arrows on a corner to resize a structure",
         "file": "resizing",
