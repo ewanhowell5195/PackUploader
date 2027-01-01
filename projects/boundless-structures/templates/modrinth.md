@@ -7,12 +7,13 @@
 [View the mod on my website!](https://ewanhowell.com/minecraft/{{ id }})
 <br><br>
 
-{{ description }}
-<br><br>
+</center>
 
-[See the GitHub page for every limit and how to use them in a datapack]({{ github }})
+{{ description }}
 
 <br>
+
+<center>
 
 {{ images }}
 

@@ -2,8 +2,13 @@
 {{ snippet:header }}
 <br><br>
 
-{{ video }}{{ description }}
-<br><br><br>
+{{ video }}</center>
+
+{{ description }}
+
+<br>
+
+<center>
 
 {{ images }}
 
