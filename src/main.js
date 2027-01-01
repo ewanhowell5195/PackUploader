@@ -131,7 +131,7 @@ globalThis.readZipFile = (buffer, entry) => {
 
 globalThis.packHasShaders = buffer => Array.from(readZip(buffer).keys()).some(name => /(^|\/)assets\/[^/]+\/shaders\//.test(name))
 
-globalThis.validatePack = buffer => {
+globalThis.validatePack = (buffer, folder) => {
   const entries = readZip(buffer)
   const mcmeta = entries.get("pack.mcmeta")
   if (!mcmeta) {
@@ -139,7 +139,7 @@ globalThis.validatePack = buffer => {
     return false
   }
   const meta = JSON.parse(readZipFile(buffer, mcmeta).toString("utf8").replace(/^﻿/, ""))
-  const allowed = new Set(["pack.mcmeta", "pack.png", "assets"].concat((meta.overlays?.entries ?? []).map(e => e.directory)))
+  const allowed = new Set(["pack.mcmeta", "pack.png", folder].concat((meta.overlays?.entries ?? []).map(e => e.directory)))
   const extra = Array.from(new Set(Array.from(entries.keys()).map(name => name.split("/")[0]))).filter(name => !allowed.has(name))
   if (extra.length) {
     console.error(`Error: pack.zip has unexpected root entries: ${extra.join(", ")}`)
@@ -151,7 +151,8 @@ globalThis.validatePack = buffer => {
 globalThis.projectTypes = {
   resourcepack: ["curseforge", "modrinth", "planetminecraft"],
   mod: ["curseforge", "modrinth", "planetminecraft"],
-  map: ["curseforge", "planetminecraft"]
+  map: ["curseforge", "planetminecraft"],
+  datapack: ["curseforge", "modrinth"]
 }
 
 globalThis.projectType = () => {
@@ -325,9 +326,9 @@ function readJar(name, buffer) {
 
 globalThis.readRelease = (dir, gameVersions = {}, changelogs = {}) => {
   const type = projectType()
-  if (type === "resourcepack") {
+  if (type === "resourcepack" || type === "datapack") {
     const buffer = fs.readFileSync(path.join(dir, "pack.zip"))
-    if (!validatePack(buffer)) return
+    if (!validatePack(buffer, type === "datapack" ? "data" : "assets")) return
     return [{ name: `${project.config.name}.zip`, buffer }]
   }
   if (type === "map") {

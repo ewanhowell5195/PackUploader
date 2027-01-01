@@ -17,7 +17,7 @@ function hasThumbnail() {
 }
 
 function folder() {
-  return { map: "maps", mod: "mods" }[projectType()] ?? "resourcepacks"
+  return { map: "maps", mod: "mods", datapack: "datapacks" }[projectType()] ?? "resourcepacks"
 }
 
 export default {
@@ -167,12 +167,19 @@ export default {
     const data = JSON.parse(fs.readFileSync(path.join(sitePath, "json", folder(), config.id + ".json")))
     config.name = info.name ?? titleCase(info.id)
     config.summary = data.subtitle
-    config.description = data.description.split("\n").filter(Boolean)
+    if (/^#+ /m.test(data.description)) {
+      delete config.description
+      fs.writeFileSync(path.join(projectPath, "description.md"), data.description + "\n")
+    } else {
+      config.description = data.description.split("\n").filter(Boolean)
+    }
     config.requirements = data.requirements ?? false
     config.video = data.video ?? false
-    const repoName = config.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("")
-    const res = await fetch(`https://github.com/ewanhowell5195/${repoName}`, { redirect: "manual" })
-    config.github = res.headers.get("location") || (res.ok ? `https://github.com/ewanhowell5195/${repoName}` : false)
+    if (!config.github) {
+      const repoName = config.id.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("")
+      const res = await fetch(`https://github.com/ewanhowell5195/${repoName}`, { redirect: "manual" })
+      config.github = res.headers.get("location") || (res.ok ? `https://github.com/ewanhowell5195/${repoName}` : false)
+    }
     if (data.images) {
       config.images = data.images.map((e, i) => ({
         name: e.split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" "),

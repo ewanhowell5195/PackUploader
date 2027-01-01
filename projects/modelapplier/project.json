@@ -1,0 +1,57 @@
+{
+  "config": {
+    "id": "modelapplier",
+    "type": "datapack",
+    "name": "ModelApplier",
+    "summary": "A datapack that allows you to easily change the displayed model of items in survival mode.",
+    "video": "3TwMcAqSHhs",
+    "github": "https://github.com/ewanhowell5195/ModelApplier",
+    "version": "1.7.0",
+    "versions": {
+      "curseforge": {
+        "type": "range",
+        "version": "1.21.9",
+        "to": "26.3",
+        "snapshots": false
+      },
+      "modrinth": {
+        "type": "range",
+        "version": "1.21.9",
+        "to": "26.3",
+        "snapshots": false
+      }
+    },
+    "images": [
+      {
+        "name": "Thumbnail",
+        "description": "Thumbnail",
+        "file": "thumbnail",
+        "featured": true
+      }
+    ],
+    "curseforge": {
+      "mainCategory": "utility",
+      "additionalCategories": {
+        "tech": true
+      },
+      "license": "All Rights Reserved"
+    },
+    "modrinth": {
+      "tags": {
+        "equipment": "featured",
+        "utility": "featured"
+      },
+      "license": "All Rights Reserved/No License"
+    },
+    "requirements": false
+  },
+  "curseforge": {
+    "id": 1418277,
+    "slug": "modelapplier"
+  },
+  "planetminecraft": {},
+  "modrinth": {
+    "id": "UPHTQ3on",
+    "slug": "modelapplier"
+  }
+}

@@ -125,6 +125,13 @@ if (projectType() === "map") {
   delete config.modrinth
 }
 
+if (projectType() === "datapack") {
+  config.curseforge.mainCategory = "utility"
+  config.curseforge.additionalCategories = {}
+  config.modrinth.tags = {}
+  delete config.planetminecraft
+}
+
 globalThis.projectPath = path.join("projects", config.id)
 
 if (fs.existsSync(projectPath)) {
@@ -168,6 +175,11 @@ if (project.modrinth.id) {
   await modrinth.import()
   save()
   console.log("Modrinth: Imported project")
+}
+
+if (!supports("planetminecraft")) {
+  delete config.versions.planetminecraft
+  save()
 }
 
 // Planet Minecraft

@@ -45,6 +45,22 @@ const environments = {
   client_or_server_prefers_both: ["optional", "optional"]
 }
 
+function sides() {
+  switch (projectType()) {
+    case "mod":
+      return environments[project.config.modrinth.environment]
+    case "datapack":
+      return environments.server_only
+    default:
+      return ["required", "unsupported"]
+  }
+}
+
+function packLoaders() {
+  if (projectType() === "datapack") return ["datapack"]
+  return packHasShaders(config.files[0].buffer) ? ["minecraft", "vanilla"] : ["minecraft"]
+}
+
 async function selectVersions(target) {
   let list = await fetch("https://api.modrinth.com/v2/tag/game_version").then(e => e.json())
 
@@ -91,7 +107,7 @@ function commentButtons() {
 export default {
   environments,
   url() {
-    return `https://modrinth.com/${projectType() === "mod" ? "mod" : "resourcepack"}/${project.modrinth.slug}`
+    return `https://modrinth.com/${projectType()}/${project.modrinth.slug}`
   },
   async approved() {
     const r = await fetch(`https://api.modrinth.com/v2/project/${project.modrinth.id}`, {
@@ -129,14 +145,14 @@ export default {
         description: project.config.modrinth.summary ?? project.config.summary,
         categories: Object.entries(project.config.modrinth.tags).filter(e => e[1] === "featured").map(e => e[0]),
         additional_categories: Object.entries(project.config.modrinth.tags).filter(e => e[1] && e[1] !== "featured").map(e => e[0]),
-        client_side: projectType() === "mod" ? environments[project.config.modrinth.environment][0] : "required",
-        server_side: projectType() === "mod" ? environments[project.config.modrinth.environment][1] : "unsupported",
+        client_side: sides()[0],
+        server_side: sides()[1],
         body: "placeholder",
         issues_url: project.config.github ? project.config.github.replace(/\/+$/, "") + "/issues" : undefined,
         source_url: project.config.github || undefined,
         discord_url: settings.modrinth.discord,
         license_id: licenses[project.config.modrinth.license] ?? "LicenseRef-All-Rights-Reserved",
-        project_type: projectType(),
+        project_type: projectType() === "datapack" ? "mod" : projectType(),
         is_draft: true,
         initial_versions: []
       }
@@ -260,7 +276,7 @@ export default {
         dependencies: needsSodiumMod() ? sodiumDependencies() : [],
         game_versions: versions,
         version_type: "release",
-        loaders: projectType() === "resourcepack" && packHasShaders(config.files[0].buffer) ? ["minecraft", "vanilla"] : ["minecraft"],
+        loaders: packLoaders(),
         featured: false,
         project_id: project.modrinth.id,
         file_parts: ["file"],
@@ -565,8 +581,10 @@ export default {
     }
     const data = await dataRequest.json()
 
-    if (data.project_type !== projectType()) {
-      error("Cannot import project", `"${data.title}" is a ${data.project_type}, not a ${projectType()}. Set the right type in import.json`)
+    const type = data.loaders.length && data.loaders.every(e => e === "datapack") ? "datapack" : data.project_type
+
+    if (type !== projectType()) {
+      error("Cannot import project", `"${data.title}" is a ${type}, not a ${projectType()}. Set the right type in import.json`)
     }
 
     config.versions.modrinth.version = data.game_versions.at(-1)

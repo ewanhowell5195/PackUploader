@@ -98,6 +98,11 @@ const mapCategories = {
   survival: 253
 }
 
+const datapackCategories = {
+  tech: 6951,
+  utility: 6953
+}
+
 const types = {
   resourcepack: {
     classId: 12,
@@ -116,6 +121,12 @@ const types = {
     path: "worlds",
     main: mapCategories,
     additional: mapCategories
+  },
+  datapack: {
+    classId: 6945,
+    path: "data-packs",
+    main: datapackCategories,
+    additional: datapackCategories
   }
 }
 

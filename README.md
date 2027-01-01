@@ -1,7 +1,7 @@
 # PackUploader
-Easily upload resource packs, mods and maps to **CurseForge**, **Planet Minecraft**, and **Modrinth**, all at the same time!
+Easily upload resource packs, mods, maps and datapacks to **CurseForge**, **Planet Minecraft**, and **Modrinth**, all at the same time!
 
-PackUploader is an automation tool that streamlines the process of publishing Minecraft resource packs, mods and maps across multiple platforms simultaneously. Instead of manually uploading to each site individually, configure your project once and deploy everywhere with a single command.
+PackUploader is an automation tool that streamlines the process of publishing Minecraft resource packs, mods, maps and datapacks across multiple platforms simultaneously. Instead of manually uploading to each site individually, configure your project once and deploy everywhere with a single command.
 
 ## Showcase Video
 
@@ -263,7 +263,7 @@ Snippets are reusable components shared across projects. They're formatted as `{
 
 Snippets are merged into the template before variables are replaced, and can use template variables themselves.
 
-A snippet in `templates/snippets/<platform>/<type>/` replaces the one in `templates/snippets/<platform>/` for projects of that [type](#project-types). The included `mod` header leaves out the website link, and the `map` headers link to the map's page.
+A snippet in `templates/snippets/<platform>/<type>/` replaces the one in `templates/snippets/<platform>/` for projects of that [type](#project-types). The included `mod`, `map` and `datapack` headers say what is being linked to.
 
 ## Example Template
 
@@ -333,6 +333,7 @@ Set `type` in `create.json` to one of these. Without it, the project is a resour
 | `resourcepack` | CurseForge, Modrinth, Planet Minecraft | `pack.zip` |
 | `mod` | CurseForge, Modrinth, Planet Minecraft | Every `.jar` in the folder |
 | `map` | CurseForge, Planet Minecraft | `map.zip`, with `level.dat` in its root or in a single world folder |
+| `datapack` | CurseForge, Modrinth | `pack.zip` |
 
 A resource pack whose `pack.zip` contains a `shaders` folder is uploaded to Modrinth with the Vanilla Shader loader as well as Minecraft, so it is listed as a shader too.
 
@@ -477,7 +478,7 @@ Configure your project images in the `images` array. Each image object supports:
 
 **Additional Categories:** Enable relevant secondary categories (use `0` for false, `true` for true - `false` is still supported, but using `0` makes the enabled categories stand out more)
 
-For mods and maps, `mainCategory` and the `additionalCategories` keys both come from these lists:
+For mods, maps and datapacks, `mainCategory` and the `additionalCategories` keys both come from these lists:
 
 <details>
   <summary>Mod categories</summary>
@@ -520,6 +521,14 @@ For mods and maps, `mainCategory` and the `additionalCategories` keys both come 
 </details>
 
 <details>
+  <summary>Datapack categories</summary>
+
+- `tech`
+- `utility`
+
+</details>
+
+<details>
   <summary>License: Choose one of</summary>
 
 - `Academic Free License v3.0`
@@ -554,7 +563,7 @@ For mods and maps, `mainCategory` and the `additionalCategories` keys both come 
 
 ### Modrinth Settings
 
-**Tags:** Enable relevant tags (use `0` for false, `true` for true, `"featured"` for featured tags - you can have up to 3 featured tags). Mods use Modrinth's mod categories, eg `worldgen` or `utility`.
+**Tags:** Enable relevant tags (use `0` for false, `true` for true, `"featured"` for featured tags - you can have up to 3 featured tags). Mods and datapacks use Modrinth's mod categories, eg `worldgen` or `utility`.
 
 **Environment:** Required for mods. Where the mod needs to be installed, one of: `client_and_server`, `client_only`, `client_only_server_optional`, `singleplayer_only`, `server_only`, `server_only_client_optional`, `dedicated_server_only`, `client_or_server`, `client_or_server_prefers_both`. See [Modrinth's environments](https://modrinth.com/news/article/new-environments/#new-system). It also sets CurseForge's file environment: `client_only` and `singleplayer_only` are Client, `dedicated_server_only` is Server, and the rest are both.
 
@@ -666,7 +675,7 @@ Resolution and Modifies are for resource packs only.
 
 # Importing Projects
 
-Used for importing existing projects from platforms into your local system. Resource packs and maps can be imported, mods cannot.
+Used for importing existing projects from platforms into your local system. Resource packs, maps and datapacks can be imported, mods cannot.
 
 ## Usage
 1. Navigate to the `data/` folder
@@ -702,6 +711,7 @@ Configure which platforms to import from using project IDs and slugs:
 - For each platform: provide both the `id` and `slug` for the project
 - If the project doesn't exist on a platform yet, set that platform's `id` to `null`
 - For a map, add `"type": "map"` and leave out `modrinth`
+- For a datapack, add `"type": "datapack"` and leave out `planetminecraft`
 
 ### Finding Project IDs
 **CurseForge:** Found in the sidebar of your project page, or in the URL on the project management page
