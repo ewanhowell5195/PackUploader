@@ -354,6 +354,18 @@ export default {
       }
       log(`Uploaded image "${image.file}"`)
     }
+
+    if (duplicates.length) {
+      const gallery = await this.getImages()
+      for (const image of duplicates) {
+        const existing = gallery.find(e => e.title === image.name)
+        if (!existing) {
+          error(`Failed to update image "${image.file}"`, "It is already in the gallery under another name")
+        }
+        await this.updateImage(existing.url, image, project.config.images.indexOf(image))
+      }
+    }
+
     return duplicates
   },
   async uploadIcon() {
@@ -388,23 +400,26 @@ export default {
     }
 
     for (const [i, image] of images.entries()) {
-      const url = new URL(`https://api.modrinth.com/v2/project/${project.modrinth.id}/gallery`)
-      url.searchParams.set("url", gallery[i].url)
-      url.searchParams.set("title", image.name)
-      url.searchParams.set("description", image.description)
-      url.searchParams.set("featured", !!image.featured)
-      url.searchParams.set("ordering", i)
-      const r = await fetch(url, {
-        method: "PATCH",
-        headers: {
-          Authorization: auth.modrinth
-        }
-      })
-      if (!r.ok) {
-        error(`Failed to update image "${image.file}"`, await r.text())
-      }
-      log(`Updated details for image "${image.file}"`)
+      await this.updateImage(gallery[i].url, image, i)
     }
+  },
+  async updateImage(imageUrl, image, ordering) {
+    const url = new URL(`https://api.modrinth.com/v2/project/${project.modrinth.id}/gallery`)
+    url.searchParams.set("url", imageUrl)
+    url.searchParams.set("title", image.name)
+    url.searchParams.set("description", image.description)
+    url.searchParams.set("featured", !!image.featured)
+    url.searchParams.set("ordering", ordering)
+    const r = await fetch(url, {
+      method: "PATCH",
+      headers: {
+        Authorization: auth.modrinth
+      }
+    })
+    if (!r.ok) {
+      error(`Failed to update image "${image.file}"`, await r.text())
+    }
+    log(`Updated details for image "${image.file}"`)
   },
   async removeImages(images) {
     images ??= await this.getImages()
