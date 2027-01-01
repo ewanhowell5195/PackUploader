@@ -28,7 +28,7 @@ export default {
   getDescription() {
     const templatePath = path.join("projects", project.config.id, "templates", "ewanhowell.md")
     if (!fs.existsSync(templatePath)) {
-      return project.config.description.join("\n\n")
+      return readDescription() ?? project.config.description.join("\n\n")
     }
 
     let text = fs.readFileSync(templatePath, "utf-8")
@@ -36,7 +36,7 @@ export default {
     for (const replacement of Array.from(text.matchAll(/{{\s*([a-z0-9_.\[\]]+)\s*}}/gi))) {
       let str
       if (replacement[1] === "description") {
-        str = project.config.description.join("\n\n")
+        str = readDescription() ?? project.config.description.join("\n\n")
       } else {
         str = getReplacementPath(project.config, replacement[1]) ?? getReplacementPath(settings.templateDefaults, replacement[1])
         if (typeof str !== "string") {

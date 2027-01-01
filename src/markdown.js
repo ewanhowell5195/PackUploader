@@ -35,19 +35,19 @@ function bbcodeInline(tokens) {
   }).join("")
 }
 
-function bbcodeList(token) {
-  const items = token.items.map(item => `[*]${item.task ? item.checked ? "☑ " : "☐ " : ""}${bbcodeBlocks(item.tokens)}[/*]\n`)
+function bbcodeList(token, options) {
+  const items = token.items.map(item => `[*]${item.task ? item.checked ? "☑ " : "☐ " : ""}${bbcodeBlocks(item.tokens, options)}[/*]\n`)
   return `[list${token.ordered ? "=1" : ""}]\n${items.join("")}[/list]`
 }
 
-function bbcodeBlock(token) {
+function bbcodeBlock(token, options) {
   switch (token.type) {
     case "heading":
-      return `[b]${bbcodeInline(token.tokens)}[/b]`
+      return options.headingSize ? `[size=${options.headingSize}px][b]${bbcodeInline(token.tokens)}[/b][/size]` : `[b]${bbcodeInline(token.tokens)}[/b]`
     case "list":
-      return bbcodeList(token)
+      return bbcodeList(token, options)
     case "blockquote":
-      return bbcodeBlocks(token.tokens)
+      return bbcodeBlocks(token.tokens, options)
     case "table":
       return [token.header].concat(token.rows).map(row => row.map(cell => bbcodeInline(cell.tokens)).join(" | ")).join("\n")
     default:
@@ -55,15 +55,17 @@ function bbcodeBlock(token) {
   }
 }
 
-function bbcodeBlocks(tokens) {
+function bbcodeBlocks(tokens, options = {}) {
   let out = ""
   let previous
   for (const token of tokens) {
     if (["space", "hr", "def", "checkbox"].includes(token.type)) continue
-    if (previous && previous.type !== "list") {
+    if (previous?.type === "list") {
+      if (options.headingSize) out += "\n"
+    } else if (previous) {
       out += token.type === "list" || previous.type === "heading" ? "\n" : "\n\n"
     }
-    out += bbcodeBlock(token)
+    out += bbcodeBlock(token, options)
     previous = token
   }
   return out
@@ -74,9 +76,9 @@ function escapeTags(line) {
 }
 
 export default {
-  curseforge: changelog => markdown.parse(changelog).trim(),
-  modrinth(changelog) {
-    const lines = changelog.split("\n")
+  curseforge: text => markdown.parse(text).trim(),
+  modrinth(text) {
+    const lines = text.split("\n")
     let fence
     return lines.map((line, i) => {
       const marker = line.match(/^\s*(`{3,}|~{3,})/)?.[1]
@@ -92,5 +94,5 @@ export default {
       return escapeTags(line.trimEnd()) + (breaks ? "  " : "")
     }).join("\n")
   },
-  planetminecraft: changelog => bbcodeBlocks(markdown.lexer(changelog))
+  planetminecraft: (text, options) => bbcodeBlocks(markdown.lexer(text), options)
 }

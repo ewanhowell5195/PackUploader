@@ -288,6 +288,10 @@ With a corresponding header snippet:
 <a href="https://ewanhowell.com/resourcepacks/{{ id }}" target="_blank" style="font-size: 20px; line-height: 40px; color: #1EA1F1; display: block;">View the pack on my website!</a>
 ```
 
+## Markdown Descriptions
+
+For a longer description, add a `description.md` to the project folder (`/projects/yourprojectid/`). It replaces the `description` paragraphs, and is converted to each platform's format. Use headings, lists, links, bold, italic and inline code.
+
 ## Per-Project Templates
 
 Once projects are created, templates are copied into individual project folders. This allows you to customize templates for specific projects without affecting others.

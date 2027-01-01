@@ -902,7 +902,7 @@ export default {
     for (const replacement of replacements) {
       let str = ""
       if (replacement[1] === "description") {
-        str += descriptionParagraphs().map(e => `<p>${formatInline(e, "curseforge").replaceAll("\n", "<br>")}</p>`).join("")
+        str += formatDescription("curseforge") ?? descriptionParagraphs().map(e => `<p>${formatInline(e, "curseforge").replaceAll("\n", "<br>")}</p>`).join("")
       } else if (replacement[1] === "images") {
         const images = project.config.images.filter(e => e.embed)
         for (const image of images) {

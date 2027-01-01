@@ -16,7 +16,7 @@ for (const edit of edits) {
   const version = edit.version ?? config.version
   const versions = Object.assign({}, config.versions, edit.versions)
   const skip = edit.skip ?? []
-  const changelog = edit.changelog && readChangelog(path.join("data/edit", edit.changelog))
+  const changelog = edit.changelog && readMarkdown(path.join("data/edit", edit.changelog))
 
   if (project.curseforge?.id && !skip.includes("curseforge")) {
     await curseforge.editFile(version, versions.curseforge, changelog)

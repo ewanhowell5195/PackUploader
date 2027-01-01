@@ -454,7 +454,7 @@ export default {
     for (const replacement of replacements) {
       let str = ""
       if (replacement[1] === "description") {
-        str = descriptionParagraphs().map(e => formatInline(e, "modrinth") + "\n\n").join("").trim()
+        str = formatDescription("modrinth") ?? descriptionParagraphs().map(e => formatInline(e, "modrinth") + "\n\n").join("").trim()
       } else if (replacement[1] === "images") {
         const images = project.config.images.filter(e => e.embed)
         for (const image of images) {

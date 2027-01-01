@@ -10,7 +10,7 @@ globalThis.curseforge = (await import("./curseforge.js")).default
 globalThis.planetminecraft = (await import("./planetminecraft.js")).default
 globalThis.modrinth = (await import("./modrinth.js")).default
 globalThis.ewanhowell = (await import("./ewanhowell.js")).default
-const changelogFormats = (await import("./changelog.js")).default
+const markdownFormats = (await import("./markdown.js")).default
 
 const { closeBrowser } = await import("./puppeteer.js")
 globalThis.exit = async (code = 0) => {
@@ -55,6 +55,17 @@ globalThis.needsSodiumMod = () => !!project.config.requirements?.sodium
 
 globalThis.descriptionParagraphs = () => project.config.description.concat(needsSodiumMod() ? sodiumMod.note : [])
 
+globalThis.readDescription = () => {
+  const file = path.join("projects", project.config.id, "description.md")
+  return fs.existsSync(file) ? readMarkdown(file) : undefined
+}
+
+globalThis.formatDescription = platform => {
+  const description = readDescription()
+  if (!description) return
+  return markdownFormats[platform]([description].concat(needsSodiumMod() ? sodiumMod.note : []).join("\n\n"), { headingSize: 24 })
+}
+
 globalThis.formatInline = (str, platform) => {
   if (platform === "modrinth") return str
   const r = {
@@ -83,14 +94,14 @@ globalThis.formatInline = (str, platform) => {
   return str.replace(/\u0000(\d+)\u0000/g, (_, i) => links[i])
 }
 
-globalThis.formatChangelog = (changelog, platform) => changelogFormats[platform](changelog)
+globalThis.formatChangelog = (changelog, platform) => markdownFormats[platform](changelog)
 
-globalThis.readChangelog = file => {
-  const changelog = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "").replaceAll("\r\n", "\n").trim()
-  if (!changelog) {
+globalThis.readMarkdown = file => {
+  const text = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "").replaceAll("\r\n", "\n").trim()
+  if (!text) {
     throw new Error(`${file} is empty`)
   }
-  return changelog
+  return text
 }
 
 globalThis.readZip = buffer => {

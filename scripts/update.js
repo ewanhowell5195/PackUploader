@@ -30,7 +30,7 @@ if (!files) {
   await exit()
 }
 
-const changelog = readChangelog("data/update/changelog.md")
+const changelog = readMarkdown("data/update/changelog.md")
 const skip = config.skip ?? []
 const version = config.version
 const versions = config.versions

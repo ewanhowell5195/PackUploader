@@ -7,12 +7,13 @@
 [View the mod on my website!](https://ewanhowell.com/minecraft/{{ id }})
 <br><br>
 
-{{ description }}
-<br><br>
+</center>
 
-[See the GitHub page for the full guide and commands]({{ github }})
+{{ description }}
 
 <br>
+
+<center>
 
 {{ images }}
 

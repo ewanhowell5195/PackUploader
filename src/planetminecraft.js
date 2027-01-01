@@ -491,7 +491,7 @@ export default {
     for (const replacement of replacements) {
       let str = ""
       if (replacement[1] === "description") {
-        str = descriptionParagraphs().map(e => formatInline(e, "planetminecraft")).join("\n\n")
+        str = formatDescription("planetminecraft") ?? descriptionParagraphs().map(e => formatInline(e, "planetminecraft")).join("\n\n")
       } else if (replacement[1] === "images") {
         const images = project.config.images.filter(e => e.embed)
         const imageList = []
