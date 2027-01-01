@@ -108,6 +108,11 @@ export default {
     data.requirements = project.config.requirements || undefined
     data.video = project.config.video || undefined
     data.images = this.gallery().map(e => e.file)
+    const links = (data.links ?? []).filter(e => e.icon !== "github")
+    if (project.config.github) {
+      links.push({ text: "GitHub", link: project.config.github, icon: "github" })
+    }
+    data.links = links.length ? links : undefined
     data.downloads ??= [{}]
     Object.assign(data.downloads[0], {
       modrinth: project.modrinth?.slug ? modrinth.url() : undefined,
